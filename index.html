@@ -20,6 +20,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
 a{color:inherit}
 .num,.cond{font-family:"Barlow Condensed",Inter,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+@media(min-width:1360px){.wrap{max-width:1480px;padding:0 40px}}
+@media(min-width:1800px){.wrap{max-width:1640px}}
 .scroll{overflow-x:auto}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -47,7 +49,15 @@ button{font:inherit;color:inherit}
 .tabs svg{display:block;width:22px;height:22px}
 body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
 .tick{background:var(--card);border-bottom:1px solid var(--line)}
-.tick .row{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity}
+.tick{position:relative}
+.tick .row{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;scroll-behavior:smooth}
+.tick .row::-webkit-scrollbar{display:none}
+.tkb{position:absolute;top:0;bottom:0;width:44px;border:0;cursor:pointer;display:grid;place-items:center;color:var(--ink);z-index:2;font-size:20px;line-height:1}
+.tkb.l{left:0;background:linear-gradient(90deg,var(--card) 55%,transparent)}
+.tkb.r{right:0;background:linear-gradient(270deg,var(--card) 55%,transparent)}
+.tkb span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.tkb[hidden]{display:none}
+@media(max-width:640px){.tkb{display:none}}
 .tk{flex:none;scroll-snap-align:start;padding:9px 14px;border-right:1px solid var(--line);font-size:12.5px;min-width:168px;text-decoration:none;display:block}
 .tk:hover{background:var(--soft)}
 .tk .st{font:600 11px/1 Inter;color:var(--mute);margin-bottom:5px;display:flex;justify-content:space-between;gap:8px}
@@ -64,7 +74,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
   <a class="brand" href="#home"><img alt="" id="brandLogo"><span><b>MC Purple 6</b><small>Mishawaka Catholic Saints · 6th Grade Boys</small></span></a>
   <nav class="tabs" aria-label="Sections"><a href="#home" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg>Team</a><a href="#schedule" data-r="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Schedule</a><a href="#standings" data-r="standings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 4v16"/></svg>Standings</a><a href="#film" data-r="film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Film</a></nav>
 </div></header>
-<div class="tick"><div class="row" id="ticker" aria-label="League scoreboard"></div></div>
+<div class="tick"><button class="tkb l" id="tkl" type="button" aria-label="Scroll scores left" hidden><span>‹</span></button><div class="row" id="ticker" aria-label="League scoreboard"></div><button class="tkb r" id="tkr" type="button" aria-label="Scroll scores right"><span>›</span></button></div>
 
 <style>
 .hero{background:radial-gradient(120% 140% at 0% 0%,#5a31b8 0%,var(--pur) 45%,var(--pur2) 100%);color:#fff;position:relative;overflow:hidden}
@@ -219,6 +229,29 @@ table.st{width:100%;border-collapse:collapse;font-size:14px}
 .pcap b{color:var(--ink)}
 .pcap button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-weight:600;font-size:13px;cursor:pointer;min-height:38px}
 @media(max-width:600px){.qs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}.fh{padding:12px}.fh .tt b{font-size:19px}.th .bg{font-size:36px}.player{padding:12px 12px 0}}
+.lay{display:grid;gap:26px 28px;padding-top:28px;padding-bottom:8px;align-items:start;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(360px,.85fr)}
+.lay>div,.lay>aside{display:grid;gap:26px;min-width:0;align-content:start}
+.lay .fg{margin-bottom:0}
+.lay .b-film .qs{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+@media(max-width:1199px){.lay{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.lay .c1{grid-column:1;grid-row:1}.lay .c2{grid-column:1;grid-row:2}.lay .c3{grid-column:2;grid-row:1/span 2}.lay .b-film .qs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(max-width:940px){.lay{grid-template-columns:minmax(0,1fr)}.lay>div,.lay>aside{display:contents}.lay .c1,.lay .c2,.lay .c3{grid-column:auto;grid-row:auto}.b-up{order:1}.b-res{order:2}.b-st{order:3}.b-ss{order:4}.b-film{order:5}}
+.blk .h2{margin-bottom:10px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px;align-items:start}
+.srail{display:none}
+@media(min-width:1100px){.sl{grid-template-columns:minmax(0,1fr) minmax(340px,400px)}.srail{display:grid;gap:26px;position:sticky;top:76px}}
+.ss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);overflow:hidden}
+.ss div{background:var(--card);padding:14px 16px}
+.ss b{display:block;font:700 26px/1 "Barlow Condensed",sans-serif}
+.ss span{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
+.ss b .pd{font:inherit;color:inherit;border-bottom-width:2px;display:inline;margin:0}
+.last{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:20px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13.5px;max-width:100%;width:fit-content}
+.last .ll{font:600 11.5px Inter,sans-serif;opacity:.7;margin-right:2px}
+.last .wl{margin:0}
+.last b{font:700 19px/1 "Barlow Condensed",sans-serif}
+.last a{color:var(--gold);font-weight:600;text-decoration:none;margin-left:4px}
+.last a:hover{text-decoration:underline}
+@media(max-width:940px){.lay{grid-template-columns:minmax(0,1fr)}.lay .side{margin-top:26px}}
+@media(max-width:600px){.lay{padding-top:20px}.lay{gap:22px}.last{margin-top:16px;padding:9px 12px}.ss div{padding:12px}.ss b{font-size:23px}.lay .b-film .qs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{padding:28px 0 40px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);margin-top:10px}
 footer a{color:inherit}
 </style>
@@ -390,6 +423,10 @@ const doneG=G.filter(played),upG=G.filter(g=>!played(g)&&g.dt>=now);
 document.getElementById("ticker").innerHTML=[...doneG.slice(-8),...upG.slice(0,10)].map(tk).join("");
 setTimeout(()=>{const t=document.getElementById("ticker");const f=t.querySelector(".tk:nth-child("+Math.max(1,Math.min(8,doneG.length)-2)+")");if(f)t.scrollLeft=f.offsetLeft},0);
 document.getElementById("brandLogo").src=LOGOS.mc;
+{const tr=document.getElementById("ticker"),l=document.getElementById("tkl"),rr=document.getElementById("tkr");
+ const upd=()=>{l.hidden=tr.scrollLeft<8;rr.hidden=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-8};
+ l.onclick=()=>tr.scrollBy({left:-Math.max(320,tr.clientWidth*.8)});rr.onclick=()=>tr.scrollBy({left:Math.max(320,tr.clientWidth*.8)});
+ tr.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);setTimeout(upd,60)}
 document.getElementById("foot").innerHTML=`Schedule and scores from the <a href="${SOURCE}" target="_blank" rel="noopener">ICCL Boys B-Team Basketball</a> 2026–27 season · 6th Grade Division · Last updated ${UPDATED}.<br>Jersey colors follow home = white, away = purple unless the coach says otherwise. Standings rank ties by record, then point differential. Hover or tap any +/- figure for the average and season total.`;
 
 /* views */
@@ -404,21 +441,36 @@ function home(){const me=T(ME),r=R[ME],mine=games(ME);const nx=mine.find(g=>!pla
  <div class="where">${esc(nx.site)} · <a href="${mapUrl(nx.site)}" target="_blank" rel="noopener">Directions</a></div>
  <div class="jer"><svg class="sh" viewBox="0 0 34 38" aria-hidden="true"><path d="M9 1h5c0 3 1.5 4.5 3 4.5S20 4 20 1h5l8 5-3 7-4-2v26H8V11l-4 2-3-7z" fill="${j==="white"?"#fff":"#4b25a8"}" stroke="${j==="white"?"#8a83a0":"#f4b62b"}" stroke-width="1.5"/><text x="17" y="27" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="10" fill="${j==="white"?"#4b25a8":"#f4b62b"}">MC</text></svg>
  <div><b>Wear ${j==="white"?"WHITE":"PURPLE"} jerseys</b><span>${home?"Home team wears white":"Away team wears purple"}</span></div></div></div>`}
- const pf=r.w+r.l?(r.pf/(r.w+r.l)).toFixed(1):"—",pa=r.w+r.l?(r.pa/(r.w+r.l)).toFixed(1):"—";
+ const gpn=r.w+r.l,pf=gpn?(r.pf/gpn).toFixed(1):"—",pa=gpn?(r.pa/gpn).toFixed(1):"—";
  const top=ORDER.slice(0,6);if(!top.includes(ME))top.push(ME);
+ const lg=done[done.length-1];let lastH="";
+ if(lg){const h2=lg.h===ME,o=h2?lg.a:lg.h,ms=h2?lg.hs:lg.as,os=h2?lg.as:lg.hs,w=ms>os?"W":"L";
+  lastH=`<div class="last"><span class="ll">Last game</span><span class="wl ${w}">${w}</span><b>${ms}-${os}${lg.note==="OT"?" OT":""}</b><span>${h2?"vs":"@"} ${esc(T(o).short)} · ${MON[lg.dt.getMonth()]} ${lg.dt.getDate()}</span>${film(lg)?`<a href="#film-${vkey(lg)}">▶ Watch film</a>`:""}</div>`}
+ const lf=done.filter(film).pop();
  app.innerHTML=`<section class="hero"><div class="wrap"><div><div class="idn"><img src="${LOGOS.mc}" alt="Mishawaka Catholic logo"><div><h1>Mishawaka Catholic Purple 6</h1><p>Saints · ICCL Boys B-Team · 6th Grade Division · 2026–27</p></div></div>
- <div class="rec"><div><b>${recStr(ME)}</b><span>Overall</span></div><div class="g"><b>${ord(rankOf(ME))}</b><span>Rank of ${ORDER.length}</span></div><div><b>${streak(r)}</b><span>Streak</span></div><div><b>${gb(ME)}</b><span>Games back</span></div></div></div>${nextH}</div></section>
- <div class="wrap">
- <section class="sec"><div class="card stats"><div><b>${r.hw}-${r.hl}</b><span>Home</span></div><div><b>${r.aw}-${r.al}</b><span>Away</span></div><div><b>${pf}</b><span>Pts / game</span></div><div><b>${pa}</b><span>Pts allowed</span></div><div><b>${pd(ME)}</b><span>Avg point diff</span></div><div><b>${up.length}</b><span>Games left</span></div></div></section>
- <section class="cols" style="padding-bottom:8px"><div><div class="h2"><h2>Coming up</h2><a href="#schedule">Full schedule</a></div><ul class="gl card">${up.slice(0,5).map(g=>row(g,ME)).join("")||'<li class="empty">No games left.</li>'}</ul></div>
- <div><div class="h2"><h2>Results</h2><a href="#schedule">All results</a></div><ul class="gl card">${done.slice().reverse().map(g=>row(g,ME)).join("")||'<li class="empty">No games played yet.</li>'}</ul>
- ${(()=>{const lf=done.filter(film).pop();return lf?`<div class="h2" style="margin-top:22px"><h2>Latest film</h2><a href="#film">All game film</a></div>${filmCard(lf)}`:""})()}<div class="h2" style="margin-top:22px"><h2>Standings</h2><a href="#standings">Full standings</a></div><div class="card scroll">${table(top,true)}</div></div></section></div>`}
-function table(ids,mini){const H=(c,l)=>`<th class="${c}">${l}</th>`;return `<table class="st"><thead><tr>${H("c-rk","#")}<th>Team</th><th>W</th><th>L</th>${mini?"":H("c-pct","PCT")}<th>GB</th>${mini?"":H("c-pf","PF")+H("c-pf","PA")}<th>AVG +/-</th>${mini?"":H("c-ha","HOME")+H("c-ha","AWAY")}${H("c-strk","STRK")}</tr></thead><tbody>${ids.map(id=>{const r=R[id],t=T(id),d=avgD(id)||0,rk=rankOf(id);return `<tr class="${id===ME?"me":""}" data-id="${id}"><td class="rk c-rk">${rk}</td><td class="tm"><a href="#team-${id}"><span class="rkm">${rk}</span>${logo(id,26)}${mini?`<span class="nmx">${esc(t.short)}</span>`:`<span class="nmx full">${esc(t.name)}</span><span class="nmx shrt">${esc(t.short)}</span>`}</a></td><td>${r.w}</td><td>${r.l}</td>${mini?"":`<td class="c-pct">${pct(r).toFixed(3).replace(/^0/,"")}</td>`}<td>${gb(id)}</td>${mini?"":`<td class="c-pf">${r.pf}</td><td class="c-pf">${r.pa}</td>`}<td class="${d>0?"pos":d<0?"neg":""}">${pd(id)}</td>${mini?"":`<td class="c-ha">${r.hw}-${r.hl}</td><td class="c-ha">${r.aw}-${r.al}</td>`}<td class="c-strk">${streak(r)}</td></tr>`}).join("")}</tbody></table>`}
+ <div class="rec"><div><b>${recStr(ME)}</b><span>Overall</span></div><div class="g"><b>${ord(rankOf(ME))}</b><span>Rank of ${ORDER.length}</span></div><div><b>${streak(r)}</b><span>Streak</span></div><div><b>${gb(ME)}</b><span>Games back</span></div></div>${lastH}</div>${nextH}</div></section>
+ <div class="wrap lay">
+ <div class="c1">
+  <section class="blk b-up"><div class="h2"><h2>Upcoming games</h2><a href="#schedule">Full schedule</a></div><ul class="gl card">${up.slice(0,5).map(g=>row(g,ME)).join("")||'<li class="empty">No games left this season.</li>'}</ul></section>
+ </div>
+ <div class="c2">
+  <section class="blk b-res"><div class="h2"><h2>Recent results</h2><a href="#schedule">All results</a></div><ul class="gl card">${done.slice(-3).reverse().map(g=>row(g,ME)).join("")||'<li class="empty">No games played yet.</li>'}</ul></section>
+  ${lf?`<section class="blk b-film"><div class="h2"><h2>Latest game film</h2><a href="#film">All game film</a></div>${filmCard(lf)}</section>`:""}
+ </div>
+ <aside class="c3">
+  <section class="blk b-st"><div class="h2"><h2>Division standings</h2><a href="#standings">Full standings</a></div><div class="card scroll">${table(top,true)}</div></section>
+  <section class="blk b-ss"><div class="h2"><h2>Season stats</h2></div><div class="card ss"><div><b>${r.hw}-${r.hl}</b><span>Home</span></div><div><b>${r.aw}-${r.al}</b><span>Away</span></div><div><b>${up.length}</b><span>Games left</span></div><div><b>${pf}</b><span>Pts / game</span></div><div><b>${pa}</b><span>Pts allowed</span></div><div><b>${pd(ME)}</b><span>Avg point diff</span></div></div></section>
+ </aside>
+ </div>`}
+function table(ids,mini){const H=(c,l)=>`<th class="${c}">${l}</th>`;return `<table class="st"><thead><tr>${H("c-rk","#")}<th>Team</th><th>W</th><th>L</th>${mini?"":H("c-pct","PCT")}<th>GB</th>${mini?"":H("c-pf","PF")+H("c-pf","PA")}<th>AVG +/-</th>${mini?"":H("c-ha","HOME")+H("c-ha","AWAY")}${mini?"":H("c-strk","STRK")}</tr></thead><tbody>${ids.map(id=>{const r=R[id],t=T(id),d=avgD(id)||0,rk=rankOf(id);return `<tr class="${id===ME?"me":""}" data-id="${id}"><td class="rk c-rk">${rk}</td><td class="tm"><a href="#team-${id}"><span class="rkm">${rk}</span>${logo(id,26)}${mini?`<span class="nmx">${esc(t.short)}</span>`:`<span class="nmx full">${esc(t.name)}</span><span class="nmx shrt">${esc(t.short)}</span>`}</a></td><td>${r.w}</td><td>${r.l}</td>${mini?"":`<td class="c-pct">${pct(r).toFixed(3).replace(/^0/,"")}</td>`}<td>${gb(id)}</td>${mini?"":`<td class="c-pf">${r.pf}</td><td class="c-pf">${r.pa}</td>`}<td class="${d>0?"pos":d<0?"neg":""}">${pd(id)}</td>${mini?"":`<td class="c-ha">${r.hw}-${r.hl}</td><td class="c-ha">${r.aw}-${r.al}</td>`}${mini?"":`<td class="c-strk">${streak(r)}</td>`}</tr>`}).join("")}</tbody></table>`}
 let filt="all";
 function schedule(){const list=games(ME).filter(g=>filt==="all"||(filt==="up"?!played(g)&&g.dt>=now:played(g)));let html="",cur=-1;
  list.forEach(g=>{const k=g.dt.getFullYear()*12+g.dt.getMonth();if(k!==cur){cur=k;html+=`<li class="mo">${MONL[g.dt.getMonth()]} ${g.dt.getFullYear()}</li>`}html+=row(g,ME)});
- app.innerHTML=`<div class="wrap"><section class="sec"><div class="h2" style="flex-wrap:wrap"><h2>MC Purple 6 schedule &amp; results</h2><div class="seg" role="group" aria-label="Filter games">${[["all","All"],["up","Upcoming"],["res","Results"]].map(([k,l])=>`<button data-f="${k}" class="${filt===k?"on":""}">${l}</button>`).join("")}</div></div>
- <ul class="gl card">${html||'<li class="empty">No games here yet.</li>'}</ul><p class="note">Tap an opponent to see their schedule. Tap a gym for directions. Jersey dots: <span class="chip white"><i></i>White</span> home · <span class="chip purple"><i></i>Purple</span> away.</p></section></div>`;
+ const r=R[ME],nUp=games(ME).filter(g=>!played(g)&&g.dt>=now).length,top=ORDER.slice(0,6);if(!top.includes(ME))top.push(ME);
+ app.innerHTML=`<div class="wrap sl"><section class="sec"><div class="h2" style="flex-wrap:wrap"><h2>MC Purple 6 schedule &amp; results</h2><div class="seg" role="group" aria-label="Filter games">${[["all","All"],["up","Upcoming"],["res","Results"]].map(([k,l])=>`<button data-f="${k}" class="${filt===k?"on":""}">${l}</button>`).join("")}</div></div>
+ <ul class="gl card">${html||'<li class="empty">No games here yet.</li>'}</ul><p class="note">Tap an opponent to see their schedule. Tap a gym for directions. Jersey dots: <span class="chip white"><i></i>White</span> home · <span class="chip purple"><i></i>Purple</span> away.</p></section>
+ <aside class="sec srail"><div class="blk"><div class="h2"><h2>Season so far</h2></div><div class="card ss"><div><b>${recStr(ME)}</b><span>Overall</span></div><div><b>${ord(rankOf(ME))}</b><span>Rank of ${ORDER.length}</span></div><div><b>${nUp}</b><span>Games left</span></div><div><b>${r.hw}-${r.hl}</b><span>Home</span></div><div><b>${r.aw}-${r.al}</b><span>Away</span></div><div><b>${pd(ME)}</b><span>Avg point diff</span></div></div></div>
+ <div class="blk"><div class="h2"><h2>Division standings</h2><a href="#standings">Full standings</a></div><div class="card scroll">${table(top,true)}</div></div></aside></div>`;
  app.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{filt=b.dataset.f;schedule()})}
 function standings(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="h2"><h2>6th Grade Division standings</h2></div><div class="card scroll">${table(ORDER,false)}</div><p class="note">ICCL Boys B-Team Basketball 2026–27. Tap any team to open its schedule and results. Ties on record share a rank (T-); order within a tie uses point differential.</p></section></div>`;
  app.querySelectorAll("tbody tr").forEach(tr=>tr.onclick=e=>{if(e.target.closest("a,[data-pd]"))return;location.hash="team-"+tr.dataset.id})}
