@@ -22,6 +22,14 @@ All the data lives in the block marked `DATA — edit here to update the site` n
 
 Records, standings, rank, streaks and averages all calculate from `GAMES` automatically.
 
+## Automatic updates
+
+Every morning at about 7:45 AM Indiana time, a GitHub Actions job (`.github/workflows/iccl-sync.yml`) runs `scripts/sync-iccl.mjs`. The script reads the ICCL schedule page and updates the games, times, gyms and scores in `index.html`. If anything changed, it saves the change, and Vercel republishes mcsbasketball.com within about a minute.
+
+- The script never touches game film (`VIDEOS`), overtime marks, notes or jersey overrides.
+- If the ICCL page is down or its layout changes, the job stops without changing anything, and GitHub emails the repo owner about the failed run.
+- To run it right away, open the **Actions** tab, choose **Daily ICCL sync**, and click **Run workflow**.
+
 ## Hosting
 
 The site is static. To publish it with GitHub Pages, go to **Settings → Pages**, choose **Deploy from a branch**, then pick `main` and `/ (root)`. When the site is hosted, game film plays on the page. When it's opened inside Claude, each quarter opens on YouTube.

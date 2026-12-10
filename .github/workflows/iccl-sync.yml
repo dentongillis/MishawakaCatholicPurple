@@ -1,0 +1,41 @@
+name: Daily ICCL sync
+
+# Every morning, pull 6th Grade Division games and scores from icclsports.org
+# into index.html. Vercel republishes mcsbasketball.com when this commits.
+on:
+  schedule:
+    # 7:45 AM Indiana time all year (11:45 UTC during daylight time, 12:45 UTC in standard time).
+    # GitHub can start scheduled jobs a few minutes late; running at 7:45 has the site updated by 8:00.
+    - cron: "45 11 * * *"
+    - cron: "45 12 * * *"
+  workflow_dispatch: {}   # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iccl-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pull games and scores from ICCL
+        run: node scripts/sync-iccl.mjs
+      - name: Publish changes
+        run: |
+          if git diff --quiet; then
+            echo "Site already matches the ICCL page. Nothing to publish."
+            exit 0
+          fi
+          git config user.name "dentongillis"
+          git config user.email "dentongillis@users.noreply.github.com"
+          git add index.html
+          git commit -m "Daily ICCL sync: update scores and schedule"
+          git push
