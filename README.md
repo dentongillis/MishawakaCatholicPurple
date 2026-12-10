@@ -7,6 +7,7 @@ The whole site is one file, `index.html`. It has:
 - **Team:** next game with time, gym directions and jersey color (home = white, away = purple), record, rank, stats, upcoming games and results
 - **Schedule:** every game, with filters for upcoming games and results
 - **Standings:** the full 6th Grade Division table; tap any team to see its schedule and results
+- **Roster:** every player with jersey number
 - **Film:** game video on YouTube, organized by game and quarter
 
 Schedule and scores come from the [ICCL Boys B-Team Basketball schedule](https://www.icclsports.org/boys/bteam/basketball/schedule.html).
@@ -17,6 +18,7 @@ All the data lives in the block marked `DATA — edit here to update the site` n
 
 - `GAMES`: one row per game: `[date time, visitor, home, visitor score, home score, gym]`. Use `null` scores for games not played yet. Add `"OT"` after the gym for an overtime game.
 - `VIDEOS`: game film, keyed by game date and opponent (for example `"2026-12-06-sj"`). Each period is `[label, YouTube video id, start seconds]`.
+- `ROSTER`: players as `[number, first name, last name]`. The Roster page sorts them by number.
 - `TEAMS`: team names, colors and logos.
 - `UPDATED`: the date shown in the footer.
 
