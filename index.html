@@ -38,6 +38,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f2f1f6,#0f0d16);--card:light-dark(#fff,#1a1724);--ink:light-dark(#16131f,#efedf6);--mute:light-dark(#625d73,#a29cb6);--line:light-dark(#e3e0ec,#2c2839);--pur:#3d1f86;--pur2:#2a1361;--gold:#f4b62b;--win:light-dark(#137a3a,#3fcf78);--loss:light-dark(#b42318,#ff7a6e);--soft:light-dark(#f5f2fc,#221d31)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .num,.cond{font-family:"Barlow Condensed",Inter,sans-serif}
@@ -306,6 +307,7 @@ table.st{width:100%;border-collapse:collapse;font-size:14px}
 .rtab td.ld{font-weight:800;color:var(--pur)}
 :root[data-theme=dark] .rtab td.ld{color:#cdb8ff}
 .rtab .nm2{display:grid;line-height:1.2}
+.rtab td.rname>div,.rtab .nm2{min-width:max-content}
 .rtab .nm2 small{display:none;color:var(--mute);font-size:12px}
 .rtab td.rname{width:auto;min-width:190px}
 .rwrap{overflow-x:auto}
