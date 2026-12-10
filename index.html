@@ -279,26 +279,20 @@ table.st{width:100%;border-collapse:collapse;font-size:14px}
 .rhero::after{content:"";position:absolute;right:-120px;top:-140px;width:380px;height:380px;border-radius:50%;border:50px solid rgba(244,182,43,.08)}
 .rhero .wrap{padding-block:clamp(22px,3.4vw,36px);position:relative;z-index:1}
 .rhero .idn img{width:clamp(56px,7vw,76px)}
-.roster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.pc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(30,10,80,.12)}
-.pj{position:relative;aspect-ratio:4/3;background:radial-gradient(120% 120% at 0 0,#efe9fb,#e2d8f8);display:grid;place-items:center}
-:root[data-theme=dark] .pj{background:radial-gradient(120% 120% at 0 0,#2c2347,#1d1733)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pj{background:radial-gradient(120% 120% at 0 0,#2c2347,#1d1733)}}
-.pj svg{width:62%;height:auto;filter:drop-shadow(0 8px 14px rgba(42,19,97,.25))}
-.pj .pn{position:absolute;left:0;right:0;top:50%;transform:translateY(-38%);text-align:center;font:800 clamp(34px,3.6vw,46px)/1 "Barlow Condensed",sans-serif;color:#f4b62b;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
-.pt{padding:12px 14px 14px;display:grid;gap:1px}
-.pf{font-size:13px;color:var(--mute)}
-.pl2{font:700 22px/1.1 "Barlow Condensed",sans-serif}
-.pnum{display:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.rt{display:none;margin-top:4px}
-.rtab td.rn{font:700 18px "Barlow Condensed",sans-serif;color:var(--pur);width:56px}
-:root[data-theme=dark] .rtab td.rn{color:#cdb8ff}
+.rtab th{text-transform:uppercase;letter-spacing:.4px;background:var(--soft)}
 .rtab tbody tr{cursor:default}
-@media(max-width:1100px){.roster{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:860px){.roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-@media(max-width:600px){.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pt{padding:10px 12px 12px}.pl2{font-size:20px}.rhero .idn h1{font-size:30px}}
+.rtab tbody tr:nth-child(even){background:light-dark(#faf9fd,#1e1a2a)}
+.rtab tbody tr:hover{background:var(--soft)}
+.rtab td{padding-block:9px}
+.rtab td.rn,.rtab th.c-no{width:64px;text-align:left}
+.rtab td.rn{font:700 20px/1 "Barlow Condensed",sans-serif;color:var(--pur)}
+:root[data-theme=dark] .rtab td.rn{color:#cdb8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rtab td.rn{color:#cdb8ff}}
+.rtab td.rname{width:100%}
+.rtab td.rname>div{display:flex;align-items:center;gap:12px}
+.rtab .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(120% 120% at 0 0,#5a31b8,#2a1361);color:#f4b62b;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.5px;box-shadow:0 0 0 2px rgba(244,182,43,.55)}
+.rtab .nm2 b{font-weight:600;font-size:15px}
+@media(max-width:600px){.rhero .idn h1{font-size:30px}.rtab td.rn,.rtab th.c-no{width:48px;padding-left:14px}.rtab .av{width:32px;height:32px;font-size:14px}}
 footer{padding:28px 0 40px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);margin-top:10px}
 footer a{color:inherit}
 </style>
@@ -558,10 +552,16 @@ function playQ(a){const card=a.closest(".fg"),k=card.dataset.k,per=VIDEOS[k],n=+
 document.addEventListener("click",e=>{if(!canEmbed)return;const a=e.target.closest(".q[data-v]");if(a){e.preventDefault();playQ(a);return}
  const nx=e.target.closest("[data-next]");if(nx){const card=nx.closest(".fg");playQ(card.querySelector(`.q[data-n="${nx.dataset.next}"]`))}});
 document.addEventListener("error",e=>{if(e.target.matches&&e.target.matches(".th img"))e.target.remove()},true);
+// Roster table columns. To add stats later, add entries here, e.g. ["PPG", p => p.ppg].
+const ROSTER_COLS = [];
 function rosterPage(){const list=ROSTER.slice().sort((a,b)=>(+a[0])-(+b[0]));
+ const r=R[ME],nUp=games(ME).filter(g=>!played(g)&&g.dt>=now).length,top=ORDER.slice(0,6);if(!top.includes(ME))top.push(ME);
  app.innerHTML=`<section class="rhero"><div class="wrap"><div class="idn"><img src="${LOGOS.mc}" alt=""><div><h1>2026–27 Roster</h1><p>Mishawaka Catholic Purple 6 · Saints · ${list.length} players</p></div></div></div></section>
- <div class="wrap"><section class="sec"><ul class="roster">${list.map(([n,f,l])=>`<li class="pc"><div class="pj"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 14h14c0 7 3.6 11 8 11s8-4 8-11h14l22 13-8 19-11-5v65H35V41l-11 5-8-19z" fill="#4b25a8" stroke="#f4b62b" stroke-width="3" stroke-linejoin="round"/><path d="M52 14c0 7 3.6 11 8 11s8-4 8-11" fill="none" stroke="#f4b62b" stroke-width="3"/></svg><span class="pn">${esc(n)}</span></div><div class="pt"><span class="pf">${esc(f)}</span><b class="pl2">${esc(l)}</b><span class="pnum">#${esc(n)}</span></div></li>`).join("")}</ul>
- <h2 class="sr">Roster list</h2><div class="card scroll rt"><table class="st rtab"><thead><tr><th>No.</th><th>Name</th></tr></thead><tbody>${list.map(([n,f,l])=>`<tr><td class="rn">${esc(n)}</td><td>${esc(f)} ${esc(l)}</td></tr>`).join("")}</tbody></table></div></section></div>`}
+ <div class="wrap sl"><section class="sec"><div class="h2"><h2>Players</h2><span class="note" style="margin:0">${list.length} players</span></div>
+ <div class="card scroll"><table class="st rtab"><thead><tr><th class="c-no">No.</th><th>Name</th>${ROSTER_COLS.map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr></thead>
+ <tbody>${list.map(pl=>{const [n,f,l]=pl;return `<tr><td class="rn">${esc(n)}</td><td class="rname"><div><span class="av" aria-hidden="true">${esc((f[0]||"")+(l[0]||""))}</span><span class="nm2"><b>${esc(f)} ${esc(l)}</b></span></div></td>${ROSTER_COLS.map(c=>`<td>${esc(c[1](pl)??"—")}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></section>
+ <aside class="sec srail"><div class="blk"><div class="h2"><h2>Season so far</h2></div><div class="card ss"><div><b>${recStr(ME)}</b><span>Overall</span></div><div><b>${ord(rankOf(ME))}</b><span>Rank of ${ORDER.length}</span></div><div><b>${nUp}</b><span>Games left</span></div><div><b>${r.hw}-${r.hl}</b><span>Home</span></div><div><b>${r.aw}-${r.al}</b><span>Away</span></div><div><b>${pd(ME)}</b><span>Avg point diff</span></div></div></div>
+ <div class="blk"><div class="h2"><h2>Division standings</h2><a href="#standings">Full standings</a></div><div class="card scroll">${table(top,true)}</div></div></aside></div>`}
 const tip=document.createElement("div");tip.className="tip";tip.id="pdtip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);let tipFor=null;
 function showTip(el){const id=el.dataset.pd,r=R[id],g=gp(id),d=r.pf-r.pa;
  tip.innerHTML=`<b>${esc(T(id).short)} point differential</b><div class="r"><span>Average</span><strong>${fmtAvg(id)} <em>/ game</em></strong></div><div class="r"><span>Season total</span><strong>${d>0?"+":""}${d}</strong></div><small>${r.pf} scored · ${r.pa} allowed · ${g} game${g===1?"":"s"}</small>`;

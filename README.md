@@ -18,7 +18,7 @@ All the data lives in the block marked `DATA — edit here to update the site` n
 
 - `GAMES`: one row per game: `[date time, visitor, home, visitor score, home score, gym]`. Use `null` scores for games not played yet. Add `"OT"` after the gym for an overtime game.
 - `VIDEOS`: game film, keyed by game date and opponent (for example `"2026-12-06-sj"`). Each period is `[label, YouTube video id, start seconds]`.
-- `ROSTER`: players as `[number, first name, last name]`. The Roster page sorts them by number.
+- `ROSTER`: players as `[number, first name, last name]`. The Roster page lists them in a table sorted by number. To add stat columns later, add entries to `ROSTER_COLS` next to the roster page code.
 - `TEAMS`: team names, colors and logos.
 - `UPDATED`: the date shown in the footer.
 
