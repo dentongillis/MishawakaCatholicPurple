@@ -139,9 +139,13 @@ async function loadSite() {
   });
   const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const players = ROSTER.slice().sort((a, b) => +a[0] - +b[0]).map(([n, f, l]) => ({ id: slug(`${f}-${l}`), n, name: `${f} ${l}` }));
-  SITE = { games, players };
+  let seed = {}; try { seed = grab(html, "STATS", "};"); } catch {}
+  SITE = { games, players, seed };
 }
 
+// stats typed into the site file come first; anything saved here replaces that game
+const withSeed = s => ({ ...(SITE?.seed || {}), ...(s || {}) });
+const hasStats = k => !!DATA.stats[k] && Object.keys(DATA.stats[k]).length > 0;
 async function api(path, opts = {}) {
   const r = await fetch(path, { ...opts, headers: { "x-admin-password": pw, ...(opts.headers || {}) } });
   let body = {}; try { body = await r.json(); } catch {}
@@ -160,6 +164,7 @@ async function signIn(p) {
   s.textContent = "Storage isn't connected in Vercel yet, so saving won't work. Connect a Blob store to the project (Storage → Create → Blob), then redeploy.";
   await loadSite();
   DATA = await fetch("/api/data?fresh=1", { cache: "no-store" }).then(r => r.json()).catch(() => ({ stats: {}, photos: [] }));
+  DATA.stats = withSeed(DATA.stats); DATA.photos = DATA.photos || [];
   fillGames(); renderStats(); renderPhotos();
 }
 $("#lf").onsubmit = async e => {
@@ -175,7 +180,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
 // ---- stats
 function fillGames() {
   const played = SITE.games.filter(g => g.played).reverse(), later = SITE.games.filter(g => !g.played);
-  const opt = g => `<option value="${g.key}">${esc(g.label)}${DATA.stats[g.key] ? " ✓" : ""}</option>`;
+  const opt = g => `<option value="${g.key}">${esc(g.label)}${hasStats(g.key) ? " ✓" : ""}</option>`;
   const cur = $("#gsel").value;
   $("#gsel").innerHTML = `<optgroup label="Played">${played.map(opt).join("")}</optgroup>${later.length ? `<optgroup label="Upcoming">${later.map(opt).join("")}</optgroup>` : ""}`;
   if (cur) $("#gsel").value = cur;
@@ -189,7 +194,7 @@ function renderStats() {
   $("#sbody").innerHTML = SITE.players.map(p => `<tr data-p="${p.id}"><td class="no">${esc(p.n)}</td><td>${esc(p.name)}</td>${["pts", "reb", "ast"].map(k =>
     `<td class="n"><input type="number" inputmode="numeric" min="0" max="200" step="1" data-k="${k}" aria-label="${esc(p.name)} ${k.toUpperCase()}" value="${s[p.id]?.[k] ?? ""}"></td>`).join("")}</tr>`).join("");
   dirty = false; totals(); $("#smsg").textContent = "";
-  const done = SITE.games.filter(x => DATA.stats[x.key]).reverse();
+  const done = SITE.games.filter(x => hasStats(x.key)).reverse();
   $("#done").innerHTML = done.map(x => `<div class="li"><span>${esc(x.label)}</span><span class="hint">${Object.keys(DATA.stats[x.key]).length} players</span></div>`).join("") || `<p class="hint">No stats entered yet.</p>`;
 }
 function totals() {
@@ -223,7 +228,7 @@ $("#save").onclick = async () => {
   $("#save").disabled = true; m.className = "msg"; m.textContent = "Saving…";
   try {
     const r = await api("/api/stats", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ game: $("#gsel").value, players }) });
-    DATA.stats = r.stats; dirty = false; fillGames(); renderStats();
+    DATA.stats = withSeed(r.stats); dirty = false; fillGames(); renderStats();
     m.className = "msg ok"; m.textContent = `Saved at ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}. The site updates within a minute.`;
   } catch (err) { m.className = "msg bad"; m.textContent = err.message; }
   $("#save").disabled = false;

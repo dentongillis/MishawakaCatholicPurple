@@ -624,6 +624,21 @@ const BIOS = {
  "matthew-milligan":{ht:64,wt:105,fav:["Victor Wembanyama","LeBron James"],fact:"I'm good at baseball and football.",sub:"Gym",food:["Tacos"],teams:["Buffalo Bills","Chicago Bulls","Chicago Bears","Chicago Blackhawks"],pic:1},
  "easton-scott":{ht:59,wt:87,fav:["Tyrese Haliburton"],fact:"I've played six sports.",sub:"Gym",food:["Cheeseburgers"],teams:["Indianapolis Colts"],pic:1}
 };
+// Player stats by game (key = game date + opponent id). Blank = not recorded, so leave a stat out rather than guessing.
+// Anything saved on the admin page for the same game replaces that game here.
+const STATS = {
+ "2026-12-06-sj":{
+  "declan-shannon":{pts:11,reb:4},
+  "karson-gill":{pts:0,reb:0},
+  "ace-rectenwal":{pts:0,reb:0},
+  "sammy-bauters":{pts:2,reb:0},
+  "noah-bauer":{pts:0,reb:2},
+  "hunter-wynen":{pts:2,reb:4},
+  "jude-bauer":{pts:7,reb:6,ast:4},
+  "matthew-milligan":{pts:4,reb:5},
+  "easton-scott":{pts:6,reb:1}
+ }
+};
 const SITES = {
  "St. Joe HS Aux":"Saint Joseph High School, 453 N Notre Dame Ave, South Bend, IN",
  "Marian HS Aux":"Marian High School, Mishawaka, IN",
@@ -647,7 +662,7 @@ const played=g=>g.as!=null&&g.hs!=null;
 const fin=g=>g.note==="OT"?"Final/OT":"Final";
 const vkey=g=>GAMES[g.i][0].slice(0,10)+"-"+(g.h===ME?g.a:g.h);
 const film=g=>(g.a===ME||g.h===ME)&&VIDEOS[vkey(g)]?VIDEOS[vkey(g)]:null;
-let LIVE={stats:{},photos:[]};
+let LIVE={stats:{...STATS},photos:[]};
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const pid=pl=>slug(pl[1]+"-"+pl[2]);
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u)||/^\/_localblob\/[\w.-]+$/.test(u)||/^players\/[\w.-]+\.webp$/.test(u)?u:"";
@@ -966,7 +981,7 @@ function route(keep){hideTip();if(!lb.hidden&&keep!==true)lbClose();let h=locati
  if(h==="roster")rosterPage();else if(h.startsWith("player-"))playerPage(h.slice(7));else if(h==="film"||h.startsWith("film-"))filmPage(h.slice(5));else if(h==="schedule")schedule();else if(h==="standings")standings();else if(h.startsWith("team-"))team(h.slice(5));else home();if(keep!==true)window.scrollTo(0,0)}
 addEventListener("hashchange",()=>route());route();
 // stats and photos saved from the admin page
-if(/^https?:$/.test(location.protocol))fetch("/api/data").then(r=>r.ok?r.json():null).then(d=>{if(d&&(Object.keys(d.stats||{}).length||(d.photos||[]).length)){LIVE={stats:d.stats||{},photos:Array.isArray(d.photos)?d.photos:[]};const y=scrollY;route(true);scrollTo(0,y)}}).catch(()=>{});
+if(/^https?:$/.test(location.protocol))fetch("/api/data").then(r=>r.ok?r.json():null).then(d=>{if(d&&(Object.keys(d.stats||{}).length||(d.photos||[]).length)){LIVE={stats:Object.assign({},STATS,d.stats||{}),photos:Array.isArray(d.photos)?d.photos:[]};const y=scrollY;route(true);scrollTo(0,y)}}).catch(()=>{});
 }
 </script>
 </body>

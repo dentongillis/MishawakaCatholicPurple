@@ -21,7 +21,8 @@ export async function POST(request) {
     if (Object.keys(row).length) players[pid] = row;
   }
   const d = await readData();
-  if (Object.keys(players).length) d.stats[game] = players; else delete d.stats[game];
+  // An empty game is kept as {} so clearing it also hides stats typed into index.html for that game
+  d.stats[game] = players;
   await writeData(d);
   return json({ ok: true, stats: d.stats, updated: d.updated });
 }
