@@ -385,7 +385,6 @@ a.ldr{text-decoration:none;color:inherit}a.ldr:hover{background:var(--soft)}a.ld
 .psg div{display:grid;gap:2px}
 .psg b{font:700 44px/1 "Barlow Condensed",sans-serif}
 .psg span{font-size:12px;font-weight:700;letter-spacing:.5px;opacity:.85}
-.psg small{font-size:11.5px;color:var(--gold);font-weight:600}
 .pstat p{margin:6px 0 0;font-size:12.5px;opacity:.75}
 @media(max-width:1099px){.pg{grid-template-columns:minmax(180px,280px) minmax(0,1fr)}.pstat{grid-column:1/-1;margin:0 0 22px}.pwho{padding-bottom:22px}}
 @media(max-width:640px){.pnav em{display:none}.pnav{margin-inline:-8px}
@@ -832,7 +831,6 @@ const plBy=id=>ROSTER.find(pl=>pid(pl)===id);
 const ftIn=n=>Math.floor(n/12)+"′ "+(n%12)+"″";
 const byNo=()=>ROSTER.slice().sort((a,b)=>+a[0]-+b[0]);
 function avatar(pl,cls=""){const id=pid(pl);return hasPic(id)?`<span class="av ph ${cls}" aria-hidden="true"><img src="${PIMG(id,"avatar")}" alt="" loading="lazy" decoding="async"></span>`:`<span class="av ${cls}" aria-hidden="true">${esc((pl[1][0]||"")+(pl[2][0]||""))}</span>`}
-function teamRank(S,id,k){const v=S[id][k];if(v==null)return null;const vals=ROSTER.map(pl=>S[pid(pl)][k]).filter(x=>x!=null);return (vals.filter(x=>x===v).length>1?"T-":"")+(vals.filter(x=>x>v).length+1)}
 function plog(id){return G.filter(g=>played(g)&&(g.a===ME||g.h===ME)).map(g=>{const k=vkey(g),b=(LIVE.stats||{})[k]&&LIVE.stats[k][id]||null;return{g,k,b}})}
 const has=(b,st)=>b&&Number.isFinite(b[st]);
 function shared(id,f){const mine=[].concat(BIOS[id][f]).map(x=>x.toLowerCase());return byNo().filter(pl=>{const o=BIOS[pid(pl)];return pid(pl)!==id&&o&&[].concat(o[f]).some(x=>mine.includes(x.toLowerCase()))})}
@@ -846,7 +844,7 @@ const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 let ptab="overview";
 function playerPage(id){const pl=plBy(id);if(!pl){location.hash="roster";return}
  const [n,f,l]=pl,b=BIOS[id],S=pstats(),s=S[id],o=byNo(),i=o.findIndex(p=>pid(p)===id),prev=o[(i-1+o.length)%o.length],next=o[(i+1)%o.length];
- const stat=(k,lab)=>{const rk=teamRank(S,id,k);return `<div><b>${f1(s[k])}</b><span>${lab}</span><small>${rk?ord(rk)+" on team":"&nbsp;"}</small></div>`};
+ const stat=(k,lab)=>`<div><b>${f1(s[k])}</b><span>${lab}</span></div>`;
  const nm=p=>esc(p[1]+" "+p[2]);const bio=b?`<dl class="pbio"><div><dt>HT/WT</dt><dd>${ftIn(b.ht)}, ${b.wt} lbs</dd></div><div><dt>Favorite player</dt><dd>${esc(b.fav.join(" & "))}</dd></div></dl>`:"";
  app.innerHTML=`<section class="phero" style="--num:'${esc(n)}'"><div class="wrap">
  <div class="pnav"><a href="#roster">‹ Roster</a><span><a href="#player-${pid(prev)}" aria-label="Previous player, ${nm(prev)}">‹ <b>#${esc(prev[0])}</b> <em>${esc(prev[1])}</em></a><a href="#player-${pid(next)}" aria-label="Next player, ${nm(next)}"><b>#${esc(next[0])}</b> <em>${esc(next[1])}</em> ›</a></span></div>
