@@ -879,14 +879,14 @@ function pCard(id,S){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=S[id];
  <div class="tsc"><h4>Scouting report</h4>${b?[["Favorite player",b.fav.join(" & ")],["Fun fact",b.fact],["Favorite subject",b.sub],["Go-to food",b.food.join(" & ")],["Favorite teams",b.teams.join(", ")]].map(([k,v])=>`<div><span>${k}</span><p>${esc(v)}</p></div>`).join(""):`<div><p>Coming soon.</p></div>`}</div>
  <div class="tft">Mishawaka Catholic Saints · ICCL 6th Grade</div></div></div>`;
  return `<div class="tcl"><div class="tstage"><div class="tcard" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(f+" "+l)} player card. Press to flip."><div class="tin">${cardFront(pl)}${back}</div></div>
- <div class="tact"><button type="button" class="btn" data-a="flip">Flip card</button><button type="button" class="btn pri" data-a="save">Save image</button></div><p class="note tnote">Tap the card to flip it. Save the side that's showing to text it to family.</p></div>
+ <div class="tact"><button type="button" class="btn" data-a="flip">Flip card</button>${canEmbed?`<button type="button" class="btn pri" data-a="save">Save image</button>`:""}</div><p class="note tnote">Tap the card to flip it.${canEmbed?" Save the side that's showing to text it to family.":""}</p></div>
  <section class="tset"><div class="h2"><h2>The full set</h2><span class="note" style="margin:0">${ROSTER.length} cards</span></div><div class="tgrid">${byNo().map(p=>`<a href="#player-${pid(p)}" class="tmini${pid(p)===id?" on":""}" aria-label="${esc(p[1]+" "+p[2])}'s card"${pid(p)===id?' aria-current="page"':""}><div class="tcard sm">${cardFront(p,true)}</div><span>#${esc(p[0])} ${esc(p[1])}</span></a>`).join("")}</div></section></div>`}
 function cardWire(id){const c=app.querySelector(".tstage .tcard"),fl=()=>{c.classList.toggle("flip");c.setAttribute("aria-pressed",c.classList.contains("flip"))};
  c.onclick=fl;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fl()}};
  c.onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--rx",((.5-y)*10).toFixed(2)+"deg");c.style.setProperty("--ry",((x-.5)*14).toFixed(2)+"deg");c.style.setProperty("--sx",(x*100).toFixed(1)+"%")};
  c.onpointerleave=()=>{c.style.removeProperty("--rx");c.style.removeProperty("--ry");c.style.removeProperty("--sx")};
  app.querySelector('[data-a="flip"]').onclick=fl;
- const sv=app.querySelector('[data-a="save"]');sv.onclick=()=>saveCard(id,c.classList.contains("flip")?"back":"front",sv)}
+ const sv=app.querySelector('[data-a="save"]');if(sv)sv.onclick=()=>saveCard(id,c.classList.contains("flip")?"back":"front",sv)}
 async function saveCard(id,side,btn){const pl=plBy(id),old=btn.textContent;btn.disabled=true;btn.textContent="Making image…";
  try{const blob=await cardPng(id,side);if(!blob)throw new Error("no image");const name=`${pl[1]}-${pl[2]}-card${side==="back"?"-back":""}.png`;let shared=false;
   if(matchMedia("(pointer:coarse)").matches&&navigator.canShare){const file=new File([blob],name,{type:"image/png"});if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:`${pl[1]} ${pl[2]} · MC Purple 6`});shared=true}catch(e){shared=e&&e.name==="AbortError"}}}
