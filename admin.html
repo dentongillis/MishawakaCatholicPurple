@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · MC Purple 6</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f1f6;--card:#fff;--ink:#16131f;--mute:#625d73;--line:#e3e0ec;--pur:#3d1f86;--pur2:#2a1361;--gold:#f4b62b;--soft:#f5f2fc;--ok:#137a3a;--bad:#b42318}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--pur2);color:#fff;position:sticky;top:0;z-index:5}
+.top .w{display:flex;align-items:center;gap:12px;min-height:58px}
+.top img{width:34px;height:34px;border-radius:8px;background:#fff}
+.top b{font:700 20px/1 "Barlow Condensed",sans-serif}
+.top small{display:block;font-size:12px;opacity:.75}
+.top .sp{flex:1}
+.top a,.top button{color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:13px;cursor:pointer;min-height:38px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(4vw,14px)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;margin:0;line-height:1.1}
+h1{font-size:30px}h2{font-size:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.pad{padding:18px}
+.login{max-width:400px;margin:10vh auto 0}
+.login p{color:var(--mute);margin:6px 0 16px}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+input[type=password],input[type=text],select{width:100%;min-height:46px;border:1px solid #cfcadb;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;border:0;background:var(--pur);color:#fff;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #cfcadb}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #f0c7c2}
+.msg{font-size:13.5px;margin-top:10px;min-height:20px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.tabs{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:22px 0 18px}
+.tabs button{border:0;background:none;padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer;min-height:42px}
+.tabs button.on{background:var(--pur);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1 1 240px}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 10px}
+.ghead .sc{font:700 22px "Barlow Condensed",sans-serif}
+table{width:100%;border-collapse:collapse}
+th{font:600 11.5px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+td{padding:8px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.no{font:700 19px "Barlow Condensed",sans-serif;color:var(--pur);width:56px}
+th.n,td.n{width:96px;text-align:center}
+td.n input{width:72px;min-height:42px;text-align:center;border:1px solid #cfcadb;border-radius:8px;font-size:16px;padding:6px}
+td.n input:focus{border-color:var(--pur)}
+tfoot td{font-weight:700;background:var(--soft)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.hint{font-size:13px;color:var(--mute)}
+.list{display:grid;gap:8px;margin-top:10px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14px}
+.drop{border:2px dashed #cfcadb;border-radius:14px;padding:22px;text-align:center;background:var(--soft);cursor:pointer}
+.drop.over{border-color:var(--pur);background:#efe9fb}
+.drop b{display:block;font-size:16px}
+.prog{display:grid;gap:6px;margin-top:12px;font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd;display:block}
+.ph .f{padding:10px;display:grid;gap:8px}
+.ph select,.ph input{min-height:40px;font-size:14px;padding:8px 10px}
+.ph .b{display:flex;gap:8px}
+.ph .b .btn{min-height:38px;padding:8px 12px;font-size:13px;flex:1}
+.gl{font:700 18px "Barlow Condensed",sans-serif;margin:22px 0 0}
+.warn{background:#fff7e0;border:1px solid #f4d27a;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:600px){.top small{display:none}.top b{font-size:18px}.top .w{gap:8px}.top a,.top button{padding:6px 11px;white-space:nowrap;min-height:34px}.pad{padding:14px}td,th{padding:8px 5px}td.no{width:34px;padding-left:8px;font-size:17px}th.n,td.n{width:54px}td.n input{width:48px;padding:4px;min-height:40px}.tabs{display:flex}.tabs button{flex:1}.ghead h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><img src="/apple-touch-icon.png" alt=""><div><b>MC Purple 6 Admin</b><small>mcsbasketball.com</small></div><span class="sp"></span><a href="/" target="_blank" rel="noopener">View site</a><button id="out" hidden type="button">Sign out</button></div></header>
+
+<main class="w">
+  <section id="login" class="card pad login">
+    <h1>Admin sign in</h1>
+    <p>Enter the admin password to update stats and photos.</p>
+    <form id="lf"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+      <div class="acts"><button class="btn" type="submit">Sign in</button></div><div class="msg" id="lmsg" role="status"></div></form>
+  </section>
+
+  <section id="app" hidden>
+    <div id="setup" class="warn" hidden></div>
+    <div class="tabs" role="tablist"><button type="button" class="on" data-t="stats" role="tab">Player stats</button><button type="button" data-t="photos" role="tab">Photos</button></div>
+
+    <div id="v-stats">
+      <div class="card pad">
+        <div class="row"><div><label for="gsel">Game</label><select id="gsel"></select></div></div>
+        <div class="ghead"><h2 id="gtitle"></h2><span class="sc" id="gscore"></span></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>No.</th><th>Player</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th></tr></thead><tbody id="sbody"></tbody><tfoot><tr><td></td><td>Team total</td><td class="n" id="tp">—</td><td class="n" id="tr">—</td><td class="n" id="ta">—</td></tr></tfoot></table></div>
+        <div class="acts"><button class="btn" id="save" type="button">Save stats</button><button class="btn sec" id="clear" type="button">Clear this game</button><span class="hint">Leave a box blank if that stat wasn't kept. Blanks don't count against averages.</span></div>
+        <div class="msg" id="smsg" role="status"></div>
+      </div>
+      <h2 style="margin-top:26px">Games with stats</h2>
+      <div class="list" id="done"></div>
+    </div>
+
+    <div id="v-photos" hidden>
+      <div class="card pad">
+        <h2>Add photos</h2>
+        <div class="row" style="margin-top:12px"><div><label for="pgame">Game</label><select id="pgame"></select></div><div><label for="pcap">Caption (optional)</label><input id="pcap" type="text" maxlength="200" placeholder="e.g. Tip-off vs St. Joe"></div></div>
+        <label class="drop" id="drop" for="pfile" style="margin-top:14px"><b>Choose photos</b><span class="hint">or drag them here · JPEG or PNG · they're resized automatically</span><input id="pfile" type="file" accept="image/*" multiple hidden></label>
+        <div class="prog" id="prog" role="status"></div>
+      </div>
+      <h2 style="margin-top:26px">Photos on the site</h2>
+      <p class="hint" style="margin:4px 0 0">Change a photo's game or caption, then tap Save. Deleting removes it from the site.</p>
+      <div id="pall"></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const KEY = "mcsAdminPw";
+let pw = ""; try { pw = sessionStorage.getItem(KEY) || ""; } catch {}
+let DATA = { stats: {}, photos: [] }, SITE = null, dirty = false;
+
+// ---- read roster, games and teams from the public site so admin always matches it
+function grab(src, name, close) {
+  const i = src.indexOf(`const ${name} = `); if (i < 0) throw new Error(name);
+  const j = src.indexOf("\n" + close, i);
+  return new Function("return " + src.slice(i + name.length + 9, j + 2))();
+}
+async function loadSite() {
+  const html = await fetch("/", { cache: "no-store" }).then(r => r.text());
+  const TEAMS = grab(html, "TEAMS", "};"), GAMES = grab(html, "GAMES", "];"), ROSTER = grab(html, "ROSTER", "];");
+  const ME = "mcp", D = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const games = GAMES.filter(g => g[1] === ME || g[2] === ME).map(g => {
+    const [d, t] = g[0].split(" "), [y, m, dd] = d.split("-").map(Number), home = g[2] === ME, opp = home ? g[1] : g[2];
+    const dt = new Date(y, m - 1, dd), ms = home ? g[4] : g[3], os = home ? g[3] : g[4], played = ms != null && os != null;
+    return { key: `${d}-${opp}`, dt, home, opp: TEAMS[opp][1], played, ms, os, ot: g[6] === "OT",
+      label: `${D[dt.getDay()]} ${M[m - 1]} ${dd} · ${home ? "vs" : "@"} ${TEAMS[opp][1]}${played ? ` · ${ms > os ? "W" : "L"} ${ms}-${os}` : ""}` };
+  });
+  const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const players = ROSTER.slice().sort((a, b) => +a[0] - +b[0]).map(([n, f, l]) => ({ id: slug(`${f}-${l}`), n, name: `${f} ${l}` }));
+  SITE = { games, players };
+}
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { "x-admin-password": pw, ...(opts.headers || {}) } });
+  let body = {}; try { body = await r.json(); } catch {}
+  if (!r.ok) throw new Error(body.error || `Something went wrong (${r.status}).`);
+  return body;
+}
+
+// ---- sign in
+async function signIn(p) {
+  pw = p;
+  const res = await api("/api/login", { method: "POST" });
+  try { sessionStorage.setItem(KEY, pw); } catch {}
+  $("#login").hidden = true; $("#app").hidden = false; $("#out").hidden = false;
+  const s = $("#setup");
+  s.hidden = res.storage === "ready";
+  s.textContent = "Storage isn't connected in Vercel yet, so saving won't work. Connect a Blob store to the project (Storage → Create → Blob), then redeploy.";
+  await loadSite();
+  DATA = await fetch("/api/data?fresh=1", { cache: "no-store" }).then(r => r.json()).catch(() => ({ stats: {}, photos: [] }));
+  fillGames(); renderStats(); renderPhotos();
+}
+$("#lf").onsubmit = async e => {
+  e.preventDefault(); const m = $("#lmsg"); m.className = "msg"; m.textContent = "Checking…";
+  try { await signIn($("#pw").value); m.textContent = ""; } catch (err) { m.className = "msg bad"; m.textContent = err.message; }
+};
+$("#out").onclick = () => { try { sessionStorage.removeItem(KEY); } catch {} location.reload(); };
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  $("#v-stats").hidden = b.dataset.t !== "stats"; $("#v-photos").hidden = b.dataset.t !== "photos";
+});
+
+// ---- stats
+function fillGames() {
+  const played = SITE.games.filter(g => g.played).reverse(), later = SITE.games.filter(g => !g.played);
+  const opt = g => `<option value="${g.key}">${esc(g.label)}${DATA.stats[g.key] ? " ✓" : ""}</option>`;
+  const cur = $("#gsel").value;
+  $("#gsel").innerHTML = `<optgroup label="Played">${played.map(opt).join("")}</optgroup>${later.length ? `<optgroup label="Upcoming">${later.map(opt).join("")}</optgroup>` : ""}`;
+  if (cur) $("#gsel").value = cur;
+  $("#pgame").innerHTML = `<option value="">Team / general (no game)</option>${played.map(x => `<option value="${x.key}">${esc(x.label)}</option>`).join("")}`;
+}
+function renderStats() {
+  const g = SITE.games.find(x => x.key === $("#gsel").value) || SITE.games[0];
+  $("#gtitle").textContent = g.label.split(" · ").slice(0, 2).join(" · ");
+  $("#gscore").textContent = g.played ? `${g.ms > g.os ? "W" : "L"} ${g.ms}-${g.os}${g.ot ? " OT" : ""}` : "Not played yet";
+  const s = DATA.stats[g.key] || {};
+  $("#sbody").innerHTML = SITE.players.map(p => `<tr data-p="${p.id}"><td class="no">${esc(p.n)}</td><td>${esc(p.name)}</td>${["pts", "reb", "ast"].map(k =>
+    `<td class="n"><input type="number" inputmode="numeric" min="0" max="200" step="1" data-k="${k}" aria-label="${esc(p.name)} ${k.toUpperCase()}" value="${s[p.id]?.[k] ?? ""}"></td>`).join("")}</tr>`).join("");
+  dirty = false; totals(); $("#smsg").textContent = "";
+  const done = SITE.games.filter(x => DATA.stats[x.key]).reverse();
+  $("#done").innerHTML = done.map(x => `<div class="li"><span>${esc(x.label)}</span><span class="hint">${Object.keys(DATA.stats[x.key]).length} players</span></div>`).join("") || `<p class="hint">No stats entered yet.</p>`;
+}
+function totals() {
+  for (const [k, id] of [["pts", "#tp"], ["reb", "#tr"], ["ast", "#ta"]]) {
+    const v = [...document.querySelectorAll(`#sbody input[data-k=${k}]`)].map(i => i.value).filter(x => x !== "");
+    $(id).textContent = v.length ? v.reduce((a, b) => a + +b, 0) : "—";
+  }
+  const g = SITE.games.find(x => x.key === $("#gsel").value);
+  const tp = $("#tp").textContent;
+  if (g && g.played && tp !== "—" && +tp !== g.ms) $("#tp").title = `Final score was ${g.ms}`;
+}
+$("#sbody").addEventListener("input", () => { dirty = true; totals(); $("#smsg").className = "msg"; $("#smsg").textContent = "Unsaved changes"; });
+let lastGame = "";
+$("#gsel").addEventListener("focus", () => lastGame = $("#gsel").value);
+$("#gsel").onchange = () => {
+  if (dirty && !confirm("You have unsaved stats for this game. Discard them?")) { $("#gsel").value = lastGame; return; }
+  lastGame = $("#gsel").value; renderStats();
+};
+$("#save").onclick = async () => {
+  const m = $("#smsg"), players = {};
+  for (const tr of document.querySelectorAll("#sbody tr")) {
+    const row = {};
+    for (const i of tr.querySelectorAll("input")) {
+      if (i.value === "") continue;
+      const n = Number(i.value);
+      if (!Number.isInteger(n) || n < 0 || n > 200) { m.className = "msg bad"; m.textContent = "Stats must be whole numbers from 0 to 200."; i.focus(); return; }
+      row[i.dataset.k] = n;
+    }
+    if (Object.keys(row).length) players[tr.dataset.p] = row;
+  }
+  $("#save").disabled = true; m.className = "msg"; m.textContent = "Saving…";
+  try {
+    const r = await api("/api/stats", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ game: $("#gsel").value, players }) });
+    DATA.stats = r.stats; dirty = false; fillGames(); renderStats();
+    m.className = "msg ok"; m.textContent = `Saved at ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}. The site updates within a minute.`;
+  } catch (err) { m.className = "msg bad"; m.textContent = err.message; }
+  $("#save").disabled = false;
+};
+$("#clear").onclick = () => {
+  if (!confirm("Clear every stat for this game? You'll still need to tap Save.")) return;
+  document.querySelectorAll("#sbody input").forEach(i => i.value = ""); dirty = true; totals();
+  $("#smsg").className = "msg"; $("#smsg").textContent = "Cleared. Tap Save stats to remove them from the site.";
+};
+
+// ---- photos
+async function shrink(file, max, q) {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * s), h = Math.round(bmp.height * s);
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(bmp, 0, 0, w, h);
+  const blob = await new Promise(r => c.toBlob(r, "image/jpeg", q));
+  return { blob, w, h };
+}
+async function uploadFiles(files) {
+  const list = [...files].filter(f => f.type.startsWith("image/") || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name));
+  if (!list.length) return;
+  const prog = $("#prog"); prog.innerHTML = "";
+  let ok = 0;
+  for (const [i, f] of list.entries()) {
+    const line = document.createElement("div"); line.textContent = `Uploading ${i + 1} of ${list.length}: ${f.name}…`; prog.appendChild(line);
+    try {
+      const full = await shrink(f, 2000, 0.85), thumb = await shrink(f, 640, 0.8);
+      const fd = new FormData();
+      fd.append("full", full.blob, "full.jpg"); fd.append("thumb", thumb.blob, "thumb.jpg");
+      fd.append("game", $("#pgame").value); fd.append("caption", $("#pcap").value); fd.append("w", full.w); fd.append("h", full.h);
+      const r = await api("/api/photos", { method: "POST", body: fd });
+      DATA.photos = r.photos; ok++; line.textContent = `✓ ${f.name}`; line.style.color = "var(--ok)";
+    } catch (err) {
+      line.textContent = `✗ ${f.name}: ${/decode|source image|InvalidStateError/i.test(err.message + err.name) ? "this browser can't open that photo format. Save it as JPEG and try again." : err.message}`;
+      line.style.color = "var(--bad)";
+    }
+  }
+  const done = document.createElement("div"); done.innerHTML = `<b>${ok} of ${list.length} photo${list.length === 1 ? "" : "s"} added.</b> The site updates within a minute.`; prog.appendChild(done);
+  $("#pfile").value = ""; renderPhotos();
+}
+$("#pfile").onchange = e => uploadFiles(e.target.files);
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => uploadFiles(e.dataTransfer.files));
+
+function renderPhotos() {
+  const groups = new Map();
+  for (const p of DATA.photos.slice().reverse()) { const k = p.game || ""; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
+  const opts = sel => `<option value=""${sel ? "" : " selected"}>Team / general (no game)</option>` + SITE.games.filter(g => g.played).reverse().map(g => `<option value="${g.key}"${g.key === sel ? " selected" : ""}>${esc(g.label)}</option>`).join("");
+  const name = k => k ? (SITE.games.find(g => g.key === k)?.label || k) : "Team / general";
+  $("#pall").innerHTML = [...groups].map(([k, ps]) => `<div class="gl">${esc(name(k))} · ${ps.length}</div><div class="grid">${ps.map(p => `
+    <div class="ph" data-id="${esc(p.id)}"><img src="${esc(p.thumb || p.url)}" alt="" loading="lazy"><div class="f">
+      <select aria-label="Game">${opts(p.game)}</select><input type="text" maxlength="200" placeholder="Caption" aria-label="Caption" value="${esc(p.caption)}">
+      <div class="b"><button class="btn sec" data-a="save" type="button">Save</button><button class="btn danger" data-a="del" type="button">Delete</button></div></div></div>`).join("")}</div>`).join("")
+    || `<p class="hint">No photos yet.</p>`;
+}
+$("#pall").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const card = b.closest(".ph"), id = card.dataset.id;
+  if (b.dataset.a === "del" && !confirm("Delete this photo from the site? This can't be undone.")) return;
+  b.disabled = true; const t = b.textContent; b.textContent = b.dataset.a === "del" ? "Deleting…" : "Saving…";
+  try {
+    const body = b.dataset.a === "del" ? { action: "delete", id } : { action: "update", id, game: card.querySelector("select").value, caption: card.querySelector("input").value };
+    const r = await api("/api/photos", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    DATA.photos = r.photos; renderPhotos();
+  } catch (err) { alert(err.message); b.disabled = false; b.textContent = t; }
+});
+
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+if (pw) signIn(pw).catch(() => { try { sessionStorage.removeItem(KEY); } catch {} pw = ""; });
+</script>
+</body>
+</html>

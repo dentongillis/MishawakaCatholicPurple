@@ -7,8 +7,8 @@ The whole site is one file, `index.html`. It has:
 - **Team:** next game with time, gym directions and jersey color (home = white, away = purple), record, rank, stats, upcoming games and results
 - **Schedule:** every game, with filters for upcoming games and results
 - **Standings:** the full 6th Grade Division table; tap any team to see its schedule and results
-- **Roster:** every player with jersey number
-- **Film:** game video on YouTube, organized by game and quarter
+- **Roster:** every player with jersey number, games played, and points, rebounds and assists (totals and per-game averages)
+- **Media:** game video on YouTube, organized by game and quarter, plus game and team photos
 
 Schedule and scores come from the [ICCL Boys B-Team Basketball schedule](https://www.icclsports.org/boys/bteam/basketball/schedule.html).
 
@@ -23,6 +23,17 @@ All the data lives in the block marked `DATA — edit here to update the site` n
 - `UPDATED`: the date shown in the footer.
 
 Records, standings, rank, streaks and averages all calculate from `GAMES` automatically.
+
+## Admin page (stats and photos)
+
+`mcsbasketball.com/admin` is a password-protected page (not linked from the site) for entering each player's points, rebounds and assists per game and for adding, editing or deleting photos.
+
+- Blank stat boxes mean "not recorded". Averages only count games where that stat was kept.
+- Photos are resized in the browser before upload (up to 2000px), then stored with a smaller preview.
+- Stats and photos are saved in a Vercel Blob store, not in this repo. Every save also keeps a dated backup copy in `data/history/`.
+- The server code is in `api/`. The password is checked on the server against the `ADMIN_PASSWORD` environment variable in Vercel. It is never stored in this repo.
+
+Vercel setup (one time): connect a **public Blob store** to the project (Storage → Create → Blob), add an `ADMIN_PASSWORD` environment variable, then redeploy.
 
 ## Automatic updates
 

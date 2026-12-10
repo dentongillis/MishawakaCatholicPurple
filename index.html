@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MC Purple 6 Basketball</title>
-<meta name="claude:search" content="A sports-network style team site for a 6th grade Catholic league boys basketball team in purple and gold. Parents see the next game with time, gym and jersey color, the full schedule and results, league standings where each team opens its own schedule page, game film with every quarter organized by game, and the team roster with jersey numbers. Resembles a scoreboard and team page from a sports app.">
+<meta name="claude:search" content="A sports-network style team site for a 6th grade Catholic league boys basketball team in purple and gold. Parents see the next game with time, gym and jersey color, the full schedule and results, league standings where each team opens its own schedule page, game film with every quarter organized by game, the team roster with player points, rebounds and assists, and game photos. Resembles a scoreboard and team page from a sports app.">
 <meta name="description" content="Schedule, scores, standings and game film for the Mishawaka Catholic Purple 6th grade boys basketball team.">
 <link rel="canonical" href="https://www.mcsbasketball.com/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -95,7 +95,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="#home"><img alt="" id="brandLogo"><span><b>MC Purple 6</b><small>Mishawaka Catholic Saints · 6th Grade Boys</small></span></a>
-  <nav class="tabs" aria-label="Sections"><a href="#home" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg>Team</a><a href="#schedule" data-r="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Schedule</a><a href="#roster" data-r="roster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.4.1 4.1 1.7 4.7 4.8"/></svg>Roster</a><a href="#standings" data-r="standings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 4v16"/></svg>Standings</a><a href="#film" data-r="film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Film</a></nav>
+  <nav class="tabs" aria-label="Sections"><a href="#home" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg>Team</a><a href="#schedule" data-r="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Schedule</a><a href="#roster" data-r="roster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.4.1 4.1 1.7 4.7 4.8"/></svg>Roster</a><a href="#standings" data-r="standings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 4v16"/></svg>Standings</a><a href="#film" data-r="film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Media</a></nav>
 </div></header>
 <div class="tick"><button class="tkb l" id="tkl" type="button" aria-label="Scroll scores left" hidden><span>‹</span></button><div class="row" id="ticker" aria-label="League scoreboard"></div><button class="tkb r" id="tkr" type="button" aria-label="Scroll scores right"><span>›</span></button></div>
 
@@ -257,7 +257,7 @@ table.st{width:100%;border-collapse:collapse;font-size:14px}
 .lay .fg{margin-bottom:0}
 .lay .b-film .qs{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
 @media(max-width:1199px){.lay{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.lay .c1{grid-column:1;grid-row:1}.lay .c2{grid-column:1;grid-row:2}.lay .c3{grid-column:2;grid-row:1/span 2}.lay .b-film .qs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
-@media(max-width:940px){.lay{grid-template-columns:minmax(0,1fr)}.lay>div,.lay>aside{display:contents}.lay .c1,.lay .c2,.lay .c3{grid-column:auto;grid-row:auto}.b-up{order:1}.b-res{order:2}.b-st{order:3}.b-ss{order:4}.b-film{order:5}}
+@media(max-width:940px){.lay{grid-template-columns:minmax(0,1fr)}.lay>div,.lay>aside{display:contents}.lay .c1,.lay .c2,.lay .c3{grid-column:auto;grid-row:auto}.b-up{order:1}.b-res{order:2}.b-st{order:3}.b-ss{order:4}.b-ld{order:5}.b-film{order:6}.b-ph{order:7}}
 .blk .h2{margin-bottom:10px}
 .sl{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px;align-items:start}
 .srail{display:none}
@@ -293,6 +293,53 @@ table.st{width:100%;border-collapse:collapse;font-size:14px}
 .rtab .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(120% 120% at 0 0,#5a31b8,#2a1361);color:#f4b62b;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.5px;box-shadow:0 0 0 2px rgba(244,182,43,.55)}
 .rtab .nm2 b{font-weight:600;font-size:15px}
 @media(max-width:600px){.rhero .idn h1{font-size:30px}.rtab td.rn,.rtab th.c-no{width:48px;padding-left:14px}.rtab .av{width:32px;height:32px;font-size:14px}}
+.rtab tr.grp th{background:var(--card);border-bottom:0;text-align:center;font:700 12px Inter,sans-serif;color:var(--ink);padding:10px 4px 2px;letter-spacing:.3px}
+.rtab tr.grp th.g0{background:var(--card)}
+.rtab th.srt{padding:0}
+.rtab th.srt button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:inherit;gap:3px;width:100%;padding:10px 10px;cursor:pointer;min-height:40px}
+.rtab th.c-s button{justify-content:flex-end}
+.rtab th.srt button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.rtab th.srt i{font-style:normal;font-size:9px;color:var(--pur);min-width:8px}
+.rtab th.srt.on{color:var(--ink)}
+.rtab td.c-s{text-align:right;font-variant-numeric:tabular-nums}
+.rtab .gs{border-left:1px solid var(--line)}
+.rtab td.ld{font-weight:800;color:var(--pur)}
+:root[data-theme=dark] .rtab td.ld{color:#cdb8ff}
+.rtab .nm2{display:grid;line-height:1.2}
+.rtab .nm2 small{display:none;color:var(--mute);font-size:12px}
+.rtab td.rname{width:auto;min-width:190px}
+.rwrap{overflow-x:auto}
+.lds{display:grid}
+.ldr{display:grid;grid-template-columns:76px 34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ldr:last-child{border:0}
+.ldr .lk{font:600 12px Inter,sans-serif;color:var(--mute)}
+.ldr .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(120% 120% at 0 0,#5a31b8,#2a1361);color:#f4b62b;font:700 13px/1 "Barlow Condensed",sans-serif;box-shadow:0 0 0 2px rgba(244,182,43,.55)}
+.ldr .ln2{display:grid;line-height:1.2}.ldr .ln2 b{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ldr .ln2 small{color:var(--mute);font-size:12px}
+.ldr .lv{text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif}.ldr .lv small{display:block;font:500 11px Inter,sans-serif;color:var(--mute)}
+.pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pth{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);position:relative}
+.pth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.pth:hover img{transform:scale(1.04)}
+.pth:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fph{padding:14px 16px 16px;border-top:1px solid var(--line)}
+.fpl{font:600 12px Inter,sans-serif;color:var(--mute);margin-bottom:10px}
+.pcard{padding:14px}
+.pcard .pgal{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lbx{position:fixed;inset:0;z-index:80;background:rgba(8,4,20,.94);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center}
+.lbx[hidden]{display:none}
+.lbx .lp{grid-column:1;grid-row:1}.lbx .lnx{grid-column:3;grid-row:1}
+.lbx figure{grid-column:2;grid-row:1;margin:0;display:grid;justify-items:center;gap:10px;max-height:100vh;padding:56px 0 20px}
+.lbx img{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lbx figcaption{color:#fff;text-align:center;font-size:14px;display:grid;gap:4px}
+.lbx .ln{opacity:.6;font-size:12.5px}
+.lbx button{all:unset;cursor:pointer;color:#fff;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);font-size:28px;line-height:1;justify-self:center}
+.lbx button:hover{background:rgba(255,255,255,.22)}
+.lbx button:focus-visible{outline:3px solid var(--gold)}
+.lbx .lx{position:absolute;top:12px;right:12px;font-size:20px;width:44px;height:44px}
+.lbx button[hidden]{visibility:hidden}
+@media(max-width:600px){.rtab .c-no{display:none}.rtab td.rname{position:sticky;left:0;background:var(--card);z-index:1;min-width:150px;box-shadow:1px 0 0 var(--line)}.rtab tbody tr:nth-child(even) td.rname{background:light-dark(#faf9fd,#1e1a2a)}.rtab th.c-nm{position:sticky;left:0;background:var(--soft);z-index:2}.rtab tr.grp th.g1{position:sticky;left:0;z-index:2}
+.rtab .av{display:none}.rtab .nm2 small{display:block}.rtab tr.grp th.g0{}.pgal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pcard .pgal{grid-template-columns:repeat(2,minmax(0,1fr))}.pcard{padding:10px}.fph{padding:12px}
+.lbx{grid-template-columns:0 minmax(0,1fr) 0}.lbx .lp,.lbx .lnx{position:absolute;bottom:18px;width:52px;height:52px}.lbx .lp{left:24px}.lbx .lnx{right:24px}.lbx figure{padding:60px 8px 90px}.lbx img{max-height:calc(100vh - 190px)}}
 footer{padding:28px 0 40px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);margin-top:10px}
 footer a{color:inherit}
 </style>
@@ -430,6 +477,20 @@ const played=g=>g.as!=null&&g.hs!=null;
 const fin=g=>g.note==="OT"?"Final/OT":"Final";
 const vkey=g=>GAMES[g.i][0].slice(0,10)+"-"+(g.h===ME?g.a:g.h);
 const film=g=>(g.a===ME||g.h===ME)&&VIDEOS[vkey(g)]?VIDEOS[vkey(g)]:null;
+let LIVE={stats:{},photos:[]};
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const pid=pl=>slug(pl[1]+"-"+pl[2]);
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u)||/^\/_localblob\/[\w.-]+$/.test(u)?u:"";
+const gphotos=k=>LIVE.photos.filter(p=>(p.game||"")===k&&safeUrl(p.thumb||p.url));
+// Season stats per player; each average only counts games where that stat was kept
+function pstats(){const out={};const keys=new Set(G.filter(g=>g.a===ME||g.h===ME).map(vkey));
+ for(const pl of ROSTER){const id=pid(pl),s={gp:0,pts:[0,0],reb:[0,0],ast:[0,0]};
+  for(const [k,box] of Object.entries(LIVE.stats||{})){if(!keys.has(k))continue;const b=box[id];if(!b)continue;let any=false;
+   for(const st of ["pts","reb","ast"])if(Number.isFinite(b[st])){s[st][0]+=b[st];s[st][1]++;any=true}if(any)s.gp++}
+  const av=a=>a[1]?a[0]/a[1]:null;out[id]={gp:s.gp,pts:s.pts[1]?s.pts[0]:null,ppg:av(s.pts),reb:s.reb[1]?s.reb[0]:null,rpg:av(s.reb),ast:s.ast[1]?s.ast[0]:null,apg:av(s.ast)}}
+ return out}
+const statGames=()=>{const keys=new Set(G.filter(g=>g.a===ME||g.h===ME).map(vkey));return Object.keys(LIVE.stats||{}).filter(k=>keys.has(k)&&Object.keys(LIVE.stats[k]).length).length};
+const f1=v=>v==null?"—":v.toFixed(1);const f0=v=>v==null?"—":String(v);
 const PER={Q1:"1st Quarter",Q2:"2nd Quarter",Q3:"3rd Quarter",Q4:"4th Quarter",OT:"Overtime",OT1:"Overtime",OT2:"2nd Overtime",OT3:"3rd Overtime"};
 const ytUrl=(v,s)=>"https://www.youtube.com/watch?v="+encodeURIComponent(v)+(s?"&t="+s+"s":"");
 let canEmbed=false;try{canEmbed=window.top===window.self&&/^https?:$/.test(location.protocol)}catch(e){}
@@ -500,7 +561,7 @@ function home(){const me=T(ME),r=R[ME],mine=games(ME);const nx=mine.find(g=>!pla
  const lg=done[done.length-1];let lastH="";
  if(lg){const h2=lg.h===ME,o=h2?lg.a:lg.h,ms=h2?lg.hs:lg.as,os=h2?lg.as:lg.hs,w=ms>os?"W":"L";
   lastH=`<div class="last"><span class="ll">Last game</span><span class="wl ${w}">${w}</span><b>${ms}-${os}${lg.note==="OT"?" OT":""}</b><span>${h2?"vs":"@"} ${esc(T(o).short)} · ${MON[lg.dt.getMonth()]} ${lg.dt.getDate()}</span>${film(lg)?`<a href="#film-${vkey(lg)}">▶ Watch film</a>`:""}</div>`}
- const lf=done.filter(film).pop();
+ const lf=done.filter(film).pop(),LD=leaders();
  app.innerHTML=`<section class="hero"><div class="wrap"><div><div class="idn"><img src="${LOGOS.mc}" alt="Mishawaka Catholic logo"><div><h1>Mishawaka Catholic Purple 6</h1><p>Saints · ICCL Boys B-Team · 6th Grade Division · 2026–27</p></div></div>
  <div class="rec"><div><b>${recStr(ME)}</b><span>Overall</span></div><div class="g"><b>${ord(rankOf(ME))}</b><span>Rank of ${ORDER.length}</span></div><div><b>${streak(r)}</b><span>Streak</span></div><div><b>${gb(ME)}</b><span>Games back</span></div></div>${lastH}</div>${nextH}</div></section>
  <div class="wrap lay">
@@ -510,10 +571,12 @@ function home(){const me=T(ME),r=R[ME],mine=games(ME);const nx=mine.find(g=>!pla
  <div class="c2">
   <section class="blk b-res"><div class="h2"><h2>Recent results</h2><a href="#schedule">All results</a></div><ul class="gl card">${done.slice(-3).reverse().map(g=>row(g,ME)).join("")||'<li class="empty">No games played yet.</li>'}</ul></section>
   ${lf?`<section class="blk b-film"><div class="h2"><h2>Latest game film</h2><a href="#film">All game film</a></div>${filmCard(lf)}</section>`:""}
+  ${LIVE.photos.length?`<section class="blk b-ph"><div class="h2"><h2>Latest photos</h2><a href="#film">All photos</a></div><div class="card pcard">${photoSet("latest",LIVE.photos.filter(p=>safeUrl(p.thumb||p.url)).slice(-8).reverse())}</div></section>`:""}
  </div>
  <aside class="c3">
   <section class="blk b-st"><div class="h2"><h2>Division standings</h2><a href="#standings">Full standings</a></div><div class="card scroll">${table(top,true)}</div></section>
   <section class="blk b-ss"><div class="h2"><h2>Season stats</h2></div><div class="card ss"><div><b>${r.hw}-${r.hl}</b><span>Home</span></div><div><b>${r.aw}-${r.al}</b><span>Away</span></div><div><b>${up.length}</b><span>Games left</span></div><div><b>${pf}</b><span>Pts / game</span></div><div><b>${pa}</b><span>Pts allowed</span></div><div><b>${pd(ME)}</b><span>Avg point diff</span></div></div></section>
+  ${LD?`<section class="blk b-ld">${LD.replace(/^<div class="blk">|<\/div>$/g,"")}</section>`:""}
  </aside>
  </div>`}
 function table(ids,mini){const H=(c,l)=>`<th class="${c}">${l}</th>`;return `<table class="st"><thead><tr>${H("c-rk","#")}<th>Team</th><th>W</th><th>L</th>${mini?"":H("c-pct","PCT")}<th>GB</th>${mini?"":H("c-pf","PF")+H("c-pf","PA")}<th>AVG +/-</th>${mini?"":H("c-ha","HOME")+H("c-ha","AWAY")}${mini?"":H("c-strk","STRK")}</tr></thead><tbody>${ids.map(id=>{const r=R[id],t=T(id),d=avgD(id)||0,rk=rankOf(id);return `<tr class="${id===ME?"me":""}" data-id="${id}"><td class="rk c-rk">${rk}</td><td class="tm"><a href="#team-${id}"><span class="rkm">${rk}</span>${logo(id,26)}${mini?`<span class="nmx">${esc(t.short)}</span>`:`<span class="nmx full">${esc(t.name)}</span><span class="nmx shrt">${esc(t.short)}</span>`}</a></td><td>${r.w}</td><td>${r.l}</td>${mini?"":`<td class="c-pct">${pct(r).toFixed(3).replace(/^0/,"")}</td>`}<td>${gb(id)}</td>${mini?"":`<td class="c-pf">${r.pf}</td><td class="c-pf">${r.pa}</td>`}<td class="${d>0?"pos":d<0?"neg":""}">${pd(id)}</td>${mini?"":`<td class="c-ha">${r.hw}-${r.hl}</td><td class="c-ha">${r.aw}-${r.al}</td>`}${mini?"":`<td class="c-strk">${streak(r)}</td>`}</tr>`}).join("")}</tbody></table>`}
@@ -536,12 +599,13 @@ function team(id){if(!TEAMS[id]){location.hash="standings";return}const t=T(id),
  ${id!==ME&&vs.length?`<div class="card h2h" style="margin-bottom:20px">${logo(ME,30)}<b>vs MC Purple:</b>${vs.map(g=>{const d=g.dt;if(played(g)){const ms=g.h===ME?g.hs:g.as,os=g.h===ME?g.as:g.hs;return `<span class="chip">${ms>os?"MC won":"MC lost"} ${ms}-${os} · ${MON[d.getMonth()]} ${d.getDate()}</span>`}return `<span class="chip">${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()} · ${tm(d)}</span>`}).join("")}</div>`:""}
  <div class="cols"><div><div class="h2"><h2>Upcoming</h2></div><ul class="gl card">${up.map(g=>row(g,id)).join("")||'<li class="empty">No games left.</li>'}</ul></div>
  <div><div class="h2"><h2>Results</h2></div><ul class="gl card">${done.slice().reverse().map(g=>row(g,id)).join("")||'<li class="empty">No games played yet.</li>'}</ul></div></div></section></div>`}
-function filmCard(g){const per=film(g),home=g.h===ME,opp=home?g.a:g.h,ms=home?g.hs:g.as,os=home?g.as:g.hs,w=ms>os?"W":"L",k=vkey(g),d=g.dt;
+function filmCard(g){const per=film(g)||[],phs=gphotos(vkey(g)),home=g.h===ME,opp=home?g.a:g.h,ms=home?g.hs:g.as,os=home?g.as:g.hs,w=ms>os?"W":"L",k=vkey(g),d=g.dt;
  return `<article class="fg card" id="film-${k}" data-k="${k}"><header class="fh">${logo(opp,44)}<div class="tt"><b>${home?"vs":"@"} ${esc(T(opp).short)}</b><span>${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()} · ${esc(g.site)}</span></div><div class="fr"><span class="wl ${w}">${w}</span><b>${ms}-${os}</b>${g.note==="OT"?"<small>OT</small>":""}</div></header>
- <div class="player" hidden></div>
- <div class="qs">${per.map(([lab,v,s],n)=>`<a class="q" href="${ytUrl(v,s)}" target="_blank" rel="noopener" data-v="${esc(v)}" data-s="${s||0}" data-n="${n}" aria-label="Play ${esc(PER[lab]||lab)}"><span class="th"><span class="bg">${esc(lab)}</span><img src="https://i.ytimg.com/vi/${encodeURIComponent(v)}/mqdefault.jpg" alt="" loading="lazy"><span class="ql">${esc(lab)}</span><span class="pl"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="#1d1240"/></svg></span></span><span class="qn">${esc(PER[lab]||lab)}<em>${canEmbed?"Play":"YouTube ↗"}</em></span></a>`).join("")}</div></article>`}
-function filmPage(focus){const list=G.filter(g=>played(g)&&film(g)).reverse();
- app.innerHTML=`<div class="wrap"><section class="sec"><div class="h2"><h2>Game film</h2></div><p class="note" style="margin:-4px 0 16px">${list.length} game${list.length===1?"":"s"} · every quarter on YouTube. ${canEmbed?"Tap a quarter to play it here.":"Tap a quarter to watch it on YouTube."}</p>
+ ${per.length?`<div class="player" hidden></div>
+ <div class="qs">${per.map(([lab,v,s],n)=>`<a class="q" href="${ytUrl(v,s)}" target="_blank" rel="noopener" data-v="${esc(v)}" data-s="${s||0}" data-n="${n}" aria-label="Play ${esc(PER[lab]||lab)}"><span class="th"><span class="bg">${esc(lab)}</span><img src="https://i.ytimg.com/vi/${encodeURIComponent(v)}/mqdefault.jpg" alt="" loading="lazy"><span class="ql">${esc(lab)}</span><span class="pl"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="#1d1240"/></svg></span></span><span class="qn">${esc(PER[lab]||lab)}<em>${canEmbed?"Play":"YouTube ↗"}</em></span></a>`).join("")}</div>`:""}${phs.length?`<div class="fph"><div class="fpl">Photos · ${phs.length}</div>${photoSet("g-"+k,phs)}</div>`:""}</article>`}
+function filmPage(focus){const list=G.filter(g=>played(g)&&(g.a===ME||g.h===ME)&&(film(g)||gphotos(vkey(g)).length)).reverse(),team=gphotos("");
+ app.innerHTML=`<div class="wrap"><section class="sec"><div class="h2"><h2>Game film &amp; photos</h2></div><p class="note" style="margin:-4px 0 16px">${list.length} game${list.length===1?"":"s"} · every quarter on YouTube${LIVE.photos.length?" · tap a photo to see it full size":""}. ${canEmbed?"Tap a quarter to play it here.":"Tap a quarter to watch it on YouTube."}</p>
+ ${team.length?`<article class="fg card"><header class="fh"><div class="tt"><b>Team photos</b><span>${team.length} photo${team.length===1?"":"s"}</span></div></header><div class="fph" style="border:0">${photoSet("team",team)}</div></article>`:""}
  ${list.map(filmCard).join("")||'<div class="card empty">No game film yet.</div>'}</section></div>`;
  if(focus){const el=document.getElementById("film-"+focus);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}}
 function playQ(a){const card=a.closest(".fg"),k=card.dataset.k,per=VIDEOS[k],n=+a.dataset.n,[lab,v,s]=per[n],pl=card.querySelector(".player");
@@ -553,15 +617,41 @@ document.addEventListener("click",e=>{if(!canEmbed)return;const a=e.target.close
  const nx=e.target.closest("[data-next]");if(nx){const card=nx.closest(".fg");playQ(card.querySelector(`.q[data-n="${nx.dataset.next}"]`))}});
 document.addEventListener("error",e=>{if(e.target.matches&&e.target.matches(".th img"))e.target.remove()},true);
 // Roster table columns. To add stats later, add entries here, e.g. ["PPG", p => p.ppg].
-const ROSTER_COLS = [];
-function rosterPage(){const list=ROSTER.slice().sort((a,b)=>(+a[0])-(+b[0]));
+let rsort={k:"no",d:1};
+const RCOLS=[["gp","GP","Games with stats",f0],["pts","PTS","Total points",f0],["ppg","PPG","Points per game",f1],["reb","REB","Total rebounds",f0],["rpg","RPG","Rebounds per game",f1],["ast","AST","Total assists",f0],["apg","APG","Assists per game",f1]];
+function rosterPage(){const S=pstats(),ng=statGames();
+ const val=(pl,k)=>k==="no"?+pl[0]:k==="name"?pl[2]+" "+pl[1]:S[pid(pl)][k];
+ const list=ROSTER.slice().sort((a,b)=>{const x=val(a,rsort.k),y=val(b,rsort.k);if(x==null&&y==null)return +a[0]-+b[0];if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*rsort.d||(+a[0]-+b[0])});
+ const lead={};for(const k of ["ppg","rpg","apg"]){let m=null;for(const pl of ROSTER){const v=S[pid(pl)][k];if(v!=null&&(m==null||v>m))m=v}lead[k]=m}
+ const th=(k,l,ttl,cls="")=>`<th class="srt ${cls}${rsort.k===k?" on":""}" data-k="${k}" title="${esc(ttl)}" aria-sort="${rsort.k===k?(rsort.d>0?"ascending":"descending"):"none"}"><button type="button">${l}<i>${rsort.k===k?(rsort.d>0?"▲":"▼"):""}</i></button></th>`;
  const r=R[ME],nUp=games(ME).filter(g=>!played(g)&&g.dt>=now).length,top=ORDER.slice(0,6);if(!top.includes(ME))top.push(ME);
- app.innerHTML=`<section class="rhero"><div class="wrap"><div class="idn"><img src="${LOGOS.mc}" alt=""><div><h1>2026–27 Roster</h1><p>Mishawaka Catholic Purple 6 · Saints · ${list.length} players</p></div></div></div></section>
- <div class="wrap sl"><section class="sec"><div class="h2"><h2>Players</h2><span class="note" style="margin:0">${list.length} players</span></div>
- <div class="card scroll"><table class="st rtab"><thead><tr><th class="c-no">No.</th><th>Name</th>${ROSTER_COLS.map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr></thead>
- <tbody>${list.map(pl=>{const [n,f,l]=pl;return `<tr><td class="rn">${esc(n)}</td><td class="rname"><div><span class="av" aria-hidden="true">${esc((f[0]||"")+(l[0]||""))}</span><span class="nm2"><b>${esc(f)} ${esc(l)}</b></span></div></td>${ROSTER_COLS.map(c=>`<td>${esc(c[1](pl)??"—")}</td>`).join("")}</tr>`}).join("")}</tbody></table></div></section>
+ app.innerHTML=`<section class="rhero"><div class="wrap"><div class="idn"><img src="${LOGOS.mc}" alt=""><div><h1>2026–27 Roster</h1><p>Mishawaka Catholic Purple 6 · Saints · ${ROSTER.length} players</p></div></div></div></section>
+ <div class="wrap sl"><section class="sec"><div class="h2"><h2>Players &amp; stats</h2><span class="note" style="margin:0">${ng?`Stats from ${ng} game${ng===1?"":"s"}`:"Stats coming soon"}</span></div>
+ <div class="card scroll rwrap"><table class="st rtab"><thead><tr class="grp"><th class="g0 c-no"></th><th colspan="2" class="g0 g1"></th><th colspan="2">Points</th><th colspan="2">Rebounds</th><th colspan="2">Assists</th></tr>
+ <tr>${th("no","No.","Jersey number","c-no")}${th("name","Name","Name","c-nm")}${RCOLS.map(([k,l,ttl])=>th(k,l,ttl,"c-s"+(["pts","reb","ast"].includes(k)?" gs":""))).join("")}</tr></thead>
+ <tbody>${list.map(pl=>{const [n,f,l]=pl,s=S[pid(pl)];return `<tr><td class="rn c-no">${esc(n)}</td><td class="rname c-nm"><div><span class="av" aria-hidden="true" data-n="${esc(n)}">${esc((f[0]||"")+(l[0]||""))}</span><span class="nm2"><b>${esc(f)} ${esc(l)}</b><small>#${esc(n)}</small></span></div></td>${RCOLS.map(([k,,,fmt])=>`<td class="c-s${["pts","reb","ast"].includes(k)?" gs":""}${lead[k]!=null&&s[k]===lead[k]&&s[k]>0?" ld":""}">${fmt(s[k])}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>
+ <p class="note">GP = games with stats. Averages only count games where that stat was kept, so a missing game never lowers a player's average. Tap a column to sort.</p></section>
  <aside class="sec srail"><div class="blk"><div class="h2"><h2>Season so far</h2></div><div class="card ss"><div><b>${recStr(ME)}</b><span>Overall</span></div><div><b>${ord(rankOf(ME))}</b><span>Rank of ${ORDER.length}</span></div><div><b>${nUp}</b><span>Games left</span></div><div><b>${r.hw}-${r.hl}</b><span>Home</span></div><div><b>${r.aw}-${r.al}</b><span>Away</span></div><div><b>${pd(ME)}</b><span>Avg point diff</span></div></div></div>
- <div class="blk"><div class="h2"><h2>Division standings</h2><a href="#standings">Full standings</a></div><div class="card scroll">${table(top,true)}</div></div></aside></div>`}
+ ${leaders(S)}
+ <div class="blk"><div class="h2"><h2>Division standings</h2><a href="#standings">Full standings</a></div><div class="card scroll">${table(top,true)}</div></div></aside></div>`;
+ app.querySelectorAll("th.srt button").forEach(b=>b.onclick=()=>{const k=b.parentElement.dataset.k;rsort=rsort.k===k?{k,d:-rsort.d}:{k,d:k==="no"||k==="name"?1:-1};rosterPage()})}
+function leaders(S){S=S||pstats();const rows=[["ppg","Points"],["rpg","Rebounds"],["apg","Assists"]].map(([k,l])=>{let best=null;for(const pl of ROSTER){const v=S[pid(pl)][k];if(v!=null&&(!best||v>best.v))best={v,pl}}return best?`<div class="ldr"><span class="lk">${l}</span><span class="av" aria-hidden="true">${esc(best.pl[1][0]+best.pl[2][0])}</span><span class="ln2"><b>${esc(best.pl[1])} ${esc(best.pl[2])}</b><small>#${esc(best.pl[0])}</small></span><span class="lv">${best.v.toFixed(1)}<small>per game</small></span></div>`:""}).join("");
+ return rows?`<div class="blk"><div class="h2"><h2>Team leaders</h2><a href="#roster">All stats</a></div><div class="card lds">${rows}</div></div>`:""}
+// ---------- photos: gallery + lightbox
+function gallery(ps,set){return `<div class="pgal">${ps.map((p,i)=>`<button type="button" class="pth" data-set="${esc(set)}" data-i="${i}" aria-label="Open photo${p.caption?": "+esc(p.caption):""}"><img src="${esc(safeUrl(p.thumb||p.url))}" alt="${esc(p.caption||"Game photo")}" loading="lazy"></button>`).join("")}</div>`}
+const SETS={};
+function photoSet(set,ps){SETS[set]=ps;return gallery(ps,set)}
+const lb=document.createElement("div");lb.className="lbx";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Photo viewer");
+lb.innerHTML=`<button type="button" class="lx" aria-label="Close">✕</button><button type="button" class="lp" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption><span class="lc"></span><span class="ln"></span></figcaption></figure><button type="button" class="lnx" aria-label="Next photo">›</button>`;
+document.body.appendChild(lb);let lbSet=null,lbI=0,lbFrom=null;
+function lbShow(){const ps=SETS[lbSet];if(!ps||!ps.length)return;lbI=(lbI+ps.length)%ps.length;const p=ps[lbI];const img=lb.querySelector("img");img.src=safeUrl(p.url||p.thumb);img.alt=p.caption||"Game photo";
+ lb.querySelector(".lc").textContent=p.caption||"";lb.querySelector(".ln").textContent=ps.length>1?`${lbI+1} of ${ps.length}`:"";lb.querySelector(".lp").hidden=lb.querySelector(".lnx").hidden=ps.length<2}
+function lbOpen(set,i,from){lbSet=set;lbI=i;lbFrom=from;lb.hidden=false;document.documentElement.style.overflow="hidden";lbShow();lb.querySelector(".lx").focus()}
+function lbClose(){lb.hidden=true;document.documentElement.style.overflow="";if(lbFrom)lbFrom.focus()}
+lb.addEventListener("click",e=>{if(e.target.closest(".lx")||e.target===lb)lbClose();else if(e.target.closest(".lp")){lbI--;lbShow()}else if(e.target.closest(".lnx")){lbI++;lbShow()}});
+document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lbClose();else if(e.key==="ArrowLeft"){lbI--;lbShow()}else if(e.key==="ArrowRight"){lbI++;lbShow()}});
+let tx=null;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50){lbI+=dx<0?1:-1;lbShow()}});
+document.addEventListener("click",e=>{const b=e.target.closest(".pth");if(b)lbOpen(b.dataset.set,+b.dataset.i,b)});
 const tip=document.createElement("div");tip.className="tip";tip.id="pdtip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);let tipFor=null;
 function showTip(el){const id=el.dataset.pd,r=R[id],g=gp(id),d=r.pf-r.pa;
  tip.innerHTML=`<b>${esc(T(id).short)} point differential</b><div class="r"><span>Average</span><strong>${fmtAvg(id)} <em>/ game</em></strong></div><div class="r"><span>Season total</span><strong>${d>0?"+":""}${d}</strong></div><small>${r.pf} scored · ${r.pa} allowed · ${g} game${g===1?"":"s"}</small>`;
@@ -575,10 +665,12 @@ document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.clos
 document.addEventListener("focusout",e=>{if(e.target.closest&&e.target.closest("[data-pd]"))hideTip()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip();else if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.pd){e.preventDefault();showTip(e.target)}});
 addEventListener("scroll",hideTip,{passive:true,capture:true});addEventListener("resize",hideTip);
-function route(){hideTip();let h=location.hash.slice(1)||"home";if(h==="team-"+ME)h="home";const r=h.startsWith("team-")?"standings":h.startsWith("film")?"film":h;
+function route(keep){hideTip();if(!lb.hidden&&keep!==true)lbClose();let h=location.hash.slice(1)||"home";if(h==="team-"+ME)h="home";const r=h.startsWith("team-")?"standings":h.startsWith("film")?"film":h;
  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.r===(h.startsWith("team-")&&h!=="team-"+ME?"standings":r)));
- if(h==="roster")rosterPage();else if(h==="film"||h.startsWith("film-"))filmPage(h.slice(5));else if(h==="schedule")schedule();else if(h==="standings")standings();else if(h.startsWith("team-"))team(h.slice(5));else home();window.scrollTo(0,0)}
-addEventListener("hashchange",route);route();
+ if(h==="roster")rosterPage();else if(h==="film"||h.startsWith("film-"))filmPage(h.slice(5));else if(h==="schedule")schedule();else if(h==="standings")standings();else if(h.startsWith("team-"))team(h.slice(5));else home();if(keep!==true)window.scrollTo(0,0)}
+addEventListener("hashchange",()=>route());route();
+// stats and photos saved from the admin page
+if(/^https?:$/.test(location.protocol))fetch("/api/data").then(r=>r.ok?r.json():null).then(d=>{if(d&&(Object.keys(d.stats||{}).length||(d.photos||[]).length)){LIVE={stats:d.stats||{},photos:Array.isArray(d.photos)?d.photos:[]};const y=scrollY;route(true);scrollTo(0,y)}}).catch(()=>{});
 }
 </script>
 </body>
