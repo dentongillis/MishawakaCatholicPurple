@@ -8,6 +8,7 @@ The whole site is one file, `index.html`. It has:
 - **Schedule:** every game, with filters for upcoming games and results
 - **Standings:** the full 6th Grade Division table; tap any team to see its schedule and results
 - **Roster:** every player with jersey number, games played, and points, rebounds and assists (totals and per-game averages)
+- **Player profiles:** tap any player for his own page: photo, height and weight, season stats with team rank, a "Get to know" Q&A, season highs, game log, and a flippable trading card that can be saved as an image
 - **Media:** game video on YouTube, organized by game and quarter, plus game and team photos
 
 Schedule and scores come from the [ICCL Boys B-Team Basketball schedule](https://www.icclsports.org/boys/bteam/basketball/schedule.html).
@@ -19,6 +20,8 @@ All the data lives in the block marked `DATA — edit here to update the site` n
 - `GAMES`: one row per game: `[date time, visitor, home, visitor score, home score, gym]`. Use `null` scores for games not played yet. Add `"OT"` after the gym for an overtime game.
 - `VIDEOS`: game film, keyed by game date and opponent (for example `"2026-12-06-sj"`). Each period is `[label, YouTube video id, start seconds]`.
 - `ROSTER`: players as `[number, first name, last name]`. The Roster page lists them in a table sorted by number. To add stat columns later, add entries to `ROSTER_COLS` next to the roster page code.
+- `BIOS`: each player's profile, keyed by `first-last` (for example `"declan-shannon"`): height in inches, weight in pounds, favorite players, fun fact, favorite subject, foods and teams. Set `pic:1` once his photos are in `players/`.
+- `players/`: profile photos with transparent backgrounds, as `<first-last>-head.webp` (square headshot), `-action.webp` (full-body action cutout) and `-avatar.webp` (face crop for small circles).
 - `TEAMS`: team names, colors and logos.
 - `UPDATED`: the date shown in the footer.
 
