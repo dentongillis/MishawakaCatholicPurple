@@ -663,7 +663,7 @@ const played=g=>g.as!=null&&g.hs!=null;
 const fin=g=>g.note==="OT"?"Final/OT":"Final";
 const vkey=g=>GAMES[g.i][0].slice(0,10)+"-"+(g.h===ME?g.a:g.h);
 const film=g=>(g.a===ME||g.h===ME)&&VIDEOS[vkey(g)]?VIDEOS[vkey(g)]:null;
-let LIVE={stats:{...STATS},photos:[]};
+let LIVE={stats:{...STATS},photos:[],players:{}};
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const pid=pl=>slug(pl[1]+"-"+pl[2]);
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u)||/^\/_localblob\/[\w.-]+$/.test(u)||/^players\/[\w.-]+\.webp$/.test(u)?u:"";
@@ -825,12 +825,14 @@ function rosterPage(){const S=pstats(),ng=statGames();
 function leaders(S){S=S||pstats();const rows=[["ppg","Points"],["rpg","Rebounds"],["apg","Assists"]].map(([k,l])=>{let best=null;for(const pl of ROSTER){const v=S[pid(pl)][k];if(v!=null&&(!best||v>best.v))best={v,pl}}return best?`<a class="ldr" href="#player-${pid(best.pl)}"><span class="lk">${l}</span>${avatar(best.pl)}<span class="ln2"><b>${esc(best.pl[1])} ${esc(best.pl[2])}</b><small>#${esc(best.pl[0])}</small></span><span class="lv">${best.v.toFixed(1)}<small>per game</small></span></a>`:""}).join("");
  return rows?`<div class="blk"><div class="h2"><h2>Team leaders</h2><a href="#roster">All stats</a></div><div class="card lds">${rows}</div></div>`:""}
 // ---------- player profiles
-const PIMG=(id,k)=>"players/"+id+"-"+k+".webp";
-const hasPic=id=>!!(BIOS[id]&&BIOS[id].pic);
+// photos uploaded on the admin page replace the ones in players/
+const upImg=(id,k)=>{const u=LIVE.players&&LIVE.players[id]&&LIVE.players[id][k];return u?safeUrl(u):""};
+const PIMG=(id,k)=>upImg(id,k)||"players/"+id+"-"+k+".webp";
+const hasImg=(id,k)=>!!(upImg(id,k)||(BIOS[id]&&BIOS[id].pic));
 const plBy=id=>ROSTER.find(pl=>pid(pl)===id);
 const ftIn=n=>Math.floor(n/12)+"′ "+(n%12)+"″";
 const byNo=()=>ROSTER.slice().sort((a,b)=>+a[0]-+b[0]);
-function avatar(pl,cls=""){const id=pid(pl);return hasPic(id)?`<span class="av ph ${cls}" aria-hidden="true"><img src="${PIMG(id,"avatar")}" alt="" loading="lazy" decoding="async"></span>`:`<span class="av ${cls}" aria-hidden="true">${esc((pl[1][0]||"")+(pl[2][0]||""))}</span>`}
+function avatar(pl,cls=""){const id=pid(pl);return hasImg(id,"avatar")?`<span class="av ph ${cls}" aria-hidden="true"><img src="${PIMG(id,"avatar")}" alt="" loading="lazy" decoding="async"></span>`:`<span class="av ${cls}" aria-hidden="true">${esc((pl[1][0]||"")+(pl[2][0]||""))}</span>`}
 function plog(id){return G.filter(g=>played(g)&&(g.a===ME||g.h===ME)).map(g=>{const k=vkey(g),b=(LIVE.stats||{})[k]&&LIVE.stats[k][id]||null;return{g,k,b}})}
 const has=(b,st)=>b&&Number.isFinite(b[st]);
 function shared(id,f){const mine=[].concat(BIOS[id][f]).map(x=>x.toLowerCase());return byNo().filter(pl=>{const o=BIOS[pid(pl)];return pid(pl)!==id&&o&&[].concat(o[f]).some(x=>mine.includes(x.toLowerCase()))})}
@@ -848,7 +850,7 @@ function playerPage(id){const pl=plBy(id);if(!pl){location.hash="roster";return}
  const nm=p=>esc(p[1]+" "+p[2]);const bio=b?`<dl class="pbio"><div><dt>HT/WT</dt><dd>${ftIn(b.ht)}, ${b.wt} lbs</dd></div><div><dt>Favorite player</dt><dd>${esc(b.fav.join(" & "))}</dd></div></dl>`:"";
  app.innerHTML=`<section class="phero" style="--num:'${esc(n)}'"><div class="wrap">
  <div class="pnav"><a href="#roster">‹ Roster</a><span><a href="#player-${pid(prev)}" aria-label="Previous player, ${nm(prev)}">‹ <b>#${esc(prev[0])}</b> <em>${esc(prev[1])}</em></a><a href="#player-${pid(next)}" aria-label="Next player, ${nm(next)}"><b>#${esc(next[0])}</b> <em>${esc(next[1])}</em> ›</a></span></div>
- <div class="pg"><div class="pshot">${hasPic(id)?`<img src="${PIMG(id,"head")}" alt="${esc(f+" "+l)}" width="720" height="720" fetchpriority="high">`:`<span class="pmono" aria-hidden="true">${esc(n)}</span>`}</div>
+ <div class="pg"><div class="pshot">${hasImg(id,"head")?`<img src="${PIMG(id,"head")}" alt="${esc(f+" "+l)}" width="720" height="720" fetchpriority="high">`:`<span class="pmono" aria-hidden="true">${esc(n)}</span>`}</div>
  <div class="pwho"><span class="ptag"><img src="${LOGOS.mc}" alt=""><span><span class="lgx">Mishawaka Catholic</span><span class="smx">MC</span> Purple 6</span></span><h1><span>${esc(f)}</span>${esc(l)}</h1><p class="pmeta"><b>#${esc(n)}</b> · 6th Grade · Saints</p>
  ${bio}</div>${bio.replace('class="pbio"','class="pbio m"')}
  <div class="pstat"><div class="psh">2026–27 season${s.gp?` · ${s.gp} game${s.gp===1?"":"s"} with stats`:""}</div><div class="psg">${stat("ppg","PPG")}${stat("rpg","RPG")}${stat("apg","APG")}</div>${s.gp?"":`<p>Stats show up here once they're entered.</p>`}</div></div></div></section>
@@ -868,12 +870,12 @@ function pOverview(id,S){const pl=plBy(id),[n,f]=pl,b=BIOS[id],log=plog(id);
  <div class="card qc"><div class="qk">${ico("food")}Go-to food</div><div class="qv">${b.food.map(esc).join(" & ")}</div>${sh("food","Also loved by")}</div></div>`
  :`<div class="card pempty"><b>${esc(f)}'s Q&amp;A is coming soon</b><span>Check back for his favorite player, a fun fact and more.</span></div>`;
  const hi=["pts","reb","ast"].map(st=>{let best=null;for(const e of log)if(has(e.b,st)&&(!best||e.b[st]>best.b[st]))best=e;return `<div><b>${best?best.b[st]:"—"}</b><span>${{pts:"Points",reb:"Rebounds",ast:"Assists"}[st]}</span><small>${best?`vs ${esc(T(best.g.h===ME?best.g.a:best.g.h).short)} · ${MON[best.g.dt.getMonth()]} ${best.g.dt.getDate()}`:"&nbsp;"}</small></div>`}).join("");
- const pics=hasPic(id)?[{url:PIMG(id,"head"),caption:`${f} ${pl[2]} · #${n}`},{url:PIMG(id,"action"),caption:`${f} ${pl[2]} · #${n}`}]:[];SETS["p-"+id]=pics;
+ const pics=["head","action"].filter(k=>hasImg(id,k)).map(k=>({k,url:PIMG(id,k),caption:`${f} ${pl[2]} · #${n}`}));SETS["p-"+id]=pics;
  const rec=log.slice(-3).reverse();
  return `<div class="pov"><div><section class="sec"><div class="h2"><h2>Get to know #${esc(n)}</h2></div>${qa}</section>
  ${rec.length?`<section class="sec" style="padding-top:4px"><div class="h2"><h2>Recent games</h2><button type="button" class="lnk" data-go="log">Full game log</button></div>${logTable(rec)}</section>`:""}</div>
  <aside class="sec pside"><div class="blk"><div class="h2"><h2>Season highs</h2></div><div class="card ss hi">${hi}</div></div>
- ${pics.length?`<div class="blk"><div class="h2"><h2>Photo day</h2></div><div class="pday">${pics.map((p,j)=>`<button type="button" class="pth2 ${j?"act":"hd"}" data-set="p-${id}" data-i="${j}" aria-label="View ${j?"action":"head"} photo of ${esc(f)} larger"><img src="${p.url}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div></div>`:""}
+ ${pics.length?`<div class="blk"><div class="h2"><h2>Photo day</h2></div><div class="pday">${pics.map((p,j)=>`<button type="button" class="pth2 ${p.k==="action"?"act":"hd"}" data-set="p-${id}" data-i="${j}" aria-label="View ${p.k==="action"?"action":"head"} photo of ${esc(f)} larger"><img src="${p.url}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div></div>`:""}
  <div class="blk"><div class="h2"><h2>Teammates</h2><a href="#roster">Roster</a></div><div class="card mates">${byNo().filter(p=>pid(p)!==id).map(p=>`<a href="#player-${pid(p)}">${avatar(p)}<b>#${esc(p[0])}</b><span>${esc(p[1])}</span></a>`).join("")}</div></div></aside></div>`}
 function logTable(log,foot){const rows=log.map(({g,k,b})=>{const home=g.h===ME,opp=home?g.a:g.h,ms=home?g.hs:g.as,os=home?g.as:g.hs,w=ms>os,d=g.dt;
   return `<tr class="${b?"":"nost"}"><td><span class="dow">${DOW[d.getDay()]} </span>${d.getMonth()+1}/${d.getDate()}</td><td class="tm"><a href="#team-${opp}">${home?"vs":"@"} ${logo(opp,22)}<span class="nmx">${esc(T(opp).short)}</span><span class="abx">${esc(T(opp).ab)}</span></a></td><td class="res"><b class="${w?"w":"l"}">${w?"W":"L"}</b> ${ms}-${os}${g.note==="OT"?" OT":""}</td>${["pts","reb","ast"].map(st=>`<td>${has(b,st)?b[st]:"—"}</td>`).join("")}<td class="fl">${VIDEOS[k]?`<a href="#film-${k}" aria-label="Watch film">▶</a>`:""}</td></tr>`}).join("");
@@ -884,7 +886,7 @@ function pLog(id,S){const log=plog(id).slice().reverse(),s=S[id];
  <p class="note">“—” means that stat wasn't kept for that game. Averages only count games where it was.</p></section>`}
 // ---------- trading card
 function cardFront(pl,mini){const [n,f,l]=pl,id=pid(pl);return `<div class="tf"><div class="tart"><span class="tbd"></span><span class="tnum" aria-hidden="true">${esc(n)}</span>
- ${hasPic(id)?`<img class="tpl" src="${PIMG(id,"action")}" alt="" ${mini?'loading="lazy" ':""}decoding="async">`:`<span class="tmono" aria-hidden="true">${esc(f[0]+l[0])}</span>`}
+ ${hasImg(id,"action")?`<img class="tpl" src="${PIMG(id,"action")}" alt="" ${mini?'loading="lazy" ':""}decoding="async">`:`<span class="tmono" aria-hidden="true">${esc(f[0]+l[0])}</span>`}
  <img class="tlogo" src="${LOGOS.mc}" alt=""><span class="tno">#${esc(n)}</span>
  <div class="tname"><div><small>${esc(f)}</small><b>${esc(l)}</b></div><i>2026–27</i></div></div></div>`}
 function pCard(id,S){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=S[id];
@@ -912,7 +914,7 @@ async function cardPng(id,side){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=pstats
  const W=1000,H=1400,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
  const B='"Barlow Condensed","Arial Narrow",sans-serif',I='Inter,system-ui,sans-serif';
  try{await Promise.all(['800 80px "Barlow Condensed"','700 40px "Barlow Condensed"','600 40px "Barlow Condensed"','500 30px Inter','600 30px Inter','700 30px Inter'].map(q=>document.fonts.load(q)))}catch(e){}
- const load=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+ const load=src=>new Promise(r=>{const im=new Image();if(/^https:/.test(src))im.crossOrigin="anonymous";im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
  const rr=(X,Y,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h)};
  const fit=(t,font,size,max)=>{let z=size;x.font=`${font.replace("#",z+"px")}`;while(x.measureText(t).width>max&&z>10){z-=2;x.font=font.replace("#",z+"px")}return z};
  const wrap=(t,X,Y,max,lh)=>{const ws=t.split(" ");let line="",y=Y;for(const w of ws){const tst=line?line+" "+w:w;if(x.measureText(tst).width>max&&line){x.fillText(line,X,y);line=w;y+=lh}else line=tst}x.fillText(line,X,y);return y};
@@ -923,7 +925,7 @@ async function cardPng(id,side){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=pstats
   x.save();x.translate(W/2,H/2);x.rotate(25*Math.PI/180);x.fillStyle="rgba(255,255,255,.045)";for(let k=-1200;k<1200;k+=40)x.fillRect(k,-1200,6,2400);x.restore();
   const cy=ay+ah*.60,hh=ah*.08,sk=aw/2*Math.tan(14*Math.PI/180);x.fillStyle="rgba(244,182,43,.85)";x.beginPath();x.moveTo(ax,cy-hh+sk);x.lineTo(ax+aw,cy-hh-sk);x.lineTo(ax+aw,cy+hh-sk);x.lineTo(ax,cy+hh+sk);x.closePath();x.fill();
   x.fillStyle="rgba(255,255,255,.1)";x.textAlign="center";x.textBaseline="alphabetic";x.font=`800 780px ${B}`;x.fillText(n,W/2,ay+60+640);
-  const pi=hasPic(id)?await load(PIMG(id,"action")):null;
+  const pi=hasImg(id,"action")?await load(PIMG(id,"action")):null;
   if(pi){const sc=Math.min(900/pi.width,860/pi.height),w=pi.width*sc,h=pi.height*sc;x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=30;x.shadowOffsetY=20;x.drawImage(pi,W/2-w/2,ay+ah-220-h,w,h);x.restore()}
   else{x.fillStyle="#f4b62b";x.font=`800 400px ${B}`;x.fillText(f[0]+l[0],W/2,ay+ah*.62)}
   if(logoI){const w=150,h=w*logoI.height/logoI.width;x.drawImage(logoI,ax+40,ay+40,w,h)}
@@ -933,8 +935,8 @@ async function cardPng(id,side){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=pstats
   x.fillStyle="#1d1240";fit(l.toUpperCase(),`800 # ${B}`,120,aw-300);x.fillText(l.toUpperCase(),ax+50,ay+ah-55);
   x.textAlign="right";x.fillStyle="#3d1f86";x.font=`700 36px ${B}`;x.fillText("2026–27",ax+aw-50,ay+ah-58)}
  else{x.fillStyle="#fbf9ff";x.fillRect(0,0,W,H);g=x.createRadialGradient(ax,ay,0,ax,ay,W);g.addColorStop(0,"#5a31b8");g.addColorStop(.5,"#3d1f86");g.addColorStop(1,"#2a1361");x.fillStyle=g;x.fillRect(ax,ay,aw,280);
-  const cx=ax+40+110,cy=ay+30+110;x.beginPath();x.arc(cx,cy,115,0,7);x.fillStyle="#f4b62b";x.fill();x.beginPath();x.arc(cx,cy,105,0,7);x.fillStyle=hasPic(id)?"#e4dcf8":"#2a1361";x.fill();
-  const av=hasPic(id)?await load(PIMG(id,"avatar")):null;if(av){x.save();x.beginPath();x.arc(cx,cy,105,0,7);x.clip();x.drawImage(av,cx-105,cy-105,210,210);x.restore()}else{x.fillStyle="#f4b62b";x.textAlign="center";x.textBaseline="middle";x.font=`700 90px ${B}`;x.fillText(f[0]+l[0],cx,cy+4)}
+  const cx=ax+40+110,cy=ay+30+110;x.beginPath();x.arc(cx,cy,115,0,7);x.fillStyle="#f4b62b";x.fill();x.beginPath();x.arc(cx,cy,105,0,7);x.fillStyle=hasImg(id,"avatar")?"#e4dcf8":"#2a1361";x.fill();
+  const av=hasImg(id,"avatar")?await load(PIMG(id,"avatar")):null;if(av){x.save();x.beginPath();x.arc(cx,cy,105,0,7);x.clip();x.drawImage(av,cx-105,cy-105,210,210);x.restore()}else{x.fillStyle="#f4b62b";x.textAlign="center";x.textBaseline="middle";x.font=`700 90px ${B}`;x.fillText(f[0]+l[0],cx,cy+4)}
   x.textAlign="right";x.textBaseline="alphabetic";x.fillStyle="#f4b62b";x.font=`800 120px ${B}`;x.fillText("#"+n,ax+aw-40,ay+200);const nw=x.measureText("#"+n).width;
   x.textAlign="left";x.fillStyle="#fff";x.font=`600 44px ${B}`;x.fillText(f.toUpperCase(),ax+290,ay+120);fit(l.toUpperCase(),`800 # ${B}`,90,aw-290-nw-70);x.fillText(l.toUpperCase(),ax+290,ay+205);
   const lab=(t,X,Y)=>{x.fillStyle="#6b5fa0";x.font=`700 26px ${I}`;x.fillText(t.toUpperCase(),X,Y)};
@@ -981,10 +983,10 @@ function route(keep){hideTip();if(!lb.hidden&&keep!==true)lbClose();let h=locati
  if(h==="roster")rosterPage();else if(h.startsWith("player-"))playerPage(h.slice(7));else if(h==="film"||h.startsWith("film-"))filmPage(h.slice(5));else if(h==="schedule")schedule();else if(h==="standings")standings();else if(h.startsWith("team-"))team(h.slice(5));else home();if(keep!==true)window.scrollTo(0,0)}
 addEventListener("hashchange",()=>route());route();
 // stats and photos saved from the admin page
-if(/^https?:$/.test(location.protocol))fetch("/api/data").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const vids=d.videos&&typeof d.videos==="object"?d.videos:{};if(Object.keys(d.stats||{}).length||(d.photos||[]).length||Object.keys(vids).length){
+if(/^https?:$/.test(location.protocol))fetch("/api/data").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const vids=d.videos&&typeof d.videos==="object"?d.videos:{},pls=d.players&&typeof d.players==="object"?d.players:{};if(Object.keys(d.stats||{}).length||(d.photos||[]).length||Object.keys(vids).length||Object.keys(pls).length){
  // film saved on the admin page replaces the film typed in above for that game; an empty list removes it
  for(const[k,v]of Object.entries(vids)){const ok=Array.isArray(v)?v.filter(p=>Array.isArray(p)&&PER[p[0]]&&/^[A-Za-z0-9_-]{11}$/.test(p[1])):[];if(ok.length)VIDEOS[k]=ok;else delete VIDEOS[k]}
- LIVE={stats:Object.assign({},STATS,d.stats||{}),photos:Array.isArray(d.photos)?d.photos:[]};const y=scrollY;route(true);scrollTo(0,y)}}).catch(()=>{});
+ LIVE={stats:Object.assign({},STATS,d.stats||{}),photos:Array.isArray(d.photos)?d.photos:[],players:pls};const y=scrollY;route(true);scrollTo(0,y)}}).catch(()=>{});
 }
 </script>
 </body>

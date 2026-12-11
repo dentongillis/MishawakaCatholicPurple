@@ -29,7 +29,7 @@ Records, standings, rank, streaks and averages all calculate from `GAMES` automa
 
 ## Admin page (stats and photos)
 
-`mcsbasketball.com/admin` is a password-protected page (not linked from the site). Pick a game on the left, then use its tabs to enter each player's points, rebounds and assists, paste the YouTube link for each quarter (with an optional start time), and add, edit or delete photos. "Team photos" holds pictures that aren't from one game.
+`mcsbasketball.com/admin` is a password-protected page (not linked from the site). Pick a game on the left, then use its tabs to enter each player's points, rebounds and assists, paste the YouTube link for each quarter (with an optional start time), and add, edit or delete photos. "Team photos" holds pictures that aren't from one game. "Player photos" replaces any boy's headshot or action photo; the page trims cut-out photos and makes the small circle version automatically, and "Use original" goes back to the photo in `players/`.
 
 - Blank stat boxes mean "not recorded". Averages only count games where that stat was kept.
 - Photos are resized in the browser before upload (up to 2000px), then stored with a smaller preview.

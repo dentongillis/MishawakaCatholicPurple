@@ -100,6 +100,7 @@ input.err{border-color:var(--bad);box-shadow:0 0 0 3px rgba(180,35,24,.12)}
 .seg .n{font-size:11.5px;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:inline-grid;place-items:center;padding:0 6px;background:rgba(0,0,0,.08)}
 .seg button[aria-selected=true] .n{background:rgba(255,255,255,.2)}
 .seg .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.main>.card.pad{margin-top:16px}
 .ph2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .ph2 h2{font-size:23px}
 .lead{margin:0 0 16px;color:var(--mute);font-size:14px}
@@ -144,6 +145,26 @@ tfoot td{font-weight:700;background:var(--soft);border-top:1px solid var(--line)
 .ph .f{padding:10px;display:grid;gap:8px}
 .ph select,.ph input{min-height:40px;font-size:14px;padding:8px 10px}
 .ph .b{display:flex;gap:8px}.ph .b .btn{flex:1}
+/* player photos */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pp{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:grid;gap:12px;align-content:start}
+.pph{display:flex;align-items:baseline;gap:8px;font-weight:700}
+.pph b{font:800 22px/1 "Barlow Condensed",sans-serif;color:var(--pur)}
+.ppi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slot{display:grid;gap:6px;align-content:start}
+.pic{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:radial-gradient(90% 80% at 50% 40%,#7546dc 0,var(--pur) 55%,var(--pur2) 100%);display:flex;align-items:flex-end;justify-content:center;color:rgba(255,255,255,.75);font-size:12.5px;font-weight:600}
+.pic img.m{display:block;max-width:100%;max-height:100%;object-fit:contain;object-position:bottom}
+.pic.hd img.m{width:100%;height:auto}
+.pic .none{align-self:center;text-align:center;padding:10px}
+.pic .avp{position:absolute;top:8px;left:8px;width:40px;height:40px;border-radius:50%;overflow:hidden;background:linear-gradient(180deg,#efe9fd,#d8ccf5);box-shadow:0 0 0 2px var(--gold)}
+.pic .avp img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .busy{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,8,60,.55);color:#fff;font-weight:700}
+.sl{font-weight:700;font-size:13.5px}
+.src{font-size:12px;color:var(--mute);margin-top:-4px}
+.sb{display:flex;gap:6px;flex-wrap:wrap}
+.sb label.btn{margin:0}
+.sb .btn{flex:1}
+.pp .msg{min-height:0;font-size:13px}
 .empty{padding:22px;text-align:center;color:var(--mute);font-size:14px;border:1px dashed var(--line);border-radius:14px;margin-top:14px}
 .capf{margin-bottom:14px}
 @media(max-width:900px){
@@ -154,6 +175,7 @@ tfoot td{font-weight:700;background:var(--soft);border-top:1px solid var(--line)
  .savebar{position:sticky;bottom:0;z-index:5;box-shadow:0 -6px 16px -10px rgba(20,8,60,.25)}
 }
 @media(max-width:700px){
+ .pgrid{grid-template-columns:minmax(0,1fr)}
  .top small{display:none}.top b{font-size:18px}.top .w{gap:8px}.pill{padding:0 11px;min-height:34px}
  .pad{padding:14px}.savebar{margin:14px -14px -14px;padding:12px 14px}
  .gh{grid-template-columns:auto minmax(0,1fr);padding:14px 16px;gap:12px}.gh .lg{width:46px;height:46px}.gh .lg img{width:38px;height:38px}.gh h1{font-size:24px}.gh p{font-size:13px}
@@ -225,18 +247,23 @@ tfoot td{font-weight:700;background:var(--soft);border-top:1px solid var(--line)
       <div class="prog" id="prog" role="status"></div>
       <div id="pall"></div>
     </div>
+    <div id="p-players" class="card pad" hidden>
+      <div class="ph2"><h2>Player photos</h2></div>
+      <p class="lead">Each player has a headshot, used on his profile and in the small circles around the site, and an action photo, used on his trading card. Photos with the background removed look best, like the cut-outs from practice. Regular photos work too.</p>
+      <div class="pgrid" id="pgrid"></div>
+    </div>
   </section>
 </div>
 
 <script type="module">
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const KEY = "mcsAdminPw", TEAM = "team";
+const KEY = "mcsAdminPw", TEAM = "team", PLAYERS = "players";
 const PERIODS = ["Q1", "Q2", "Q3", "Q4", "OT", "OT2", "OT3"];
 const PNAME = { Q1: "1st quarter", Q2: "2nd quarter", Q3: "3rd quarter", Q4: "4th quarter", OT: "Overtime", OT2: "2nd overtime", OT3: "3rd overtime" };
 const PSHORT = { Q1: "Q1", Q2: "Q2", Q3: "Q3", Q4: "Q4", OT: "OT", OT2: "2OT", OT3: "3OT" };
 let pw = ""; try { pw = sessionStorage.getItem(KEY) || ""; } catch {}
-let DATA = { stats: {}, videos: {}, photos: [] }, SITE = null, cur = null, tab = "stats";
+let DATA = { stats: {}, videos: {}, photos: [], players: {} }, SITE = null, cur = null, tab = "stats";
 const dirty = { stats: false, film: false };
 let removed = new Set(); // overtime rows taken off before saving
 
@@ -261,7 +288,8 @@ async function loadSite() {
   });
   const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const players = ROSTER.slice().sort((a, b) => +a[0] - +b[0]).map(([n, f, l]) => ({ id: slug(`${f}-${l}`), n, name: `${f} ${l}` }));
-  let seed = {}, vseed = {}; try { seed = grab(html, "STATS", "};"); } catch {} try { vseed = grab(html, "VIDEOS", "};"); } catch {}
+  let seed = {}, vseed = {}, bios = {}; try { seed = grab(html, "STATS", "};"); } catch {} try { vseed = grab(html, "VIDEOS", "};"); } catch {} try { bios = grab(html, "BIOS", "};"); } catch {}
+  for (const p of players) p.built = !!bios[p.id]?.pic;
   SITE = { games, players, seed, vseed, myLogo: LOGOS.mc || "" };
 }
 // stats and film typed into the site file come first; anything saved here replaces that game
@@ -288,11 +316,11 @@ async function signIn(p) {
   s.textContent = "Storage isn't connected in Vercel yet, so saving won't work.";
   await loadSite();
   const d = await fetch("/api/data?fresh=1", { cache: "no-store" }).then(r => r.json()).catch(() => ({}));
-  DATA = { stats: withSeed(d.stats, SITE.seed), videos: withSeed(d.videos, SITE.vseed), photos: d.photos || [] };
+  DATA = { stats: withSeed(d.stats, SITE.seed), videos: withSeed(d.videos, SITE.vseed), photos: d.photos || [], players: d.players || {} };
   renderList();
   const [hk, ht] = decodeURIComponent(location.hash.slice(1)).split("/");
   const played = SITE.games.filter(g => g.played);
-  const start = hk === TEAM || SITE.games.some(g => g.key === hk) ? hk : (played.at(-1) || SITE.games[0]).key;
+  const start = hk === TEAM || hk === PLAYERS || SITE.games.some(g => g.key === hk) ? hk : (played.at(-1) || SITE.games[0]).key;
   openGame(start, ht, !hk && matchMedia("(max-width:900px)").matches);
 }
 $("#lf").onsubmit = async e => {
@@ -316,7 +344,8 @@ function renderList() {
       <span class="chips"><span class="chip${hasStats(g.key) ? " on" : ""}">Stats</span><span class="chip${f ? " on" : ""}">Film${f ? ` · ${f}` : ""}</span><span class="chip${ph ? " on" : ""}">Photos${ph ? ` · ${ph}` : ""}</span></span></button>`;
   }).join("") || `<p class="hint">No games played yet.</p>`;
   const tp = photosOf(TEAM).length;
-  $("#olist").innerHTML = `<button type="button" class="gi" data-k="${TEAM}" aria-current="${cur === TEAM}"><span class="lg">${SITE.myLogo ? `<img src="${SITE.myLogo}" alt="">` : "<span>MC</span>"}</span><span class="t">Team photos</span><span class="r"></span><span class="d">Practice, team pictures, anything not from one game</span><span class="chips"><span class="chip${tp ? " on" : ""}">Photos${tp ? ` · ${tp}` : ""}</span></span></button>`;
+  const up = Object.values(DATA.players).filter(p => p.head || p.action).length, withPics = SITE.players.filter(p => p.built || DATA.players[p.id]?.head).length;
+  $("#olist").innerHTML = `<button type="button" class="gi" data-k="${PLAYERS}" aria-current="${cur === PLAYERS}"><span class="lg"><span>#</span></span><span class="t">Player photos</span><span class="r"></span><span class="d">Headshots and action photos for profiles and cards</span><span class="chips"><span class="chip${withPics ? " on" : ""}">${withPics} of ${SITE.players.length} have photos</span>${up ? `<span class="chip on">${up} uploaded here</span>` : ""}</span></button>` + `<button type="button" class="gi" data-k="${TEAM}" aria-current="${cur === TEAM}"><span class="lg">${SITE.myLogo ? `<img src="${SITE.myLogo}" alt="">` : "<span>MC</span>"}</span><span class="t">Team photos</span><span class="r"></span><span class="d">Practice, team pictures, anything not from one game</span><span class="chips"><span class="chip${tp ? " on" : ""}">Photos${tp ? ` · ${tp}` : ""}</span></span></button>`;
   $("#ulist").innerHTML = SITE.games.filter(g => !g.played).map(g => `<div><span><b>${esc(g.date)}</b> · ${g.vs} ${esc(g.opp)}</span><span>${esc(g.time)}</span></div>`).join("") || `<div>No more games scheduled.</div>`;
 }
 $(".side").addEventListener("click", e => { const b = e.target.closest(".gi"); if (b && b.dataset.k !== cur) { if (okToLeave()) openGame(b.dataset.k); } else if (b) showPanel(); });
@@ -326,6 +355,15 @@ function showPanel() { $("#app").classList.replace("list", "game"); }
 function openGame(k, t, stayOnList) {
   dirty.stats = dirty.film = false;
   cur = k; const g = SITE.games.find(x => x.key === k), team = k === TEAM;
+  if (k === PLAYERS) {
+    $("#gh").innerHTML = `<span class="lg"><span>#</span></span><div><h1>Player photos</h1><p>Headshots and action photos</p></div>`;
+    $("#seg").hidden = true; for (const x of ["stats", "film", "photos"]) $(`#p-${x}`).hidden = true;
+    $("#p-players").hidden = false; renderPlayers(); renderList();
+    history.replaceState(null, "", `#${PLAYERS}`);
+    if (!stayOnList) { showPanel(); if (matchMedia("(max-width:900px)").matches) scrollTo(0, 0); }
+    return;
+  }
+  $("#p-players").hidden = true;
   $("#gh").innerHTML = team
     ? `<span class="lg">${SITE.myLogo ? `<img src="${SITE.myLogo}" alt="">` : "<span>MC</span>"}</span><div><h1>Team photos</h1><p>Photos that aren't from one game</p></div>`
     : `<span class="lg">${logoBox(g)}</span><div><h1>${g.vs} ${esc(g.opp)}</h1><p>${esc(g.date)}${g.time ? ` · ${esc(g.time)}` : ""} · ${g.home ? "Home" : "Away"}</p></div>
@@ -495,6 +533,82 @@ $("#fsave").onclick = async () => {
   } catch (err) { say(m, err.message, "bad"); }
   $("#fsave").disabled = false;
 };
+
+// ---- player photos
+const pimg = (id, k) => DATA.players[id]?.[k] || "";
+function slotHtml(p, kind) {
+  const up = pimg(p.id, kind), src = up || (p.built ? `/players/${p.id}-${kind}.webp` : ""), av = pimg(p.id, "avatar") || (p.built ? `/players/${p.id}-avatar.webp` : "");
+  const when = up && DATA.players[p.id]?.updated ? new Date(DATA.players[p.id].updated).toLocaleDateString([], { month: "short", day: "numeric" }) : "";
+  const name = kind === "head" ? "Headshot" : "Action photo";
+  return `<div class="slot" data-kind="${kind}">
+    <div class="pic ${kind === "head" ? "hd" : "act"}">${src ? `<img class="m" src="${esc(src)}" alt="${esc(p.name)} ${name.toLowerCase()}" loading="lazy">` : `<span class="none">No photo yet</span>`}${kind === "head" && av && src ? `<span class="avp" title="How it looks in small circles"><img src="${esc(av)}" alt=""></span>` : ""}</div>
+    <span class="sl">${name}</span><span class="src">${up ? `Uploaded here${when ? ` ${when}` : ""}` : src ? "Original photo" : "Not added yet"}</span>
+    <div class="sb"><label class="btn sec sm">${src ? "Replace" : "Add photo"}<input type="file" accept="image/*" hidden data-kind="${kind}" aria-label="${src ? "Replace" : "Add"} ${esc(p.name)}'s ${name.toLowerCase()}"></label>${up ? `<button type="button" class="btn ghost sm" data-reset="${kind}">${p.built ? "Use original" : "Remove"}</button>` : ""}</div>
+  </div>`;
+}
+function renderPlayers() {
+  $("#pgrid").innerHTML = SITE.players.map(p => `<div class="pp" data-p="${p.id}"><div class="pph"><b>#${esc(p.n)}</b>${esc(p.name)}</div><div class="ppi">${slotHtml(p, "head")}${slotHtml(p, "action")}</div><div class="msg" role="status"></div></div>`).join("");
+}
+// Load a photo and find the person: cut-outs are trimmed to the visible part, regular photos are kept whole
+async function readPhoto(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const sc = Math.min(1, 2400 / Math.max(bmp.width, bmp.height)), W = Math.round(bmp.width * sc), H = Math.round(bmp.height * sc);
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true });
+  x.drawImage(bmp, 0, 0, W, H);
+  const a = x.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = -1, y1 = -1, clear = 0;
+  for (let y = 0; y < H; y++) for (let i = (y * W) * 4 + 3, xx = 0; xx < W; xx++, i += 4) { const v = a[i]; if (v < 10) clear++; if (v > 12) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  const cutout = clear > W * H * 0.02 && x1 >= 0;
+  return cutout ? { c, box: [x0, y0, x1 - x0 + 1, y1 - y0 + 1], cutout } : { c, box: [0, 0, W, H], cutout };
+}
+function draw(src, [sx, sy, sw, sh], w, h, dx = 0, dy = 0, dw = w, dh = h) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+  x.imageSmoothingQuality = "high"; x.drawImage(src, sx, sy, sw, sh, dx, dy, dw, dh); return c;
+}
+const encode = c => new Promise(r => c.toBlob(b => b && b.type === "image/webp" ? r(b) : c.toBlob(r, "image/png"), "image/webp", 0.85));
+async function makeHead(file) {
+  const { c, box: [bx, by, bw, bh], cutout } = await readPhoto(file);
+  let head, avatar;
+  if (cutout) { // square, centred, shoulders on the bottom edge
+    const S = Math.max(bw, bh); head = draw(c, [bx, by, bw, bh], 720, 720, (S - bw) / 2 * 720 / S, (S - bh) * 720 / S, bw * 720 / S, bh * 720 / S);
+    const side = Math.min(bw, bh) * 0.78; avatar = draw(c, [bx + (bw - side) / 2, by + bh * 0.02, side, side], 320, 320);
+  } else { // regular photo: square crop, a little above centre
+    const side = Math.min(bw, bh), sx = (bw - side) / 2, sy = Math.max(0, (bh - side) * 0.3); head = draw(c, [sx, sy, side, side], 720, 720);
+    const a = side * 0.72; avatar = draw(c, [sx + (side - a) / 2, sy + side * 0.04, a, a], 320, 320);
+  }
+  return { head: await encode(head), avatar: await encode(avatar) };
+}
+async function makeAction(file) {
+  const { c, box } = await readPhoto(file), [, , bw, bh] = box, s = Math.min(1100 / bh, 1400 / bw);
+  return { action: await encode(draw(c, box, Math.round(bw * s), Math.round(bh * s))) };
+}
+$("#pgrid").addEventListener("change", async e => {
+  const inp = e.target.closest("input[type=file]"); if (!inp || !inp.files[0]) return;
+  const card = inp.closest(".pp"), id = card.dataset.p, kind = inp.dataset.kind, m = card.querySelector(".msg"), pic = inp.closest(".slot").querySelector(".pic"), file = inp.files[0];
+  const busy = document.createElement("div"); busy.className = "busy"; busy.textContent = "Uploading…"; pic.appendChild(busy);
+  say(m, ""); card.querySelectorAll("input,button").forEach(b => b.disabled = true);
+  try {
+    const parts = kind === "head" ? await makeHead(file) : await makeAction(file);
+    const fd = new FormData(); fd.append("player", id); fd.append("kind", kind);
+    for (const [k, b] of Object.entries(parts)) fd.append(k, b, `${k}.${b.type === "image/webp" ? "webp" : "png"}`);
+    const r = await api("/api/players", { method: "POST", body: fd });
+    DATA.players = r.players; renderPlayers(); renderList();
+    say($(`.pp[data-p="${id}"] .msg`), `${kind === "head" ? "Headshot" : "Action photo"} saved. It shows on the site within a minute.`, "ok");
+  } catch (err) {
+    busy.remove(); card.querySelectorAll("input,button").forEach(b => b.disabled = false); inp.value = "";
+    say(m, /decode|source image|InvalidStateError/i.test(err.message + err.name) ? "This browser can't open that photo format. Save it as PNG or JPEG and try again." : err.message, "bad");
+  }
+});
+$("#pgrid").addEventListener("click", async e => {
+  const b = e.target.closest("[data-reset]"); if (!b) return;
+  const card = b.closest(".pp"), id = card.dataset.p, kind = b.dataset.reset, p = SITE.players.find(x => x.id === id);
+  if (!confirm(p.built ? `Go back to ${p.name}'s original ${kind === "head" ? "headshot" : "action photo"}?` : `Remove ${p.name}'s ${kind === "head" ? "headshot" : "action photo"}?`)) return;
+  b.disabled = true;
+  try {
+    const r = await api("/api/players", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "reset", player: id, kind }) });
+    DATA.players = r.players; renderPlayers(); renderList();
+    say($(`.pp[data-p="${id}"] .msg`), p.built ? "Back to the original photo." : "Photo removed.", "ok");
+  } catch (err) { b.disabled = false; say(card.querySelector(".msg"), err.message, "bad"); }
+});
 
 // ---- photos
 async function shrink(file, max, q) {

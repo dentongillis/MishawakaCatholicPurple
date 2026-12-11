@@ -1,10 +1,11 @@
 // Shared helpers for the admin API: password check and reading/writing site data in Vercel Blob.
 // Site data lives in one JSON file:
-// { stats: { [gameKey]: { [playerId]: {pts, reb, ast} } }, videos: { [gameKey]: [[label, youtubeId, startSeconds?], ...] }, photos: [...] }
+// { stats: { [gameKey]: { [playerId]: {pts, reb, ast} } }, videos: { [gameKey]: [[label, youtubeId, startSeconds?], ...] },
+//   photos: [...], players: { [playerId]: { head, avatar, action } } (URLs of profile photos uploaded on the admin page) }
 import { createHash, timingSafeEqual, randomUUID } from "node:crypto";
 
 const DATA_PATH = "data/site.json";
-const EMPTY = () => ({ stats: {}, videos: {}, photos: [], updated: null });
+const EMPTY = () => ({ stats: {}, videos: {}, photos: [], players: {}, updated: null });
 
 // ---- storage: Vercel Blob in production, a local folder when LOCAL_BLOB_DIR is set (testing only)
 let blob = null;
@@ -23,8 +24,8 @@ async function store() {
       // keep a dated backup of every save so nothing can be lost by mistake
       await blob.put(`data/history/site-${new Date().toISOString().replace(/[:.]/g, "-")}.json`, body, { access: "public", addRandomSuffix: true, contentType: "application/json" });
     },
-    async putImage(name, bytes) {
-      const r = await blob.put(`photos/${name}`, bytes, { access: "public", addRandomSuffix: true, contentType: "image/jpeg" });
+    async putImage(name, bytes, type = "image/jpeg", folder = "photos") {
+      const r = await blob.put(`${folder}/${name}`, bytes, { access: "public", addRandomSuffix: true, contentType: type });
       return r.url;
     },
     async remove(urls) { if (urls.length) await blob.del(urls); }
@@ -44,7 +45,7 @@ function localStore() {
 
 export const readData = async () => { const d = await (await store()).read(); return { ...EMPTY(), ...d }; };
 export const writeData = async d => { d.updated = new Date().toISOString(); await (await store()).write(d); return d; };
-export const putImage = async (name, bytes) => (await store()).putImage(name, bytes);
+export const putImage = async (name, bytes, type, folder) => (await store()).putImage(name, bytes, type, folder);
 export const removeFiles = async urls => (await store()).remove(urls);
 
 // ---- auth
