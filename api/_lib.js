@@ -1,9 +1,10 @@
 // Shared helpers for the admin API: password check and reading/writing site data in Vercel Blob.
-// Site data lives in one JSON file: { stats: { [gameKey]: { [playerId]: {pts, reb, ast} } }, photos: [...] }
+// Site data lives in one JSON file:
+// { stats: { [gameKey]: { [playerId]: {pts, reb, ast} } }, videos: { [gameKey]: [[label, youtubeId, startSeconds?], ...] }, photos: [...] }
 import { createHash, timingSafeEqual, randomUUID } from "node:crypto";
 
 const DATA_PATH = "data/site.json";
-const EMPTY = () => ({ stats: {}, photos: [], updated: null });
+const EMPTY = () => ({ stats: {}, videos: {}, photos: [], updated: null });
 
 // ---- storage: Vercel Blob in production, a local folder when LOCAL_BLOB_DIR is set (testing only)
 let blob = null;
@@ -71,4 +72,6 @@ export const cleanStat = v => {
   const n = Number(v);
   return Number.isInteger(n) && n >= 0 && n <= 200 ? n : undefined; // undefined = invalid
 };
+export const PERIODS = ["Q1", "Q2", "Q3", "Q4", "OT", "OT2", "OT3"];
+export const cleanYouTubeId = s => /^[A-Za-z0-9_-]{11}$/.test(String(s)) ? String(s) : null;
 export const newId = () => randomUUID().slice(0, 12);

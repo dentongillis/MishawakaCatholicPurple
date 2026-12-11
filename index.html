@@ -981,7 +981,10 @@ function route(keep){hideTip();if(!lb.hidden&&keep!==true)lbClose();let h=locati
  if(h==="roster")rosterPage();else if(h.startsWith("player-"))playerPage(h.slice(7));else if(h==="film"||h.startsWith("film-"))filmPage(h.slice(5));else if(h==="schedule")schedule();else if(h==="standings")standings();else if(h.startsWith("team-"))team(h.slice(5));else home();if(keep!==true)window.scrollTo(0,0)}
 addEventListener("hashchange",()=>route());route();
 // stats and photos saved from the admin page
-if(/^https?:$/.test(location.protocol))fetch("/api/data").then(r=>r.ok?r.json():null).then(d=>{if(d&&(Object.keys(d.stats||{}).length||(d.photos||[]).length)){LIVE={stats:Object.assign({},STATS,d.stats||{}),photos:Array.isArray(d.photos)?d.photos:[]};const y=scrollY;route(true);scrollTo(0,y)}}).catch(()=>{});
+if(/^https?:$/.test(location.protocol))fetch("/api/data").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const vids=d.videos&&typeof d.videos==="object"?d.videos:{};if(Object.keys(d.stats||{}).length||(d.photos||[]).length||Object.keys(vids).length){
+ // film saved on the admin page replaces the film typed in above for that game; an empty list removes it
+ for(const[k,v]of Object.entries(vids)){const ok=Array.isArray(v)?v.filter(p=>Array.isArray(p)&&PER[p[0]]&&/^[A-Za-z0-9_-]{11}$/.test(p[1])):[];if(ok.length)VIDEOS[k]=ok;else delete VIDEOS[k]}
+ LIVE={stats:Object.assign({},STATS,d.stats||{}),photos:Array.isArray(d.photos)?d.photos:[]};const y=scrollY;route(true);scrollTo(0,y)}}).catch(()=>{});
 }
 </script>
 </body>
