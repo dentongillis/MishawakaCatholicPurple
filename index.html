@@ -492,7 +492,7 @@ a.ldr{text-decoration:none;color:inherit}a.ldr:hover{background:var(--soft)}a.ld
 .tft{font:700 2.6cqw/1 Inter,sans-serif;letter-spacing:.2cqw;text-transform:uppercase;text-align:center;color:#6b5fa0;padding:0 2cqw 3cqw}
 /* card tiers (pictures in cards/) */
 .tf.ti{background:none;padding:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 2.5cqw 3.5cqw rgba(20,8,60,.42))}
-.tf.ti::after{display:none}
+.tf.ti::after{border-radius:0;mix-blend-mode:screen;background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.16) 45%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.16) 55%,transparent 62%);-webkit-mask:var(--tbg) center/100% 100% no-repeat;mask:var(--tbg) center/100% 100% no-repeat}
 .tmini .tf.ti{box-shadow:none;filter:drop-shadow(0 2.5cqw 3cqw rgba(20,8,60,.38))}
 .tmini.on .tf.ti{outline:none;filter:drop-shadow(0 0 0 #3d1f86) drop-shadow(0 0 2.2cqw rgba(61,31,134,.85))}
 .tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
@@ -927,7 +927,7 @@ const tierName=x=>x.name||"Tier "+x.n;
 const tierSel={};
 const curTier=id=>{const u=unlocked(id);return u.find(x=>x.n===tierSel[id])||u[u.length-1]};
 function cardFront(pl,mini,tier){const [n,f,l]=pl,id=pid(pl),tr=tier||unlocked(id).slice(-1)[0];
- if(tr&&tr.img)return `<div class="tf ti"><img class="tbg" src="${tr.img}" alt="" ${mini?'loading="lazy" ':""}decoding="async"><span class="tnum" aria-hidden="true">${esc(n)}</span>
+ if(tr&&tr.img)return `<div class="tf ti" style="--tbg:url(&quot;${esc(tr.img)}&quot;)"><img class="tbg" src="${tr.img}" alt="" ${mini?'loading="lazy" ':""}decoding="async"><span class="tnum" aria-hidden="true">${esc(n)}</span>
  ${hasImg(id,"action")?`<img class="tpl" src="${PIMG(id,"action")}" alt="" ${mini?'loading="lazy" ':""}decoding="async">`:`<span class="tmono" aria-hidden="true">${esc(f[0]+l[0])}</span>`}
  <span class="tno2">#${esc(n)}</span><div class="tname2"><small>${esc(f)}</small><b>${esc(l)}</b></div></div>`;
  return `<div class="tf"><div class="tart"><span class="tbd"></span><span class="tnum" aria-hidden="true">${esc(n)}</span>
