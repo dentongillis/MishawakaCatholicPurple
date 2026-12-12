@@ -455,7 +455,7 @@ a.ldr{text-decoration:none;color:inherit}a.ldr:hover{background:var(--soft)}a.ld
 .tstage{display:grid;justify-items:center;gap:14px}
 .tact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .tnote{margin:0;text-align:center;max-width:320px}
-.tcard{width:min(350px,80vw);aspect-ratio:5/7;container-type:inline-size;perspective:1600px;cursor:pointer;border-radius:16px;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .2s ease-out}
+.tcard{width:min(350px,80vw);aspect-ratio:1089/1445;container-type:inline-size;perspective:1600px;cursor:pointer;border-radius:16px;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .2s ease-out}
 .tcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
 .tin{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d}
 .tcard.flip .tin{transform:rotateY(180deg)}
@@ -487,9 +487,35 @@ a.ldr{text-decoration:none;color:inherit}a.ldr:hover{background:var(--soft)}a.ld
 .tst table{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}
 .tst th{font:600 2.6cqw/1.3 Inter,sans-serif;color:#6b5fa0;padding:0}
 .tst td{font:700 5.2cqw/1.1 "Barlow Condensed",sans-serif;padding:0}
-.tsc{padding:2.6cqw 4cqw;display:grid;gap:1.5cqw;flex:1;align-content:start}
-.tsc p{margin:.3cqw 0 0;font:500 3.5cqw/1.28 Inter,sans-serif}
+.tsc{padding:2.2cqw 4cqw;display:grid;gap:1.2cqw;flex:1;align-content:start}
+.tsc p{margin:.2cqw 0 0;font:500 3.4cqw/1.25 Inter,sans-serif}
 .tft{font:700 2.6cqw/1 Inter,sans-serif;letter-spacing:.2cqw;text-transform:uppercase;text-align:center;color:#6b5fa0;padding:0 2cqw 3cqw}
+/* card tiers (pictures in cards/) */
+.tf.ti{background:none;padding:0;border-radius:5.5cqw;overflow:hidden}
+.tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.ti .tnum{top:8%;font-size:70cqw}
+.ti .tpl{bottom:21.5%;height:63%;width:86cqw}
+.ti .tmono{inset:14% 0 30%}
+.tno2{position:absolute;left:70.9%;top:7.34%;width:19.1%;height:9%;display:grid;place-items:center;font:800 8.6cqw/1 "Barlow Condensed",sans-serif;color:#1d1240;text-shadow:0 .25cqw 0 rgba(255,255,255,.45);padding-top:.5cqw}
+.tname2{position:absolute;left:11%;width:59%;top:80.5%;height:15.5%;display:flex;flex-direction:column;justify-content:center;color:#1d1240;text-shadow:0 .25cqw 0 rgba(255,255,255,.4)}
+.tname2 small{font:600 4.8cqw/1 "Barlow Condensed",sans-serif;letter-spacing:.4cqw;text-transform:uppercase;color:#3d1f86}
+.tname2 b{font:800 11cqw/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.tierbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;width:min(350px,80vw)}
+.tlab{text-align:center;display:grid;gap:2px;justify-items:center}
+.tlab b{font:700 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.tlab>span{font-size:12.5px;color:var(--mute);font-weight:600}
+.tdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:5px}
+.tdots button,.tdots span{all:unset;box-sizing:border-box;width:11px;height:11px;border-radius:50%}
+.tdots button{cursor:pointer;background:#f4b62b;opacity:.55}
+.tdots button.on{opacity:1;box-shadow:0 0 0 2px var(--card),0 0 0 4px #f4b62b}
+.tdots button:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+.tdots .lk{border:2px solid var(--line);background:transparent}
+.tarr{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 26px/1 Inter,sans-serif;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.tarr:hover{background:var(--soft)}.tarr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tcard.swap .tin{animation:tswap .35s cubic-bezier(.2,.75,.2,1)}
+@keyframes tswap{from{opacity:.2;transform:scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tcard.swap .tin{animation:none}}
+.tmini em{font-style:normal;font-size:11.5px;font-weight:700;color:#b07d00;margin-top:-6px}
 .tset .h2{margin-bottom:14px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 14px}
 .tmini{display:grid;gap:8px;justify-items:center;text-decoration:none;font:600 13px Inter,sans-serif;color:var(--mute)}
@@ -627,6 +653,9 @@ const BIOS = {
 };
 // Player stats by game (key = game date + opponent id). Blank = not recorded, so leave a stat out rather than guessing.
 // Anything saved on the admin page for the same game replaces that game here.
+// Card tiers: tier 1 is the original card design; each higher tier is a card picture in cards/.
+// A player's card level unlocks every tier up to it. The admin page can add, rename or replace tiers and set levels.
+const TIERS = [[1,"Base"],[2,"Gilded","cards/tier-02.webp"],[3,"Shimmer","cards/tier-03.webp"]];
 const STATS = {
  "2026-12-06-sj":{
   "declan-shannon":{pts:11,reb:4},
@@ -663,10 +692,10 @@ const played=g=>g.as!=null&&g.hs!=null;
 const fin=g=>g.note==="OT"?"Final/OT":"Final";
 const vkey=g=>GAMES[g.i][0].slice(0,10)+"-"+(g.h===ME?g.a:g.h);
 const film=g=>(g.a===ME||g.h===ME)&&VIDEOS[vkey(g)]?VIDEOS[vkey(g)]:null;
-let LIVE={stats:{...STATS},photos:[],players:{}};
+let LIVE={stats:{...STATS},photos:[],players:{},tiers:{},levels:{}};
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const pid=pl=>slug(pl[1]+"-"+pl[2]);
-const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u)||/^\/_localblob\/[\w.-]+$/.test(u)||/^players\/[\w.-]+\.webp$/.test(u)?u:"";
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u)||/^\/_localblob\/[\w.-]+$/.test(u)||/^(players|cards)\/[\w.-]+\.webp$/.test(u)?u:"";
 const gphotos=k=>LIVE.photos.filter(p=>(p.game||"")===k&&safeUrl(p.thumb||p.url));
 // Season stats per player; each average only counts games where that stat was kept
 function pstats(){const out={};const keys=new Set(G.filter(g=>g.a===ME||g.h===ME).map(vkey));
@@ -885,39 +914,70 @@ function pLog(id,S){const log=plog(id).slice().reverse(),s=S[id];
  ${log.length?logTable(log,`<tfoot><tr><td colspan="3">Season average</td><td>${f1(s.ppg)}</td><td>${f1(s.rpg)}</td><td>${f1(s.apg)}</td><td class="fl"></td></tr></tfoot>`):`<div class="card pempty"><b>No games played yet</b></div>`}
  <p class="note">“—” means that stat wasn't kept for that game. Averages only count games where it was.</p></section>`}
 // ---------- trading card
-function cardFront(pl,mini){const [n,f,l]=pl,id=pid(pl);return `<div class="tf"><div class="tart"><span class="tbd"></span><span class="tnum" aria-hidden="true">${esc(n)}</span>
+function tierList(){const m=new Map(TIERS.map(([n,name,img])=>[n,{n,name,img:img||""}]));
+ for(const[k,v]of Object.entries(LIVE.tiers||{})){const n=+k;if(!(Number.isInteger(n)&&n>=2&&n<=99)||!v)continue;const tt=m.get(n)||{n,name:"",img:""};
+  const nt={...tt};if(typeof v.name==="string"&&v.name.trim())nt.name=v.name.trim().slice(0,30);if(v.url&&safeUrl(v.url))nt.img=safeUrl(v.url);if(v.off)nt.img="";m.set(n,nt)}
+ return [...m.values()].filter(x=>x.n===1||x.img).sort((a,b)=>a.n-b.n)}
+const levelOf=id=>{const v=Math.floor(+((LIVE.levels||{})[id]));return v>=1?v:1};
+const unlocked=id=>{const L=levelOf(id);return tierList().filter(x=>x.n<=L)};
+const tierName=x=>x.name||"Tier "+x.n;
+const tierSel={};
+const curTier=id=>{const u=unlocked(id);return u.find(x=>x.n===tierSel[id])||u[u.length-1]};
+function cardFront(pl,mini,tier){const [n,f,l]=pl,id=pid(pl),tr=tier||unlocked(id).slice(-1)[0];
+ if(tr&&tr.img)return `<div class="tf ti"><img class="tbg" src="${tr.img}" alt="" ${mini?'loading="lazy" ':""}decoding="async"><span class="tnum" aria-hidden="true">${esc(n)}</span>
+ ${hasImg(id,"action")?`<img class="tpl" src="${PIMG(id,"action")}" alt="" ${mini?'loading="lazy" ':""}decoding="async">`:`<span class="tmono" aria-hidden="true">${esc(f[0]+l[0])}</span>`}
+ <span class="tno2">#${esc(n)}</span><div class="tname2"><small>${esc(f)}</small><b>${esc(l)}</b></div></div>`;
+ return `<div class="tf"><div class="tart"><span class="tbd"></span><span class="tnum" aria-hidden="true">${esc(n)}</span>
  ${hasImg(id,"action")?`<img class="tpl" src="${PIMG(id,"action")}" alt="" ${mini?'loading="lazy" ':""}decoding="async">`:`<span class="tmono" aria-hidden="true">${esc(f[0]+l[0])}</span>`}
  <img class="tlogo" src="${LOGOS.mc}" alt=""><span class="tno">#${esc(n)}</span>
  <div class="tname"><div><small>${esc(f)}</small><b>${esc(l)}</b></div><i>2026–27</i></div></div></div>`}
-function pCard(id,S){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=S[id];
+function pCard(id,S){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=S[id],L=levelOf(id),all=tierList(),un=unlocked(id),ct=curTier(id),top=un[un.length-1];
+ const bar=`<div class="tierbar">${un.length>1?`<button type="button" class="tarr" data-d="-1" aria-label="Previous unlocked card">‹</button>`:"<span></span>"}
+ <div class="tlab"><b>${esc(tierName(ct))}</b><span>Card level ${L} · ${un.length} of ${all.length} unlocked</span>
+ ${all.length>1?`<div class="tdots">${all.map(x=>x.n<=L?`<button type="button" data-n="${x.n}" class="u${x.n===ct.n?" on":""}" aria-label="Show the ${esc(tierName(x))} card"${x.n===ct.n?' aria-current="true"':""}></button>`:`<span class="lk" title="${esc(tierName(x))} · locked" aria-label="${esc(tierName(x))}, locked"></span>`).join("")}</div>`:""}</div>
+ ${un.length>1?`<button type="button" class="tarr" data-d="1" aria-label="Next unlocked card">›</button>`:"<span></span>"}</div>`;
  const back=`<div class="tb"><div class="tart"><div class="tbh">${avatar(pl)}<div><small>${esc(f)}</small><b>${esc(l)}</b></div><i>#${esc(n)}</i></div>
  <div class="tbio"><div><span>Height</span><b>${b?ftIn(b.ht):"—"}</b></div><div><span>Weight</span><b>${b?b.wt+" lbs":"—"}</b></div><div><span>Grade</span><b>6th</b></div></div>
  <div class="tst"><h4>2026–27 season</h4><table><tr><th>GP</th><th>PTS</th><th>PPG</th><th>REB</th><th>RPG</th><th>AST</th><th>APG</th></tr><tr><td>${s.gp||"—"}</td><td>${f0(s.pts)}</td><td>${f1(s.ppg)}</td><td>${f0(s.reb)}</td><td>${f1(s.rpg)}</td><td>${f0(s.ast)}</td><td>${f1(s.apg)}</td></tr></table></div>
  <div class="tsc"><h4>Scouting report</h4>${b?[["Favorite player",b.fav.join(" & ")],["Fun fact",b.fact],["Favorite subject",b.sub],["Go-to food",b.food.join(" & ")],["Favorite teams",b.teams.join(", ")]].map(([k,v])=>`<div><span>${k}</span><p>${esc(v)}</p></div>`).join(""):`<div><p>Coming soon.</p></div>`}</div>
- <div class="tft">Mishawaka Catholic Saints · ICCL 6th Grade</div></div></div>`;
- return `<div class="tcl"><div class="tstage"><div class="tcard" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(f+" "+l)} player card. Press to flip."><div class="tin">${cardFront(pl)}${back}</div></div>
+ <div class="tft">Card level ${L} · ${esc(tierName(top))} · MC Saints</div></div></div>`;
+ return `<div class="tcl"><div class="tstage">${bar}<div class="tcard" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(f+" "+l)} player card, ${esc(tierName(ct))}. Press to flip."><div class="tin">${cardFront(pl,false,ct)}${back}</div></div>
  <div class="tact"><button type="button" class="btn" data-a="flip">Flip card</button>${canEmbed?`<button type="button" class="btn pri" data-a="save">Save image</button>`:""}</div><p class="note tnote">Tap the card to flip it.${canEmbed?" Save the side that's showing to text it to family.":""}</p></div>
- <section class="tset"><div class="h2"><h2>The full set</h2><span class="note" style="margin:0">${ROSTER.length} cards</span></div><div class="tgrid">${byNo().map(p=>`<a href="#player-${pid(p)}" class="tmini${pid(p)===id?" on":""}" aria-label="${esc(p[1]+" "+p[2])}'s card"${pid(p)===id?' aria-current="page"':""}><div class="tcard sm">${cardFront(p,true)}</div><span>#${esc(p[0])} ${esc(p[1])}</span></a>`).join("")}</div></section></div>`}
+ <section class="tset"><div class="h2"><h2>The full set</h2><span class="note" style="margin:0">${ROSTER.length} cards</span></div><div class="tgrid">${byNo().map(p=>`<a href="#player-${pid(p)}" class="tmini${pid(p)===id?" on":""}" aria-label="${esc(p[1]+" "+p[2])}'s card"${pid(p)===id?' aria-current="page"':""}><div class="tcard sm">${cardFront(p,true)}</div><span>#${esc(p[0])} ${esc(p[1])}</span>${levelOf(pid(p))>1&&unlocked(pid(p)).length>1?`<em>${esc(tierName(unlocked(pid(p)).slice(-1)[0]))}</em>`:""}</a>`).join("")}</div></section></div>`}
 function cardWire(id){const c=app.querySelector(".tstage .tcard"),fl=()=>{c.classList.toggle("flip");c.setAttribute("aria-pressed",c.classList.contains("flip"))};
  c.onclick=fl;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fl()}};
  c.onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--rx",((.5-y)*10).toFixed(2)+"deg");c.style.setProperty("--ry",((x-.5)*14).toFixed(2)+"deg");c.style.setProperty("--sx",(x*100).toFixed(1)+"%")};
  c.onpointerleave=()=>{c.style.removeProperty("--rx");c.style.removeProperty("--ry");c.style.removeProperty("--sx")};
  app.querySelector('[data-a="flip"]').onclick=fl;
- const sv=app.querySelector('[data-a="save"]');if(sv)sv.onclick=()=>saveCard(id,c.classList.contains("flip")?"back":"front",sv)}
-async function saveCard(id,side,btn){const pl=plBy(id),old=btn.textContent;btn.disabled=true;btn.textContent="Making image…";
- try{const blob=await cardPng(id,side);if(!blob)throw new Error("no image");const name=`${pl[1]}-${pl[2]}-card${side==="back"?"-back":""}.png`;let shared=false;
+ const go=n=>{tierSel[id]=n;const p=app.querySelector("#ppanel");p.innerHTML=pCard(id,pstats());cardWire(id);const nc=app.querySelector(".tstage .tcard");nc.classList.add("swap");return nc};
+ const step=d=>{const u=unlocked(id),i=u.findIndex(x=>x.n===curTier(id).n);return go(u[(i+d+u.length)%u.length].n)};
+ app.querySelectorAll(".tarr").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;step(d);app.querySelector(`.tarr[data-d="${d}"]`).focus()});
+ app.querySelectorAll(".tdots button").forEach(b=>b.onclick=()=>{go(+b.dataset.n);const nb=app.querySelector(`.tdots button[data-n="${b.dataset.n}"]`);if(nb)nb.focus()});
+ c.addEventListener("keydown",e=>{if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&unlocked(id).length>1){e.preventDefault();step(e.key==="ArrowRight"?1:-1).focus()}});
+ const sv=app.querySelector('[data-a="save"]');if(sv)sv.onclick=()=>saveCard(id,c.classList.contains("flip")?"back":"front",sv,curTier(id))}
+async function saveCard(id,side,btn,tier){const pl=plBy(id),old=btn.textContent;btn.disabled=true;btn.textContent="Making image…";
+ try{const blob=await cardPng(id,side,tier);if(!blob)throw new Error("no image");const name=`${pl[1]}-${pl[2]}-card${side==="back"?"-back":tier&&tier.n>1?"-"+tierName(tier).replace(/[^A-Za-z0-9]+/g,"-"):""}.png`;let shared=false;
   if(matchMedia("(pointer:coarse)").matches&&navigator.canShare){const file=new File([blob],name,{type:"image/png"});if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:`${pl[1]} ${pl[2]} · MC Purple 6`});shared=true}catch(e){shared=e&&e.name==="AbortError"}}}
   if(!shared){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
   btn.textContent=old}
  catch(e){btn.textContent="Couldn't save — try again"}finally{btn.disabled=false;setTimeout(()=>{if(btn.isConnected)btn.textContent=old},2500)}}
-async function cardPng(id,side){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=pstats()[id];
- const W=1000,H=1400,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+async function cardPng(id,side,tier){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=pstats()[id];
+ const W=1000,H=1327,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
  const B='"Barlow Condensed","Arial Narrow",sans-serif',I='Inter,system-ui,sans-serif';
  try{await Promise.all(['800 80px "Barlow Condensed"','700 40px "Barlow Condensed"','600 40px "Barlow Condensed"','500 30px Inter','600 30px Inter','700 30px Inter'].map(q=>document.fonts.load(q)))}catch(e){}
  const load=src=>new Promise(r=>{const im=new Image();if(/^https:/.test(src))im.crossOrigin="anonymous";im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
  const rr=(X,Y,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h)};
  const fit=(t,font,size,max)=>{let z=size;x.font=`${font.replace("#",z+"px")}`;while(x.measureText(t).width>max&&z>10){z-=2;x.font=font.replace("#",z+"px")}return z};
  const wrap=(t,X,Y,max,lh)=>{const ws=t.split(" ");let line="",y=Y;for(const w of ws){const tst=line?line+" "+w:w;if(x.measureText(tst).width>max&&line){x.fillText(line,X,y);line=w;y+=lh}else line=tst}x.fillText(line,X,y);return y};
+ if(side!=="back"&&tier&&tier.img){const bg=await load(tier.img);if(bg)x.drawImage(bg,0,0,W,H);
+  x.fillStyle="rgba(255,255,255,.1)";x.textAlign="center";x.textBaseline="alphabetic";x.font=`800 700px ${B}`;x.fillText(n,W/2,H*.08+590);
+  const pi=hasImg(id,"action")?await load(PIMG(id,"action")):null,bot=H*.785;
+  if(pi){const sc=Math.min(860/pi.width,H*.63/pi.height),w=pi.width*sc,h=pi.height*sc;x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=30;x.shadowOffsetY=20;x.drawImage(pi,W/2-w/2,bot-h,w,h);x.restore()}
+  else{x.fillStyle="#f4b62b";x.font=`800 380px ${B}`;x.fillText(f[0]+l[0],W/2,H*.55)}
+  const px=W*.709,py=H*.0734,pw=W*.191,ph=H*.09;x.fillStyle="#1d1240";x.textBaseline="middle";fit("#"+n,`800 # ${B}`,86,pw-30);x.fillText("#"+n,px+pw/2,py+ph/2+4);
+  x.textAlign="left";x.textBaseline="alphabetic";const nx=W*.11,nw=W*.59;x.fillStyle="#3d1f86";x.font=`600 48px ${B}`;x.fillText(f.toUpperCase(),nx,H*.853);
+  x.fillStyle="#1d1240";fit(l.toUpperCase(),`800 # ${B}`,110,nw);x.fillText(l.toUpperCase(),nx,H*.932);
+  return new Promise(r=>c.toBlob(r,"image/png"))}
  let g=x.createLinearGradient(0,0,W,H);[[0,"#ffd76a"],[.4,"#f4b62b"],[.6,"#c98a0c"],[1,"#ffd76a"]].forEach(([o,cl])=>g.addColorStop(o,cl));rr(0,0,W,H,45);x.fillStyle=g;x.fill();
  const ax=26,ay=26,aw=W-52,ah=H-52;x.save();rr(ax,ay,aw,ah,30);x.clip();
  const logoI=await load(LOGOS.mc);
@@ -983,10 +1043,10 @@ function route(keep){hideTip();if(!lb.hidden&&keep!==true)lbClose();let h=locati
  if(h==="roster")rosterPage();else if(h.startsWith("player-"))playerPage(h.slice(7));else if(h==="film"||h.startsWith("film-"))filmPage(h.slice(5));else if(h==="schedule")schedule();else if(h==="standings")standings();else if(h.startsWith("team-"))team(h.slice(5));else home();if(keep!==true)window.scrollTo(0,0)}
 addEventListener("hashchange",()=>route());route();
 // stats and photos saved from the admin page
-if(/^https?:$/.test(location.protocol))fetch("/api/data").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const vids=d.videos&&typeof d.videos==="object"?d.videos:{},pls=d.players&&typeof d.players==="object"?d.players:{};if(Object.keys(d.stats||{}).length||(d.photos||[]).length||Object.keys(vids).length||Object.keys(pls).length){
+if(/^https?:$/.test(location.protocol))fetch("/api/data").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const vids=d.videos&&typeof d.videos==="object"?d.videos:{},pls=d.players&&typeof d.players==="object"?d.players:{},tiers=d.tiers&&typeof d.tiers==="object"?d.tiers:{},lv=d.levels&&typeof d.levels==="object"?d.levels:{};if(Object.keys(d.stats||{}).length||(d.photos||[]).length||Object.keys(vids).length||Object.keys(pls).length||Object.keys(tiers).length||Object.keys(lv).length){
  // film saved on the admin page replaces the film typed in above for that game; an empty list removes it
  for(const[k,v]of Object.entries(vids)){const ok=Array.isArray(v)?v.filter(p=>Array.isArray(p)&&PER[p[0]]&&/^[A-Za-z0-9_-]{11}$/.test(p[1])):[];if(ok.length)VIDEOS[k]=ok;else delete VIDEOS[k]}
- LIVE={stats:Object.assign({},STATS,d.stats||{}),photos:Array.isArray(d.photos)?d.photos:[],players:pls};const y=scrollY;route(true);scrollTo(0,y)}}).catch(()=>{});
+ LIVE={stats:Object.assign({},STATS,d.stats||{}),photos:Array.isArray(d.photos)?d.photos:[],players:pls,tiers,levels:lv};const y=scrollY;route(true);scrollTo(0,y)}}).catch(()=>{});
 }
 </script>
 </body>

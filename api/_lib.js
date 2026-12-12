@@ -1,11 +1,12 @@
 // Shared helpers for the admin API: password check and reading/writing site data in Vercel Blob.
 // Site data lives in one JSON file:
 // { stats: { [gameKey]: { [playerId]: {pts, reb, ast} } }, videos: { [gameKey]: [[label, youtubeId, startSeconds?], ...] },
-//   photos: [...], players: { [playerId]: { head, avatar, action } } (URLs of profile photos uploaded on the admin page) }
+//   photos: [...], players: { [playerId]: { head, avatar, action } } (URLs of profile photos uploaded on the admin page),
+//   tiers: { [tierNumber]: { name, url, off } } (card tier pictures/names; off hides a built-in tier), levels: { [playerId]: cardLevel } }
 import { createHash, timingSafeEqual, randomUUID } from "node:crypto";
 
 const DATA_PATH = "data/site.json";
-const EMPTY = () => ({ stats: {}, videos: {}, photos: [], players: {}, updated: null });
+const EMPTY = () => ({ stats: {}, videos: {}, photos: [], players: {}, tiers: {}, levels: {}, updated: null });
 
 // ---- storage: Vercel Blob in production, a local folder when LOCAL_BLOB_DIR is set (testing only)
 let blob = null;

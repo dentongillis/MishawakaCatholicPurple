@@ -21,6 +21,7 @@ All the data lives in the block marked `DATA — edit here to update the site` n
 - `VIDEOS`: game film, keyed by game date and opponent (for example `"2026-12-06-sj"`). Each period is `[label, YouTube video id, start seconds]`.
 - `ROSTER`: players as `[number, first name, last name]`. The Roster page lists them in a table sorted by number. To add stat columns later, add entries to `ROSTER_COLS` next to the roster page code.
 - `BIOS`: each player's profile, keyed by `first-last` (for example `"declan-shannon"`): height in inches, weight in pounds, favorite players, fun fact, favorite subject, foods and teams. Set `pic:1` once his photos are in `players/`.
+- `TIERS`: the built-in card tiers, as `[number, name, picture]`, with pictures in `cards/` (1000 × 1327-ish, same layout as Gilded and Shimmer: blank number plate top right, blank name plate at the bottom, 2026–27 printed in).
 - `players/`: profile photos with transparent backgrounds, as `<first-last>-head.webp` (square headshot), `-action.webp` (full-body action cutout) and `-avatar.webp` (face crop for small circles).
 - `TEAMS`: team names, colors and logos.
 - `UPDATED`: the date shown in the footer.
@@ -29,7 +30,7 @@ Records, standings, rank, streaks and averages all calculate from `GAMES` automa
 
 ## Admin page (stats and photos)
 
-`mcsbasketball.com/admin` is a password-protected page (not linked from the site). Pick a game on the left, then use its tabs to enter each player's points, rebounds and assists, paste the YouTube link for each quarter (with an optional start time), and add, edit or delete photos. "Team photos" holds pictures that aren't from one game. "Player photos" replaces any boy's headshot or action photo; the page trims cut-out photos and makes the small circle version automatically, and "Use original" goes back to the photo in `players/`.
+`mcsbasketball.com/admin` is a password-protected page (not linked from the site). Pick a game on the left, then use its tabs to enter each player's points, rebounds and assists, paste the YouTube link for each quarter (with an optional start time), and add, edit or delete photos. "Team photos" holds pictures that aren't from one game. "Card levels" has a − / + for each player's trading card level, and "Card tiers" holds the card designs players unlock (tier 1 is the original card; upload a picture for tier 2 and up, name it, and add more tiers past 10). A player's card shows his highest unlocked tier, with arrows to flip back through the others. "Player photos" replaces any boy's headshot or action photo; the page trims cut-out photos and makes the small circle version automatically, and "Use original" goes back to the photo in `players/`.
 
 - Blank stat boxes mean "not recorded". Averages only count games where that stat was kept.
 - Photos are resized in the browser before upload (up to 2000px), then stored with a smaller preview.
