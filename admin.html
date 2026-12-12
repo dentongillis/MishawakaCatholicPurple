@@ -590,7 +590,7 @@ $("#fsave").onclick = async () => {
 };
 
 // ---- card tiers
-let extraTiers = 0;
+let slotsShown = 10; // tier slots on the page; "+ Add tier" raises it, naming or uploading never does
 // every tier 2–N with its built-in picture, any uploaded picture and its name
 function tierInfo() {
   const m = new Map();
@@ -608,7 +608,8 @@ const tierLabel = t => t.name || `Tier ${t.n}`;
 const maxTierReady = () => Math.max(1, ...tierInfo().filter(t => t.img).map(t => t.n));
 const levelOf = id => Math.max(1, Math.floor(+DATA.levels[id] || 1));
 function renderTiers() {
-  const info = new Map(tierInfo().map(t => [t.n, t])), top = Math.max(10, ...info.keys()) + extraTiers;
+  const info = new Map(tierInfo().map(t => [t.n, t])), used = [...info.values()].filter(t => t.img || t.name).map(t => t.n);
+  const top = slotsShown = Math.max(10, slotsShown, ...used);
   const count = n => SITE.players.filter(p => levelOf(p.id) >= n).length;
   let html = `<div class="tt"><div class="tpv base">MC<br>Base</div><div class="tti"><div class="tn"><b>Tier 1</b><span class="chip on">Original card</span></div>
     <span class="hint">The original card design. Every player starts here, so it's always unlocked.</span></div></div>`;
@@ -653,12 +654,25 @@ $("#tgrid").addEventListener("change", async e => {
     } catch (err) { busy.remove(); card.querySelectorAll("input,button").forEach(b => b.disabled = false); up.value = ""; say(m, /decode|source image|InvalidStateError/i.test(err.message + err.name) ? "This browser can't open that picture. Save it as PNG and try again." : err.message, "bad"); }
   }
   if (nm) {
-    const n = +nm.dataset.name;
-    try { say(await tierCall({ action: "name", tier: n, name: nm.value }, n), "Name saved.", "ok"); }
-    catch (err) { say(nm.closest(".tt").querySelector(".msg"), err.message, "bad"); }
+    const n = +nm.dataset.name, card = nm.closest(".tt"), m = card.querySelector(".msg");
+    say(m, "Saving…");
+    try {
+      const r = await api("/api/cards", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "name", tier: n, name: nm.value }) });
+      DATA.tiers = r.tiers || {}; DATA.levels = r.levels || DATA.levels;
+      const t = tierInfo().find(x => x.n === n), chip = card.querySelector(".tn .chip");
+      if (chip && !t?.img) chip.textContent = t?.name ? "Name only · add a picture" : "Empty";
+      card.querySelector(".tn b").textContent = `Tier ${n}`;
+      if (t?.name && !card.querySelector("[data-del]")) card.querySelector(".sb").insertAdjacentHTML("beforeend", `<button type="button" class="btn danger sm" data-del="${n}">Delete tier</button>`);
+      if (!t?.img && !t?.name) card.querySelector("[data-del]")?.remove();
+      renderList(); say(m, nm.value.trim() ? "Name saved." : "Name cleared.", "ok");
+    } catch (err) { say(m, err.message, "bad"); }
   }
 });
-$("#tgrid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-name]")) e.target.blur(); });
+$("#tgrid").addEventListener("keydown", e => {
+  if (e.key !== "Enter" || !e.target.matches("[data-name]")) return;
+  e.preventDefault(); const next = $(`#tn-${+e.target.dataset.name + 1}`);
+  if (next) next.focus(); else e.target.blur(); // moving focus saves this name
+});
 $("#tgrid").addEventListener("click", async e => {
   const b = e.target.closest("[data-rm],[data-del]"); if (!b) return;
   const n = +(b.dataset.rm || b.dataset.del), t = tierInfo().find(x => x.n === n), who = SITE.players.filter(p => levelOf(p.id) >= n).length;
@@ -671,7 +685,7 @@ $("#tgrid").addEventListener("click", async e => {
     say(await tierCall(body, n), b.dataset.rm ? "Back to the built-in picture." : `Tier ${n} deleted.`, "ok");
   } catch (err) { b.disabled = false; say(b.closest(".tt").querySelector(".msg"), err.message, "bad"); }
 });
-$("#tadd").addEventListener("click", e => { if (!e.target.closest("#addtier")) return; extraTiers++; renderTiers(); const last = $$("#tgrid .tt").at(-1); last.scrollIntoView({ block: "nearest" }); last.querySelector("input[type=text]").focus(); });
+$("#tadd").addEventListener("click", e => { if (!e.target.closest("#addtier")) return; slotsShown++; renderTiers(); const last = $$("#tgrid .tt").at(-1); last.scrollIntoView({ block: "nearest" }); last.querySelector("input[type=text]").focus(); });
 
 // ---- card levels
 function avatarSrc(p) { return pimg(p.id, "avatar") || (p.built ? `/players/${p.id}-avatar.webp` : ""); }
