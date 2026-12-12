@@ -286,7 +286,7 @@ tfoot td{font-weight:700;background:var(--soft);border-top:1px solid var(--line)
     </div>
     <div id="p-tiers" class="card pad" hidden>
       <div class="ph2"><h2>Card tiers</h2></div>
-      <p class="lead">Each tier is a card design players can unlock. Tier 1 is the original card. For each higher tier, upload a card picture made like Gilded and Shimmer (blank number plate top right, blank name plate at the bottom). The site adds each player's photo, number and name. Tiers without a picture are skipped.</p>
+      <p class="lead">Each tier is a card design players can unlock. Tier 1 is the original card. For each higher tier, upload a card picture made like Gilded and Shimmer (blank number plate top right, blank name plate at the bottom). The site adds each player's photo, number and name. Tiers without a picture are skipped. Tier names show on the website as a list, but a tier's picture stays hidden until a player unlocks it.</p>
       <div class="tgrid2" id="tgrid"></div>
       <div class="tadd" id="tadd"></div>
     </div>
@@ -598,6 +598,7 @@ function tierInfo() {
   for (const [k, v] of Object.entries(DATA.tiers || {})) {
     const n = +k; if (!(n >= 2 && n <= 99)) continue;
     const t = m.get(n) || { n, name: "", built: "", url: "", off: false };
+    if (v.deleted) { t.name = ""; t.built = ""; }
     if (v.name) t.name = v.name; t.url = v.url || ""; t.off = !!v.off; m.set(n, t);
   }
   for (const t of m.values()) t.img = t.off ? "" : (t.url || t.built);
@@ -613,12 +614,13 @@ function renderTiers() {
     <span class="hint">The original card design. Every player starts here, so it's always unlocked.</span></div></div>`;
   for (let n = 2; n <= top; n++) {
     const t = info.get(n) || { n, name: "", built: "", url: "", off: false, img: "" }, c = count(n);
-    const state = t.img ? (t.url ? "Uploaded here" : "Built into the site") : t.off ? "Hidden" : "No picture yet";
+    const state = t.img ? (t.url ? "Uploaded here" : "Built into the site") : t.name ? "Name only · add a picture" : "Empty";
     html += `<div class="tt" data-n="${n}"><div class="tpv">${t.img ? `<img src="${esc(t.img)}" alt="Tier ${n} card design" loading="lazy">` : `<span>No picture yet</span>`}</div>
       <div class="tti"><div class="tn"><b>Tier ${n}</b><span class="chip${t.img ? " on" : ""}">${state}</span>${t.img && c ? `<span class="hint">${c} unlocked</span>` : ""}</div>
         <label for="tn-${n}">Name</label><input id="tn-${n}" type="text" maxlength="30" placeholder="e.g. ${["Gilded", "Shimmer", "Diamond", "Inferno", "Galaxy", "Legend"][n % 6]}" value="${esc(t.name)}" data-name="${n}">
         <div class="sb"><label class="btn sec sm">${t.img ? "Replace picture" : "Upload picture"}<input type="file" accept="image/*" hidden data-up="${n}" aria-label="Upload the tier ${n} card picture"></label>
-          ${t.url ? `<button type="button" class="btn ghost sm" data-rm="${n}">${t.built ? "Use built-in" : "Remove"}</button>` : t.built && !t.off ? `<button type="button" class="btn ghost sm" data-hide="${n}">Hide</button>` : t.off ? `<button type="button" class="btn ghost sm" data-show="${n}">Show</button>` : ""}</div>
+          ${t.url && t.built ? `<button type="button" class="btn ghost sm" data-rm="${n}">Use built-in</button>` : ""}
+          ${t.img || t.name ? `<button type="button" class="btn danger sm" data-del="${n}">Delete tier</button>` : ""}</div>
         <div class="msg" role="status"></div></div></div>`;
   }
   $("#tgrid").innerHTML = html;
@@ -658,15 +660,15 @@ $("#tgrid").addEventListener("change", async e => {
 });
 $("#tgrid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-name]")) e.target.blur(); });
 $("#tgrid").addEventListener("click", async e => {
-  const b = e.target.closest("[data-rm],[data-hide],[data-show]"); if (!b) return;
-  const n = +(b.dataset.rm || b.dataset.hide || b.dataset.show), t = tierInfo().find(x => x.n === n);
-  const q = b.dataset.rm ? (t.built ? `Go back to the built-in tier ${n} picture?` : `Remove the tier ${n} picture? Players at this level will show their next highest card.`)
-    : b.dataset.hide ? `Hide tier ${n}? Players at this level will show their next highest card until you show it again.` : null;
-  if (q && !confirm(q)) return;
+  const b = e.target.closest("[data-rm],[data-del]"); if (!b) return;
+  const n = +(b.dataset.rm || b.dataset.del), t = tierInfo().find(x => x.n === n), who = SITE.players.filter(p => levelOf(p.id) >= n).length;
+  const q = b.dataset.rm ? `Go back to the built-in tier ${n} picture?`
+    : `Delete tier ${n}${t.name ? ` (${t.name})` : ""}? Its picture and name will be removed from the site.${who ? ` ${who} player${who === 1 ? " has" : "s have"} unlocked it and will show their next highest card instead.` : ""} Players keep their levels.`;
+  if (!confirm(q)) return;
   b.disabled = true;
   try {
-    const body = b.dataset.rm ? { action: "remove", tier: n } : { action: "hide", tier: n, off: !!b.dataset.hide };
-    say(await tierCall(body, n), b.dataset.rm ? (t.built ? "Back to the built-in picture." : "Picture removed.") : b.dataset.hide ? "Hidden." : "Showing again.", "ok");
+    const body = b.dataset.rm ? { action: "remove", tier: n } : { action: "delete", tier: n };
+    say(await tierCall(body, n), b.dataset.rm ? "Back to the built-in picture." : `Tier ${n} deleted.`, "ok");
   } catch (err) { b.disabled = false; say(b.closest(".tt").querySelector(".msg"), err.message, "bad"); }
 });
 $("#tadd").addEventListener("click", e => { if (!e.target.closest("#addtier")) return; extraTiers++; renderTiers(); const last = $$("#tgrid .tt").at(-1); last.scrollIntoView({ block: "nearest" }); last.querySelector("input[type=text]").focus(); });

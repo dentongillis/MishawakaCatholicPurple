@@ -2,7 +2,7 @@
 // Site data lives in one JSON file:
 // { stats: { [gameKey]: { [playerId]: {pts, reb, ast} } }, videos: { [gameKey]: [[label, youtubeId, startSeconds?], ...] },
 //   photos: [...], players: { [playerId]: { head, avatar, action } } (URLs of profile photos uploaded on the admin page),
-//   tiers: { [tierNumber]: { name, url, off } } (card tier pictures/names; off hides a built-in tier), levels: { [playerId]: cardLevel } }
+//   tiers: { [tierNumber]: { name, url, off, deleted } } (card tier pictures/names; off hides a built-in picture, deleted removes the tier), levels: { [playerId]: cardLevel } }
 import { createHash, timingSafeEqual, randomUUID } from "node:crypto";
 
 const DATA_PATH = "data/site.json";

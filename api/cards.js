@@ -3,6 +3,7 @@
 //   JSON { action: "name", tier, name }   renames a tier
 //   JSON { action: "remove", tier }       removes an uploaded picture (a built-in tier goes back to its own picture)
 //   JSON { action: "hide", tier, off }    hides or shows a built-in tier
+//   JSON { action: "delete", tier }       deletes the tier: its picture and name are removed, built-in tiers included
 //   JSON { action: "level", player, level } sets a player's card level (1–99)
 import { checkPassword, storageReady, readData, writeData, putImage, removeFiles, cleanKey, json } from "./_lib.js";
 
@@ -12,7 +13,7 @@ const cleanName = v => String(v ?? "").replace(/[\u0000-\u001f<>]/g, "").trim().
 const kindOf = b => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 ? "png"
   : b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? "jpeg"
   : b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50 ? "webp" : null;
-const tidy = (d, n) => { const t = d.tiers[n]; if (t && !t.url && !t.name && !t.off) delete d.tiers[n]; };
+const tidy = (d, n) => { const t = d.tiers[n]; if (t && !t.url && !t.name && !t.off && !t.deleted) delete d.tiers[n]; };
 
 export async function POST(request) {
   const bad = checkPassword(request) || storageReady();
@@ -34,7 +35,7 @@ export async function POST(request) {
     d.tiers = d.tiers || {};
     const old = d.tiers[n]?.url, name = cleanName(form.get("name"));
     d.tiers[n] = { ...(d.tiers[n] || {}), url, ...(name ? { name } : {}) };
-    delete d.tiers[n].off;
+    delete d.tiers[n].off; delete d.tiers[n].deleted;
     await writeData(d);
     if (old) await removeFiles([old]).catch(() => {});
     return json({ ok: true, tiers: d.tiers, levels: d.levels });
@@ -53,7 +54,8 @@ export async function POST(request) {
     const n = tierOf(body.tier);
     if (!n) return json({ error: "Tiers go from 2 to 99." }, 400);
     const t = d.tiers[n] = { ...(d.tiers[n] || {}) };
-    if (body.action === "name") { const name = cleanName(body.name); if (name) t.name = name; else delete t.name; }
+    if (body.action === "name") { const name = cleanName(body.name); if (name) { t.name = name; delete t.deleted; } else delete t.name; }
+    else if (body.action === "delete") { old = t.url; d.tiers[n] = { off: true, deleted: true }; }
     else if (body.action === "remove") { old = t.url; delete t.url; }
     else if (body.action === "hide") { if (body.off) t.off = true; else delete t.off; }
     else return json({ error: "Unknown request." }, 400);

@@ -519,6 +519,18 @@ a.ldr{text-decoration:none;color:inherit}a.ldr:hover{background:var(--soft)}a.ld
 @keyframes tswap{from{opacity:.2;transform:scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tcard.swap .tin{animation:none}}
 .tmini em{font-style:normal;font-size:11.5px;font-weight:700;color:#b07d00;margin-top:-6px}
+.tlist{margin-bottom:30px}.tlist .h2{margin-bottom:12px}
+.tl{list-style:none;margin:0;padding:6px 16px;display:grid}
+.tl li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"n t m" "n s m";column-gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl li>b{grid-area:n;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 17px/1 "Barlow Condensed",sans-serif;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.tl .tn{grid-area:t;font:700 19px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.tl .ts{grid-area:s;font-size:12.5px;color:var(--mute)}
+.tl .tm{grid-area:m;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.tl .tm svg{width:13px;height:13px}
+.tl li.u>b{background:linear-gradient(180deg,#ffd76a,#f4b62b);color:#1d1240;border-color:#e0a21c}
+.tl li.u .tm{background:#fff4d1;color:#8a5a00}
+.tl li.soon .tn{color:var(--mute)}
 .tset .h2{margin-bottom:14px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 14px}
 .tmini{display:grid;gap:8px;justify-items:center;text-decoration:none;font:600 13px Inter,sans-serif;color:var(--mute)}
@@ -917,10 +929,13 @@ function pLog(id,S){const log=plog(id).slice().reverse(),s=S[id];
  ${log.length?logTable(log,`<tfoot><tr><td colspan="3">Season average</td><td>${f1(s.ppg)}</td><td>${f1(s.rpg)}</td><td>${f1(s.apg)}</td><td class="fl"></td></tr></tfoot>`):`<div class="card pempty"><b>No games played yet</b></div>`}
  <p class="note">“—” means that stat wasn't kept for that game. Averages only count games where it was.</p></section>`}
 // ---------- trading card
-function tierList(){const m=new Map(TIERS.map(([n,name,img])=>[n,{n,name,img:img||""}]));
- for(const[k,v]of Object.entries(LIVE.tiers||{})){const n=+k;if(!(Number.isInteger(n)&&n>=2&&n<=99)||!v)continue;const tt=m.get(n)||{n,name:"",img:""};
-  const nt={...tt};if(typeof v.name==="string"&&v.name.trim())nt.name=v.name.trim().slice(0,30);if(v.url&&safeUrl(v.url))nt.img=safeUrl(v.url);if(v.off)nt.img="";m.set(n,nt)}
- return [...m.values()].filter(x=>x.n===1||x.img).sort((a,b)=>a.n-b.n)}
+// every tier with a picture or a name; deleted tiers are left out
+function tierAll(){const m=new Map(TIERS.map(([n,name,img])=>[n,{n,name,img:img||""}]));
+ for(const[k,v]of Object.entries(LIVE.tiers||{})){const n=+k;if(!(Number.isInteger(n)&&n>=2&&n<=99)||!v)continue;if(v.deleted&&!v.name&&!v.url){m.delete(n);continue}
+  const nt={...(m.get(n)||{n,name:"",img:""})};if(v.deleted)nt.name="";if(typeof v.name==="string"&&v.name.trim())nt.name=v.name.trim().slice(0,30);if(v.url&&safeUrl(v.url))nt.img=safeUrl(v.url);if(v.off&&!v.url)nt.img="";m.set(n,nt)}
+ return [...m.values()].filter(x=>x.n===1||x.img||x.name).sort((a,b)=>a.n-b.n)}
+// tiers a player can actually unlock (they have a picture)
+const tierList=()=>tierAll().filter(x=>x.n===1||x.img);
 const levelOf=id=>{const v=Math.floor(+((LIVE.levels||{})[id]));return v>=1?v:1};
 const unlocked=id=>{const L=levelOf(id);return tierList().filter(x=>x.n<=L)};
 const tierName=x=>x.name||"Tier "+x.n;
@@ -934,6 +949,12 @@ function cardFront(pl,mini,tier){const [n,f,l]=pl,id=pid(pl),tr=tier||unlocked(i
  ${hasImg(id,"action")?`<img class="tpl" src="${PIMG(id,"action")}" alt="" ${mini?'loading="lazy" ':""}decoding="async">`:`<span class="tmono" aria-hidden="true">${esc(f[0]+l[0])}</span>`}
  <img class="tlogo" src="${LOGOS.mc}" alt=""><span class="tno">#${esc(n)}</span>
  <div class="tname"><div><small>${esc(f)}</small><b>${esc(l)}</b></div><i>2026–27</i></div></div></div>`}
+function tierListHtml(id){const L=levelOf(id),all=tierAll();if(all.length<2)return "";
+ const reached=n=>ROSTER.filter(p=>unlocked(pid(p)).some(x=>x.n===n)).length;
+ return `<section class="tlist"><div class="h2"><h2>Card tiers</h2><span class="note" style="margin:0">Level up to unlock the next card</span></div><ol class="card tl">${all.map(x=>{
+  const ready=x.n===1||!!x.img,mine=ready&&x.n<=L,c=ready?reached(x.n):0;
+  const st=x.n===1?"Everyone starts here":!ready?"Coming soon":c?`${c} player${c===1?" has":"s have"} it`:"Nobody yet";
+  return `<li class="${mine?"u":ready?"lk":"soon"}"><b>${x.n}</b><span class="tn">${esc(tierName(x))}</span><span class="ts">${st}</span><span class="tm">${mine?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlocked`:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>${ready?"Locked":"Soon"}`}</span></li>`}).join("")}</ol></section>`}
 function pCard(id,S){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=S[id],L=levelOf(id),all=tierList(),un=unlocked(id),ct=curTier(id),top=un[un.length-1];
  const bar=`<div class="tierbar">${un.length>1?`<button type="button" class="tarr" data-d="-1" aria-label="Previous unlocked card">‹</button>`:"<span></span>"}
  <div class="tlab"><b>${esc(tierName(ct))}</b><span>Card level ${L} · ${un.length} of ${all.length} unlocked</span>
@@ -946,6 +967,7 @@ function pCard(id,S){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=S[id],L=levelOf(i
  <div class="tft">Card level ${L} · ${esc(tierName(top))} · MC Saints</div></div></div>`;
  return `<div class="tcl"><div class="tstage">${bar}<div class="tcard" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(f+" "+l)} player card, ${esc(tierName(ct))}. Press to flip."><div class="tin">${cardFront(pl,false,ct)}${back}</div></div>
  <div class="tact"><button type="button" class="btn" data-a="flip">Flip card</button>${canEmbed?`<button type="button" class="btn pri" data-a="save">Save image</button>`:""}</div><p class="note tnote">Tap the card to flip it.${canEmbed?" Save the side that's showing to text it to family.":""}</p></div>
+ ${tierListHtml(id)}
  <section class="tset"><div class="h2"><h2>The full set</h2><span class="note" style="margin:0">${ROSTER.length} cards</span></div><div class="tgrid">${byNo().map(p=>`<a href="#player-${pid(p)}" class="tmini${pid(p)===id?" on":""}" aria-label="${esc(p[1]+" "+p[2])}'s card"${pid(p)===id?' aria-current="page"':""}><div class="tcard sm">${cardFront(p,true)}</div><span>#${esc(p[0])} ${esc(p[1])}</span>${levelOf(pid(p))>1&&unlocked(pid(p)).length>1?`<em>${esc(tierName(unlocked(pid(p)).slice(-1)[0]))}</em>`:""}</a>`).join("")}</div></section></div>`}
 function cardWire(id){const c=app.querySelector(".tstage .tcard"),fl=()=>{c.classList.toggle("flip");c.setAttribute("aria-pressed",c.classList.contains("flip"))};
  c.onclick=fl;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fl()}};
