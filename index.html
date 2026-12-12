@@ -513,24 +513,29 @@ a.ldr{text-decoration:none;color:inherit}a.ldr:hover{background:var(--soft)}a.ld
 .tdots button.on{opacity:1;box-shadow:0 0 0 2px var(--card),0 0 0 4px #f4b62b}
 .tdots button:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
 .tdots .lk{border:2px solid var(--line);background:transparent}
+.tierbar{position:relative}
+.tlab b{display:inline-flex;align-items:center;gap:6px}
+.tinfo{all:unset;box-sizing:border-box;cursor:pointer;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;color:var(--mute);background:var(--soft);border:1px solid var(--line)}
+.tinfo svg{width:14px;height:14px}
+.tinfo:hover,.tinfo[aria-expanded=true]{color:#1d1240;background:#ffe9a8;border-color:#e0a21c}
+.tinfo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tpop{position:absolute;z-index:30;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(250px,80vw);max-height:min(420px,60vh);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px -12px rgba(20,8,60,.35);padding:12px}
+.tpop h4{margin:0 4px 8px;font:700 12px Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--mute)}
+.tpop ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tpop li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 8px;border-radius:9px;font-size:14px;color:var(--mute)}
+.tpop li b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 "Barlow Condensed",sans-serif;background:var(--soft)}
+.tpop li span{font-weight:600}
+.tpop li svg{width:14px;height:14px}
+.tpop li.got{color:var(--ink)}.tpop li.got svg{color:#b07d00}
+.tpop li.now{background:#fff4d1;color:#1d1240}
+.tpop li.now b,.tpop li.got b{background:linear-gradient(180deg,#ffd76a,#f4b62b);color:#1d1240}
+.tpop li em{font-style:normal;font-size:11px;font-weight:700;color:#8a5a00;white-space:nowrap}
 .tarr{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 26px/1 Inter,sans-serif;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .tarr:hover{background:var(--soft)}.tarr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tcard.swap .tin{animation:tswap .35s cubic-bezier(.2,.75,.2,1)}
 @keyframes tswap{from{opacity:.2;transform:scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tcard.swap .tin{animation:none}}
 .tmini em{font-style:normal;font-size:11.5px;font-weight:700;color:#b07d00;margin-top:-6px}
-.tlist{margin-bottom:30px}.tlist .h2{margin-bottom:12px}
-.tl{list-style:none;margin:0;padding:6px 16px;display:grid}
-.tl li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"n t m" "n s m";column-gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
-.tl li:last-child{border-bottom:0}
-.tl li>b{grid-area:n;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 17px/1 "Barlow Condensed",sans-serif;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
-.tl .tn{grid-area:t;font:700 19px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.4px}
-.tl .ts{grid-area:s;font-size:12.5px;color:var(--mute)}
-.tl .tm{grid-area:m;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
-.tl .tm svg{width:13px;height:13px}
-.tl li.u>b{background:linear-gradient(180deg,#ffd76a,#f4b62b);color:#1d1240;border-color:#e0a21c}
-.tl li.u .tm{background:#fff4d1;color:#8a5a00}
-.tl li.soon .tn{color:var(--mute)}
 .tset .h2{margin-bottom:14px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 14px}
 .tmini{display:grid;gap:8px;justify-items:center;text-decoration:none;font:600 13px Inter,sans-serif;color:var(--mute)}
@@ -949,17 +954,13 @@ function cardFront(pl,mini,tier){const [n,f,l]=pl,id=pid(pl),tr=tier||unlocked(i
  ${hasImg(id,"action")?`<img class="tpl" src="${PIMG(id,"action")}" alt="" ${mini?'loading="lazy" ':""}decoding="async">`:`<span class="tmono" aria-hidden="true">${esc(f[0]+l[0])}</span>`}
  <img class="tlogo" src="${LOGOS.mc}" alt=""><span class="tno">#${esc(n)}</span>
  <div class="tname"><div><small>${esc(f)}</small><b>${esc(l)}</b></div><i>2026–27</i></div></div></div>`}
-function tierListHtml(id){const L=levelOf(id),all=tierAll();if(all.length<2)return "";
- const reached=n=>ROSTER.filter(p=>unlocked(pid(p)).some(x=>x.n===n)).length;
- return `<section class="tlist"><div class="h2"><h2>Card tiers</h2><span class="note" style="margin:0">Level up to unlock the next card</span></div><ol class="card tl">${all.map(x=>{
-  const ready=x.n===1||!!x.img,mine=ready&&x.n<=L,c=ready?reached(x.n):0;
-  const st=x.n===1?"Everyone starts here":!ready?"Coming soon":c?`${c} player${c===1?" has":"s have"} it`:"Nobody yet";
-  return `<li class="${mine?"u":ready?"lk":"soon"}"><b>${x.n}</b><span class="tn">${esc(tierName(x))}</span><span class="ts">${st}</span><span class="tm">${mine?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlocked`:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>${ready?"Locked":"Soon"}`}</span></li>`}).join("")}</ol></section>`}
 function pCard(id,S){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=S[id],L=levelOf(id),all=tierList(),un=unlocked(id),ct=curTier(id),top=un[un.length-1];
  const bar=`<div class="tierbar">${un.length>1?`<button type="button" class="tarr" data-d="-1" aria-label="Previous unlocked card">‹</button>`:"<span></span>"}
- <div class="tlab"><b>${esc(tierName(ct))}</b><span>Card level ${L} · ${un.length} of ${all.length} unlocked</span>
+ <div class="tlab"><b>${esc(tierName(ct))}<button type="button" class="tinfo" aria-expanded="false" aria-controls="tpop" aria-label="See all card tiers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z" fill="currentColor"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></b><span>Card level ${L} · ${un.length} of ${all.length} unlocked</span>
  ${all.length>1?`<div class="tdots">${all.map(x=>x.n<=L?`<button type="button" data-n="${x.n}" class="u${x.n===ct.n?" on":""}" aria-label="Show the ${esc(tierName(x))} card"${x.n===ct.n?' aria-current="true"':""}></button>`:`<span class="lk" title="${esc(tierName(x))} · locked" aria-label="${esc(tierName(x))}, locked"></span>`).join("")}</div>`:""}</div>
- ${un.length>1?`<button type="button" class="tarr" data-d="1" aria-label="Next unlocked card">›</button>`:"<span></span>"}</div>`;
+ ${un.length>1?`<button type="button" class="tarr" data-d="1" aria-label="Next unlocked card">›</button>`:"<span></span>"}
+ <div class="tpop" id="tpop" role="dialog" aria-label="Card tiers" hidden><h4>Card tiers</h4><ol>${tierAll().map(x=>{const got=(x.n===1||x.img)&&x.n<=L,now=x.n===top.n;
+  return `<li class="${now?"now":got?"got":""}"><b>${x.n}</b><span>${esc(tierName(x))}</span>${now?"<em>You're here</em>":got?`<svg viewBox="0 0 24 24" aria-label="unlocked"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg viewBox="0 0 24 24" aria-label="locked"><rect x="6" y="11" width="12" height="9" rx="2" fill="currentColor"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`}</li>`}).join("")}</ol></div></div>`;
  const back=`<div class="tb"><div class="tart"><div class="tbh">${avatar(pl)}<div><small>${esc(f)}</small><b>${esc(l)}</b></div><i>#${esc(n)}</i></div>
  <div class="tbio"><div><span>Height</span><b>${b?ftIn(b.ht):"—"}</b></div><div><span>Weight</span><b>${b?b.wt+" lbs":"—"}</b></div><div><span>Grade</span><b>6th</b></div></div>
  <div class="tst"><h4>2026–27 season</h4><table><tr><th>GP</th><th>PTS</th><th>PPG</th><th>REB</th><th>RPG</th><th>AST</th><th>APG</th></tr><tr><td>${s.gp||"—"}</td><td>${f0(s.pts)}</td><td>${f1(s.ppg)}</td><td>${f0(s.reb)}</td><td>${f1(s.rpg)}</td><td>${f0(s.ast)}</td><td>${f1(s.apg)}</td></tr></table></div>
@@ -967,13 +968,17 @@ function pCard(id,S){const pl=plBy(id),[n,f,l]=pl,b=BIOS[id],s=S[id],L=levelOf(i
  <div class="tft">Card level ${L} · ${esc(tierName(top))} · MC Saints</div></div></div>`;
  return `<div class="tcl"><div class="tstage">${bar}<div class="tcard" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(f+" "+l)} player card, ${esc(tierName(ct))}. Press to flip."><div class="tin">${cardFront(pl,false,ct)}${back}</div></div>
  <div class="tact"><button type="button" class="btn" data-a="flip">Flip card</button>${canEmbed?`<button type="button" class="btn pri" data-a="save">Save image</button>`:""}</div><p class="note tnote">Tap the card to flip it.${canEmbed?" Save the side that's showing to text it to family.":""}</p></div>
- ${tierListHtml(id)}
  <section class="tset"><div class="h2"><h2>The full set</h2><span class="note" style="margin:0">${ROSTER.length} cards</span></div><div class="tgrid">${byNo().map(p=>`<a href="#player-${pid(p)}" class="tmini${pid(p)===id?" on":""}" aria-label="${esc(p[1]+" "+p[2])}'s card"${pid(p)===id?' aria-current="page"':""}><div class="tcard sm">${cardFront(p,true)}</div><span>#${esc(p[0])} ${esc(p[1])}</span>${levelOf(pid(p))>1&&unlocked(pid(p)).length>1?`<em>${esc(tierName(unlocked(pid(p)).slice(-1)[0]))}</em>`:""}</a>`).join("")}</div></section></div>`}
 function cardWire(id){const c=app.querySelector(".tstage .tcard"),fl=()=>{c.classList.toggle("flip");c.setAttribute("aria-pressed",c.classList.contains("flip"))};
  c.onclick=fl;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fl()}};
  c.onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--rx",((.5-y)*10).toFixed(2)+"deg");c.style.setProperty("--ry",((x-.5)*14).toFixed(2)+"deg");c.style.setProperty("--sx",(x*100).toFixed(1)+"%")};
  c.onpointerleave=()=>{c.style.removeProperty("--rx");c.style.removeProperty("--ry");c.style.removeProperty("--sx")};
  app.querySelector('[data-a="flip"]').onclick=fl;
+ const ib=app.querySelector(".tinfo"),pop=app.querySelector("#tpop");
+ const setPop=open=>{pop.hidden=!open;ib.setAttribute("aria-expanded",open);if(open){document.addEventListener("click",outside,true);document.addEventListener("keydown",esc1)}else{document.removeEventListener("click",outside,true);document.removeEventListener("keydown",esc1)}};
+ const outside=e=>{if(!pop.isConnected){setPop(false);return}if(!pop.contains(e.target)&&!ib.contains(e.target))setPop(false)};
+ const esc1=e=>{if(e.key==="Escape"){setPop(false);ib.focus()}};
+ if(ib)ib.onclick=e=>{e.stopPropagation();setPop(pop.hidden)};
  const go=n=>{tierSel[id]=n;const p=app.querySelector("#ppanel");p.innerHTML=pCard(id,pstats());cardWire(id);const nc=app.querySelector(".tstage .tcard");nc.classList.add("swap");return nc};
  const step=d=>{const u=unlocked(id),i=u.findIndex(x=>x.n===curTier(id).n);return go(u[(i+d+u.length)%u.length].n)};
  app.querySelectorAll(".tarr").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;step(d);app.querySelector(`.tarr[data-d="${d}"]`).focus()});
