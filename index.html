@@ -415,6 +415,9 @@ a.ldr{text-decoration:none;color:inherit}a.ldr:hover{background:var(--soft)}a.ld
 .qc.fact .qk{color:rgba(255,255,255,.75)}.qc.fact .qk svg{color:var(--gold)}
 .qc.fact blockquote{margin:0;font:700 clamp(26px,3.2vw,36px)/1.12 "Barlow Condensed",sans-serif;text-wrap:balance;position:relative}
 .qc.fact::after{content:"”";position:absolute;right:14px;bottom:-62px;font:800 190px/1 "Barlow Condensed",sans-serif;color:rgba(244,182,43,.22)}
+.qc.fact.note{padding:14px 20px 16px}
+.qc.fact.note blockquote{font-style:italic;font-size:clamp(20px,2.3vw,26px)}
+.qc.fact.note::after{font-size:130px;bottom:-44px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font:600 13px/1.25 Inter,sans-serif}
 .qsh{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-top:4px;padding-top:10px;border-top:1px dashed var(--line)}
@@ -692,7 +695,7 @@ const BIOS = {
  "hunter-wynen":{ht:61,wt:95,fav:["LeBron James"],fact:"I love football.",sub:"English",food:["Pizza"],teams:["Detroit Lions"],pic:1},
  "jude-bauer":{ht:64,wt:118,fav:["Tyrese Haliburton"],fact:"I've played basketball since kindergarten.",sub:"Gym",food:["Soft pretzels"],teams:["Chicago White Sox","Indiana Pacers"],pic:1},
  "matthew-milligan":{ht:64,wt:105,fav:["Victor Wembanyama","LeBron James"],fact:"I'm good at baseball and football.",sub:"Gym",food:["Tacos"],teams:["Buffalo Bills","Chicago Bulls","Chicago Bears","Chicago Blackhawks"],pic:1},
- "easton-scott":{ht:59,wt:87,fav:["Tyrese Haliburton"],fact:"I've played six sports.",sub:"Gym",food:["Cheeseburgers"],teams:["Buffalo Bills","Chicago Cubs","Indiana Pacers"],pic:1}
+ "easton-scott":{ht:59,wt:87,fav:["Tyrese Haliburton"],fact:"I've played six sports.",sub:"Gym",food:["Cheeseburgers"],teams:["Buffalo Bills","Chicago Cubs","Indiana Pacers"],note:"Definitely not a Colts fan",pic:1}
 };
 // Player stats by game (key = game date + opponent id). Blank = not recorded, so leave a stat out rather than guessing.
 // Anything saved on the admin page for the same game replaces that game here.
@@ -951,7 +954,8 @@ function pOverview(id,S){const pl=plBy(id),[n,f]=pl,b=BIOS[id],log=plog(id);
  <div class="card qc"><div class="qk">${ico("teams")}Favorite team${b.teams.length>1?"s":""}</div><div class="chips">${b.teams.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>${sh("teams","Fellow fans:")}</div>
  <div class="qc fact"><div class="qk">${ico("fact")}Fun fact</div><blockquote>${esc(b.fact)}</blockquote></div>
  <div class="card qc"><div class="qk">${ico("sub")}Favorite subject</div><div class="qv">${esc(b.sub)}</div>${sh("sub","Also picked by")}</div>
- <div class="card qc"><div class="qk">${ico("food")}Go-to food</div><div class="qv">${b.food.map(esc).join(" & ")}</div>${sh("food","Also loved by")}</div></div>`
+ <div class="card qc"><div class="qk">${ico("food")}Go-to food</div><div class="qv">${b.food.map(esc).join(" & ")}</div>${sh("food","Also loved by")}</div>
+ ${b.note?`<div class="qc fact note"><div class="qk">${ico("fact")}For the record</div><blockquote>${esc(b.note)}</blockquote></div>`:""}</div>`
  :`<div class="card pempty"><b>${esc(f)}'s Q&amp;A is coming soon</b><span>Check back for his favorite player, a fun fact and more.</span></div>`;
  const hi=["pts","reb","ast"].map(st=>{let best=null;for(const e of log)if(has(e.b,st)&&(!best||e.b[st]>best.b[st]))best=e;return `<div><b>${best?best.b[st]:"—"}</b><span>${{pts:"Points",reb:"Rebounds",ast:"Assists"}[st]}</span><small>${best?`vs ${esc(T(best.g.h===ME?best.g.a:best.g.h).short)} · ${MON[best.g.dt.getMonth()]} ${best.g.dt.getDate()}`:"&nbsp;"}</small></div>`}).join("");
  const pics=["head","action"].filter(k=>hasImg(id,k)).map(k=>({k,url:PIMG(id,k),caption:`${f} ${pl[2]} · #${n}`}));SETS["p-"+id]=pics;
