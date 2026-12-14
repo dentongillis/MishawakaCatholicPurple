@@ -554,8 +554,9 @@ a.ldr{text-decoration:none;color:inherit}a.ldr:hover{background:var(--soft)}a.ld
 .chc small{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#a0145f;background:#fde3f1;border-radius:999px;padding:2px 9px}
 .chc i{font-style:normal;font-size:22px;color:var(--mute)}
 .tf.cf .tpl{bottom:22.5%;height:64%}
-.tf.cf .tname2{color:#3a0d4a;text-shadow:0 .25cqw 0 rgba(255,255,255,.55)}
-.tf.cf .tname2 small{color:#6b1d6e}
+.tf.cf .tname2{color:#3a0d4a;text-shadow:0 .25cqw 0 rgba(255,255,255,.55);top:79.6%;height:12.4%;gap:.6cqw}
+.tf.cf .tname2 b{font-size:9.4cqw;line-height:.9}
+.tf.cf .tname2 small{color:#6b1d6e;font-size:4.2cqw}
 .tb.cb{background:none;padding:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 2.5cqw 3.5cqw rgba(40,8,60,.42))}
 .tb.cb::after{display:none}
 .tset .h2{margin-bottom:14px}
@@ -1008,8 +1009,8 @@ async function cheerPng(c,back){const [f,l]=c,id=cid(c),W=1000,H=1327,cv=documen
  const load=src=>new Promise(r=>{const im=new Image();if(/^https:/.test(src))im.crossOrigin="anonymous";im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
  const bg=await load(back?CHEER_BACK:CHEER_FRONT);if(bg)x.drawImage(bg,0,0,W,H);
  if(!back){const pi=await load(PIMG(id,"action")),bot=H*.775;if(pi){const sc=Math.min(860/pi.width,H*.64/pi.height),w=pi.width*sc,h=pi.height*sc;x.save();x.shadowColor="rgba(40,0,40,.45)";x.shadowBlur=30;x.shadowOffsetY=20;x.drawImage(pi,W/2-w/2,bot-h,w,h);x.restore()}
-  const nx=W*.11,nw=W*.59;x.textAlign="left";x.textBaseline="alphabetic";x.fillStyle="#6b1d6e";x.font=`600 48px ${B}`;x.fillText(f.toUpperCase(),nx,H*.853);
-  let z=110;x.font=`800 ${z}px ${B}`;while(x.measureText(l.toUpperCase()).width>nw&&z>40){z-=4;x.font=`800 ${z}px ${B}`}x.fillStyle="#3a0d4a";x.fillText(l.toUpperCase(),nx,H*.932)}
+  const nx=W*.11,nw=W*.59;x.textAlign="left";x.textBaseline="alphabetic";x.fillStyle="#6b1d6e";x.font=`600 42px ${B}`;x.fillText(f.toUpperCase(),nx,H*.842);
+  let z=94;x.font=`800 ${z}px ${B}`;while(x.measureText(l.toUpperCase()).width>nw&&z>40){z-=4;x.font=`800 ${z}px ${B}`}x.fillStyle="#3a0d4a";x.fillText(l.toUpperCase(),nx,H*.905)}
  return new Promise(r=>cv.toBlob(r,"image/png"))}
 function logTable(log,foot){const rows=log.map(({g,k,b})=>{const home=g.h===ME,opp=home?g.a:g.h,ms=home?g.hs:g.as,os=home?g.as:g.hs,w=ms>os,d=g.dt;
   return `<tr class="${b?"":"nost"}"><td><span class="dow">${DOW[d.getDay()]} </span>${d.getMonth()+1}/${d.getDate()}</td><td class="tm"><a href="#team-${opp}">${home?"vs":"@"} ${logo(opp,22)}<span class="nmx">${esc(T(opp).short)}</span><span class="abx">${esc(T(opp).ab)}</span></a></td><td class="res"><b class="${w?"w":"l"}">${w?"W":"L"}</b> ${ms}-${os}${g.note==="OT"?" OT":""}</td>${["pts","reb","ast"].map(st=>`<td>${has(b,st)?b[st]:"—"}</td>`).join("")}<td class="fl">${VIDEOS[k]?`<a href="#film-${k}" aria-label="Watch film">▶</a>`:""}</td></tr>`}).join("");
