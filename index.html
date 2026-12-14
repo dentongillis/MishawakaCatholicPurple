@@ -536,6 +536,28 @@ a.ldr{text-decoration:none;color:inherit}a.ldr:hover{background:var(--soft)}a.ld
 @keyframes tswap{from{opacity:.2;transform:scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tcard.swap .tin{animation:none}}
 .tmini em{font-style:normal;font-size:11.5px;font-weight:700;color:#b07d00;margin-top:-6px}
+/* cheerleaders */
+@media(max-width:640px){.phero.ch .pnav em{display:inline}}
+.phero.ch::before{content:"CHEER";font-size:clamp(130px,17vw,250px);bottom:-.12em}
+.pg2{grid-template-columns:minmax(220px,320px) minmax(0,1fr)}
+@media(max-width:640px){.pg2{grid-template-columns:minmax(0,1fr) 46%}}
+.pbio dd a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+.mates b.chb{color:#c2287a;font-size:13px;letter-spacing:.3px}
+:root[data-theme=dark] .mates b.chb{color:#ff8cc6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mates b.chb{color:#ff8cc6}}
+.chh{margin-top:26px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.chc{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit}
+.chc:hover{background:var(--soft)}
+.chc .av{width:52px;height:52px;box-shadow:0 0 0 2px #e7a6cf}
+.chc b{display:block;font-weight:700;font-size:15px}
+.chc small{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#a0145f;background:#fde3f1;border-radius:999px;padding:2px 9px}
+.chc i{font-style:normal;font-size:22px;color:var(--mute)}
+.tf.cf .tpl{bottom:22.5%;height:64%}
+.tf.cf .tname2{color:#3a0d4a;text-shadow:0 .25cqw 0 rgba(255,255,255,.55)}
+.tf.cf .tname2 small{color:#6b1d6e}
+.tb.cb{background:none;padding:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 2.5cqw 3.5cqw rgba(40,8,60,.42))}
+.tb.cb::after{display:none}
 .tset .h2{margin-bottom:14px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 14px}
 .tmini{display:grid;gap:8px;justify-items:center;text-decoration:none;font:600 13px Inter,sans-serif;color:var(--mute)}
@@ -673,6 +695,10 @@ const BIOS = {
 };
 // Player stats by game (key = game date + opponent id). Blank = not recorded, so leave a stat out rather than guessing.
 // Anything saved on the admin page for the same game replaces that game here.
+// Team cheerleaders: [first, last, role, brother's jersey number]. Photos are players/<first-last>-head|action|avatar.webp.
+// Q&A answers can be added later as an extra object, same keys as BIOS: { fav, fact, sub, food, teams }.
+const CHEER = [["Maeve","Shannon","Captain","10"],["Sawyer","Scott","Captain","50"],["Isla","Shannon","Captain","10"]];
+const CHEER_BIOS = {};
 // Card tiers: tier 1 is the original card design; each higher tier is a card picture in cards/.
 // A player's card level unlocks every tier up to it. The admin page can add, rename or replace tiers and set levels.
 const TIERS = [[1,"Base"],[2,"Gilded","cards/tier-02.webp"],[3,"Shimmer","cards/tier-03.webp"]];
@@ -865,7 +891,9 @@ function rosterPage(){const S=pstats(),ng=statGames();
  <div class="card scroll rwrap"><table class="st rtab"><thead><tr class="grp"><th class="g0 c-no"></th><th colspan="2" class="g0 g1"></th><th colspan="2">Points</th><th colspan="2">Rebounds</th><th colspan="2">Assists</th></tr>
  <tr>${th("no","No.","Jersey number","c-no")}${th("name","Name","Name","c-nm")}${RCOLS.map(([k,l,ttl])=>th(k,l,ttl,"c-s"+(["pts","reb","ast"].includes(k)?" gs":""))).join("")}</tr></thead>
  <tbody>${list.map(pl=>{const [n,f,l]=pl,s=S[pid(pl)];return `<tr data-p="${pid(pl)}"><td class="rn c-no">${esc(n)}</td><td class="rname c-nm"><div>${avatar(pl)}<span class="nm2"><a href="#player-${pid(pl)}"><b>${esc(f)} ${esc(l)}</b></a><small>#${esc(n)}</small></span></div></td>${RCOLS.map(([k,,,fmt])=>`<td class="c-s${["pts","reb","ast"].includes(k)?" gs":""}${lead[k]!=null&&s[k]===lead[k]&&s[k]>0?" ld":""}">${fmt(s[k])}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>
- <p class="note">GP = games with stats. Averages only count games where that stat was kept, so a missing game never lowers a player's average. Tap a column to sort.</p></section>
+ <p class="note">GP = games with stats. Averages only count games where that stat was kept, so a missing game never lowers a player's average. Tap a column to sort.</p>
+ <div class="h2 chh"><h2>Team cheerleaders</h2><span class="note" style="margin:0">${CHEER.length} cheering on the Saints</span></div>
+ <div class="chgrid">${CHEER.map(c=>`<a class="card chc" href="#cheer-${cid(c)}">${cAvatar(c)}<span><b>${esc(c[0])} ${esc(c[1])}</b><small>${esc(c[2])}</small></span><i aria-hidden="true">›</i></a>`).join("")}</div></section>
  <aside class="sec srail"><div class="blk"><div class="h2"><h2>Season so far</h2></div><div class="card ss"><div><b>${recStr(ME)}</b><span>Overall</span></div><div><b>${ord(rankOf(ME))}</b><span>Rank of ${ORDER.length}</span></div><div><b>${nUp}</b><span>Games left</span></div><div><b>${r.hw}-${r.hl}</b><span>Home</span></div><div><b>${r.aw}-${r.al}</b><span>Away</span></div><div><b>${pd(ME)}</b><span>Avg point diff</span></div></div></div>
  ${leaders(S)}
  <div class="blk"><div class="h2"><h2>Division standings</h2><a href="#standings">Full standings</a></div><div class="card scroll">${table(top,true)}</div></div></aside></div>`;
@@ -877,7 +905,13 @@ function leaders(S){S=S||pstats();const rows=[["ppg","Points"],["rpg","Rebounds"
 // photos uploaded on the admin page replace the ones in players/
 const upImg=(id,k)=>{const u=LIVE.players&&LIVE.players[id]&&LIVE.players[id][k];return u?safeUrl(u):""};
 const PIMG=(id,k)=>upImg(id,k)||"players/"+id+"-"+k+".webp";
-const hasImg=(id,k)=>!!(upImg(id,k)||(BIOS[id]&&BIOS[id].pic));
+const cid=c=>slug(c[0]+"-"+c[1]);
+const cheerBy=id=>CHEER.find(c=>cid(c)===id);
+const hasImg=(id,k)=>!!(upImg(id,k)||(BIOS[id]&&BIOS[id].pic)||cheerBy(id));
+// everyone for "Teammates": the boys by number, then the cheerleaders
+function mateLinks(skip){return byNo().filter(p=>pid(p)!==skip).map(p=>`<a href="#player-${pid(p)}">${avatar(p)}<b>#${esc(p[0])}</b><span>${esc(p[1])}</span></a>`).join("")
+ +CHEER.filter(c=>cid(c)!==skip).map(c=>`<a href="#cheer-${cid(c)}">${cAvatar(c)}<b class="chb">Cheer</b><span>${esc(c[0])}</span></a>`).join("")}
+function cAvatar(c){const id=cid(c);return `<span class="av ph" aria-hidden="true"><img src="${PIMG(id,"avatar")}" alt="" loading="lazy" decoding="async"></span>`}
 const plBy=id=>ROSTER.find(pl=>pid(pl)===id);
 const ftIn=n=>Math.floor(n/12)+"′ "+(n%12)+"″";
 const byNo=()=>ROSTER.slice().sort((a,b)=>+a[0]-+b[0]);
@@ -925,7 +959,58 @@ function pOverview(id,S){const pl=plBy(id),[n,f]=pl,b=BIOS[id],log=plog(id);
  ${rec.length?`<section class="sec" style="padding-top:4px"><div class="h2"><h2>Recent games</h2><button type="button" class="lnk" data-go="log">Full game log</button></div>${logTable(rec)}</section>`:""}</div>
  <aside class="sec pside"><div class="blk"><div class="h2"><h2>Season highs</h2></div><div class="card ss hi">${hi}</div></div>
  ${pics.length?`<div class="blk"><div class="h2"><h2>Photo day</h2></div><div class="pday">${pics.map((p,j)=>`<button type="button" class="pth2 ${p.k==="action"?"act":"hd"}" data-set="p-${id}" data-i="${j}" aria-label="View ${p.k==="action"?"action":"head"} photo of ${esc(f)} larger"><img src="${p.url}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div></div>`:""}
- <div class="blk"><div class="h2"><h2>Teammates</h2><a href="#roster">Roster</a></div><div class="card mates">${byNo().filter(p=>pid(p)!==id).map(p=>`<a href="#player-${pid(p)}">${avatar(p)}<b>#${esc(p[0])}</b><span>${esc(p[1])}</span></a>`).join("")}</div></div></aside></div>`}
+ <div class="blk"><div class="h2"><h2>Teammates</h2><a href="#roster">Roster</a></div><div class="card mates">${mateLinks(id)}</div></div></aside></div>`}
+// ---------- cheerleader profiles
+function cheerPage(id){const c=cheerBy(id);if(!c){location.hash="roster";return}
+ const [f,l,role,bro]=c,i=CHEER.indexOf(c),prev=CHEER[(i-1+CHEER.length)%CHEER.length],next=CHEER[(i+1)%CHEER.length],b=ROSTER.find(p=>p[0]===bro);
+ if(ptab==="log")ptab="overview";
+ app.innerHTML=`<section class="phero ch"><div class="wrap">
+ <div class="pnav"><a href="#roster">‹ Roster</a>${CHEER.length>1?`<span><a href="#cheer-${cid(prev)}" aria-label="Previous cheerleader, ${esc(prev[0]+" "+prev[1])}">‹ <em>${esc(prev[0])}</em></a><a href="#cheer-${cid(next)}" aria-label="Next cheerleader, ${esc(next[0]+" "+next[1])}"><em>${esc(next[0])}</em> ›</a></span>`:""}</div>
+ <div class="pg pg2"><div class="pshot"><img src="${PIMG(id,"head")}" alt="${esc(f+" "+l)}" width="720" height="720" fetchpriority="high"></div>
+ <div class="pwho"><span class="ptag"><img src="${LOGOS.mc}" alt=""><span><span class="lgx">Mishawaka Catholic</span><span class="smx">MC</span> Cheerleaders</span></span><h1><span>${esc(f)}</span>${esc(l)}</h1><p class="pmeta"><b>${esc(role)}</b> · Team cheerleader</p>
+ ${b?`<dl class="pbio"><div><dt>Cheering for</dt><dd>MC Purple 6</dd></div><div><dt>Big brother</dt><dd><a href="#player-${pid(b)}">#${esc(b[0])} ${esc(b[1])} ${esc(b[2])}</a></dd></div></dl>`:""}</div></div></div></section>
+ <div class="wrap"><div class="ptabs" role="tablist" aria-label="${esc(f)}'s profile">${[["overview","Overview"],["card","Player card"]].map(([k,lab])=>`<button type="button" role="tab" id="pt-${k}" aria-selected="${ptab===k}" tabindex="${ptab===k?0:-1}" aria-controls="ppanel" data-t="${k}">${lab}</button>`).join("")}</div>
+ <div id="ppanel" role="tabpanel" aria-labelledby="pt-${ptab}"></div></div>`;
+ const tabs=[...app.querySelectorAll(".ptabs button")];
+ const show=k=>{ptab=k;tabs.forEach(t=>{const on=t.dataset.t===k;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1});const p=app.querySelector("#ppanel");p.setAttribute("aria-labelledby","pt-"+k);p.innerHTML=k==="card"?cCard(c):cOverview(c);if(k==="card")cCardWire(c)};
+ tabs.forEach((t,j)=>{t.onclick=()=>show(t.dataset.t);t.onkeydown=e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();const nt=tabs[(j+d+tabs.length)%tabs.length];nt.focus();show(nt.dataset.t)}}});
+ show(ptab)}
+function cOverview(c){const [f,l,role]=c,id=cid(c),b=CHEER_BIOS[id];
+ const pics=["head","action"].map(k=>({k,url:PIMG(id,k),caption:`${f} ${l} · Cheer ${role}`}));SETS["p-"+id]=pics;
+ const qa=b&&b.fact?`<div class="qa"><div class="qc fact"><div class="qk">${ico("fact")}Fun fact</div><blockquote>${esc(b.fact)}</blockquote></div>
+ ${b.fav?`<div class="card qc"><div class="qk">${ico("fav")}Favorite player</div><div class="qv">${[].concat(b.fav).map(esc).join("<br>")}</div></div>`:""}
+ ${b.sub?`<div class="card qc"><div class="qk">${ico("sub")}Favorite subject</div><div class="qv">${esc(b.sub)}</div></div>`:""}
+ ${b.food?`<div class="card qc"><div class="qk">${ico("food")}Go-to food</div><div class="qv">${[].concat(b.food).map(esc).join(" & ")}</div></div>`:""}
+ ${b.teams?`<div class="card qc"><div class="qk">${ico("teams")}Favorite teams</div><div class="chips">${[].concat(b.teams).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`:""}</div>`
+ :`<div class="card pempty"><b>${esc(f)}'s Q&amp;A is coming soon</b><span>Check back for her favorite things and a fun fact.</span></div>`;
+ return `<div class="pov"><div><section class="sec"><div class="h2"><h2>Get to know ${esc(f)}</h2></div>${qa}</section></div>
+ <aside class="sec pside"><div class="blk"><div class="h2"><h2>Photo day</h2></div><div class="pday">${pics.map((p,j)=>`<button type="button" class="pth2 ${p.k==="action"?"act":"hd"}" data-set="p-${id}" data-i="${j}" aria-label="View ${p.k==="action"?"action":"head"} photo of ${esc(f)} larger"><img src="${p.url}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div></div>
+ <div class="blk"><div class="h2"><h2>Teammates</h2><a href="#roster">Roster</a></div><div class="card mates">${mateLinks(id)}</div></div></aside></div>`}
+const CHEER_FRONT="cards/cheer-front.webp",CHEER_BACK="cards/cheer-back.webp";
+function cFront(c,mini){const [f,l]=c,id=cid(c);return `<div class="tf ti cf" style="--tbg:url(&quot;${CHEER_FRONT}&quot;)"><img class="tbg" src="${CHEER_FRONT}" alt="" ${mini?'loading="lazy" ':""}decoding="async"><img class="tpl" src="${PIMG(id,"action")}" alt="" ${mini?'loading="lazy" ':""}decoding="async"><div class="tname2"><small>${esc(f)}</small><b>${esc(l)}</b></div></div>`}
+function cCard(c){const [f,l,role]=c,id=cid(c);
+ return `<div class="tcl"><div class="tstage"><div class="tierbar"><span></span><div class="tlab"><b>Cheer ${esc(role)}</b><span>MC Cheerleaders · 2026–27</span></div><span></span></div>
+ <div class="tcard" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(f+" "+l)} cheer card. Press to flip."><div class="tin">${cFront(c)}<div class="tb ti cb" style="--tbg:url(&quot;${CHEER_BACK}&quot;)"><img class="tbg" src="${CHEER_BACK}" alt=""></div></div></div>
+ <div class="tact"><button type="button" class="btn" data-a="flip">Flip card</button>${canEmbed?`<button type="button" class="btn pri" data-a="save">Save image</button>`:""}</div><p class="note tnote">Tap the card to flip it.${canEmbed?" Save the side that's showing to text it to family.":""}</p></div>
+ <section class="tset"><div class="h2"><h2>The cheer squad</h2><span class="note" style="margin:0">${CHEER.length} cards</span></div><div class="tgrid">${CHEER.map(x=>`<a href="#cheer-${cid(x)}" class="tmini${cid(x)===id?" on":""}" aria-label="${esc(x[0]+" "+x[1])}'s card"${cid(x)===id?' aria-current="page"':""}><div class="tcard sm">${cFront(x,true)}</div><span>${esc(x[0])} ${esc(x[1])}</span></a>`).join("")}</div></section></div>`}
+function cCardWire(c){const id=cid(c),cd=app.querySelector(".tstage .tcard"),fl=()=>{cd.classList.toggle("flip");cd.setAttribute("aria-pressed",cd.classList.contains("flip"))};
+ cd.onclick=fl;cd.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fl()}};
+ cd.onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=cd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;cd.style.setProperty("--rx",((.5-y)*10).toFixed(2)+"deg");cd.style.setProperty("--ry",((x-.5)*14).toFixed(2)+"deg");cd.style.setProperty("--sx",(x*100).toFixed(1)+"%")};
+ cd.onpointerleave=()=>{cd.style.removeProperty("--rx");cd.style.removeProperty("--ry");cd.style.removeProperty("--sx")};
+ app.querySelector('[data-a="flip"]').onclick=fl;
+ const sv=app.querySelector('[data-a="save"]');if(sv)sv.onclick=async()=>{const old=sv.textContent;sv.disabled=true;sv.textContent="Making image…";
+  try{const back=cd.classList.contains("flip"),blob=await cheerPng(c,back);if(!blob)throw 0;const name=`${c[0]}-${c[1]}-cheer-card${back?"-back":""}.png`;let done=false;
+   if(matchMedia("(pointer:coarse)").matches&&navigator.canShare){const file=new File([blob],name,{type:"image/png"});if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:`${c[0]} ${c[1]} · MC Cheer`});done=true}catch(e){done=e&&e.name==="AbortError"}}}
+   if(!done){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}sv.textContent=old}
+  catch(e){sv.textContent="Couldn't save — try again";setTimeout(()=>{if(sv.isConnected)sv.textContent=old},2500)}finally{sv.disabled=false}}}
+async function cheerPng(c,back){const [f,l]=c,id=cid(c),W=1000,H=1327,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+ const B='"Barlow Condensed","Arial Narrow",sans-serif';try{await Promise.all(['800 80px "Barlow Condensed"','600 40px "Barlow Condensed"'].map(q=>document.fonts.load(q)))}catch(e){}
+ const load=src=>new Promise(r=>{const im=new Image();if(/^https:/.test(src))im.crossOrigin="anonymous";im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+ const bg=await load(back?CHEER_BACK:CHEER_FRONT);if(bg)x.drawImage(bg,0,0,W,H);
+ if(!back){const pi=await load(PIMG(id,"action")),bot=H*.775;if(pi){const sc=Math.min(860/pi.width,H*.64/pi.height),w=pi.width*sc,h=pi.height*sc;x.save();x.shadowColor="rgba(40,0,40,.45)";x.shadowBlur=30;x.shadowOffsetY=20;x.drawImage(pi,W/2-w/2,bot-h,w,h);x.restore()}
+  const nx=W*.11,nw=W*.59;x.textAlign="left";x.textBaseline="alphabetic";x.fillStyle="#6b1d6e";x.font=`600 48px ${B}`;x.fillText(f.toUpperCase(),nx,H*.853);
+  let z=110;x.font=`800 ${z}px ${B}`;while(x.measureText(l.toUpperCase()).width>nw&&z>40){z-=4;x.font=`800 ${z}px ${B}`}x.fillStyle="#3a0d4a";x.fillText(l.toUpperCase(),nx,H*.932)}
+ return new Promise(r=>cv.toBlob(r,"image/png"))}
 function logTable(log,foot){const rows=log.map(({g,k,b})=>{const home=g.h===ME,opp=home?g.a:g.h,ms=home?g.hs:g.as,os=home?g.as:g.hs,w=ms>os,d=g.dt;
   return `<tr class="${b?"":"nost"}"><td><span class="dow">${DOW[d.getDay()]} </span>${d.getMonth()+1}/${d.getDate()}</td><td class="tm"><a href="#team-${opp}">${home?"vs":"@"} ${logo(opp,22)}<span class="nmx">${esc(T(opp).short)}</span><span class="abx">${esc(T(opp).ab)}</span></a></td><td class="res"><b class="${w?"w":"l"}">${w?"W":"L"}</b> ${ms}-${os}${g.note==="OT"?" OT":""}</td>${["pts","reb","ast"].map(st=>`<td>${has(b,st)?b[st]:"—"}</td>`).join("")}<td class="fl">${VIDEOS[k]?`<a href="#film-${k}" aria-label="Watch film">▶</a>`:""}</td></tr>`}).join("");
  return `<div class="card scroll"><table class="st plt"><thead><tr><th>Date</th><th>Opponent</th><th class="res">Result</th><th>PTS</th><th>REB</th><th>AST</th><th class="fl"><span class="sr">Film</span></th></tr></thead><tbody>${rows}</tbody>${foot||""}</table></div>`}
@@ -1068,9 +1153,9 @@ document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.clos
 document.addEventListener("focusout",e=>{if(e.target.closest&&e.target.closest("[data-pd]"))hideTip()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip();else if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.pd){e.preventDefault();showTip(e.target)}});
 addEventListener("scroll",hideTip,{passive:true,capture:true});addEventListener("resize",hideTip);
-function route(keep){hideTip();if(!lb.hidden&&keep!==true)lbClose();let h=location.hash.slice(1)||"home";if(h==="team-"+ME)h="home";const r=h.startsWith("team-")?"standings":h.startsWith("film")?"film":h.startsWith("player-")?"roster":h;if(!h.startsWith("player-"))ptab="overview";
+function route(keep){hideTip();if(!lb.hidden&&keep!==true)lbClose();let h=location.hash.slice(1)||"home";if(h==="team-"+ME)h="home";const r=h.startsWith("team-")?"standings":h.startsWith("film")?"film":h.startsWith("player-")||h.startsWith("cheer-")?"roster":h;if(!h.startsWith("player-")&&!h.startsWith("cheer-"))ptab="overview";
  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.r===(h.startsWith("team-")&&h!=="team-"+ME?"standings":r)));
- if(h==="roster")rosterPage();else if(h.startsWith("player-"))playerPage(h.slice(7));else if(h==="film"||h.startsWith("film-"))filmPage(h.slice(5));else if(h==="schedule")schedule();else if(h==="standings")standings();else if(h.startsWith("team-"))team(h.slice(5));else home();if(keep!==true)window.scrollTo(0,0)}
+ if(h==="roster")rosterPage();else if(h.startsWith("player-"))playerPage(h.slice(7));else if(h.startsWith("cheer-"))cheerPage(h.slice(6));else if(h==="film"||h.startsWith("film-"))filmPage(h.slice(5));else if(h==="schedule")schedule();else if(h==="standings")standings();else if(h.startsWith("team-"))team(h.slice(5));else home();if(keep!==true)window.scrollTo(0,0)}
 addEventListener("hashchange",()=>route());route();
 // stats and photos saved from the admin page
 if(/^https?:$/.test(location.protocol))fetch("/api/data").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const vids=d.videos&&typeof d.videos==="object"?d.videos:{},pls=d.players&&typeof d.players==="object"?d.players:{},tiers=d.tiers&&typeof d.tiers==="object"?d.tiers:{},lv=d.levels&&typeof d.levels==="object"?d.levels:{};if(Object.keys(d.stats||{}).length||(d.photos||[]).length||Object.keys(vids).length||Object.keys(pls).length||Object.keys(tiers).length||Object.keys(lv).length){

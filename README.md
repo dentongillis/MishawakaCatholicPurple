@@ -21,6 +21,7 @@ All the data lives in the block marked `DATA — edit here to update the site` n
 - `VIDEOS`: game film, keyed by game date and opponent (for example `"2026-12-06-sj"`). Each period is `[label, YouTube video id, start seconds]`.
 - `ROSTER`: players as `[number, first name, last name]`. The Roster page lists them in a table sorted by number. To add stat columns later, add entries to `ROSTER_COLS` next to the roster page code.
 - `BIOS`: each player's profile, keyed by `first-last` (for example `"declan-shannon"`): height in inches, weight in pounds, favorite players, fun fact, favorite subject, foods and teams. Set `pic:1` once his photos are in `players/`.
+- `CHEER`: the team cheerleaders as `[first, last, role, brother's jersey number]`, with photos in `players/` like the boys. Their cards use `cards/cheer-front.webp` and `cards/cheer-back.webp`. `CHEER_BIOS` holds their Q&A once it's in.
 - `TIERS`: the built-in card tiers, as `[number, name, picture]`, with pictures in `cards/` (1000 × 1327-ish, same layout as Gilded and Shimmer: blank number plate top right, blank name plate at the bottom, 2026–27 printed in).
 - `players/`: profile photos with transparent backgrounds, as `<first-last>-head.webp` (square headshot), `-action.webp` (full-body action cutout) and `-avatar.webp` (face crop for small circles).
 - `TEAMS`: team names, colors and logos.
